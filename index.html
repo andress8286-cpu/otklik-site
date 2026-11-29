@@ -882,6 +882,10 @@ const GH_MODE=!(window.claude&&window.claude.use)&&(!!window.OTKLIK_GH||/\.githu
 const GHKEY="otklik.gh";
 let GHUSER=null,GHINVITE="",GHOWNER=false;          // GHOWNER: вошли ключом владельца (роль задаёт ключ, а не выбор человека)
 /* Ссылка-приглашение: …/#k=ключ. Часть после # на сервер не уходит; ключ сразу убираем из адресной строки и истории. */
+/* Ссылка на один отзыв или вопрос: …/#otz=id (Андрей 29.11 «ссылку на отклик наш» — из отчётов в Telegram). Открывает карточку сверху, в любом статусе. */
+let FOCUS="";(function(){const m=/[#&]otz=([^&]+)/.exec(location.hash||"");if(m){try{FOCUS=decodeURIComponent(m[1]);}catch(e){FOCUS=m[1];}}})();
+window.addEventListener("hashchange",()=>{const m=/[#&]otz=([^&]+)/.exec(location.hash||"");if(m){try{FOCUS=decodeURIComponent(m[1]);}catch(e){FOCUS=m[1];}FOCUS_DONE=false;showPage("reviews");}});
+let FOCUS_DONE=false;
 (function(){const m=/[#&]k=([A-Za-z0-9_]{20,})/.exec(location.hash||"");if(!m)return;GHINVITE=m[1];try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
 function ghAuth(){try{return JSON.parse(localStorage.getItem(GHKEY))||null;}catch(e){return null;}}
 function ghDb(token,opts){
@@ -1091,6 +1095,11 @@ function renderList(page){
     <div class="seg wide" data-seg="tab"><button data-v="wait" class="${tab==="wait"?"active":""}">${isQ?"Ждут ответа":"Ждут проверки"} · ${wait.length}</button><button data-v="done" class="${tab==="done"?"active":""}">${isQ?"Отвечено":"Отправлено"} · ${done.length}</button>${noQuar?"":`<button data-v="quar" class="${tab==="quar"?"active":""}">Карантин · ${quar.length}</button>`}</div>
     <label class="f sortbox">Сортировка<select data-sort="${page}">${Object.entries(SORT_LABEL).filter(([k])=>!(isQ&&k.startsWith("stars"))).map(([k,l])=>`<option value="${k}" ${sortKey===k?"selected":""}>${l}</option>`).join("")}</select></label>
     <div class="filters" data-seg="cab"><button data-v="all" class="${cab==="all"?"active":""}">Все магазины · ${cnt("all")}</button>${CABS.map(c=>`<button data-v="${c.id}" class="${cab===c.id?"active":""}">${c.label} · ${cnt(c.id)}</button>`).join("")}</div>`;
+  if(FOCUS){          // открыт по ссылке из Telegram
+    const fr=D.reviews().find(r=>r.id===FOCUS);
+    if(fr&&fr.kind!==kind&&!FOCUS_DONE){FOCUS_DONE=true;setTimeout(()=>showPage(fr.kind==="question"?"questions":"reviews"),0);}
+    if(!fr||fr.kind===kind)html+=`<div class="sect"><h2>Открыто по ссылке</h2><button class="btn sm ghost" id="focusClose">Показать все</button></div>`+(fr?card(fr):`<div class="empty">${LIVE?"Этого отзыва пока нет в «Отклике»: плохие отзывы Каб 1 появляются здесь после ответа покупателя на промокод или когда выйдет срок исправления отзыва.":"Загружаю отзыв…"}</div>`);
+  }
   if(tab==="wait"){
     if(!wait.length)html+=`<div class="empty">Здесь пусто. Новое появится после следующего прогона.</div>`;
     if(ready.length)html+=`<div class="sect"><h2>Черновик готов</h2><span class="small muted">проверьте и отправьте</span></div>`+ready.map(r=>card(r)).join("");
@@ -1103,6 +1112,7 @@ function renderList(page){
     html+=done.length?done.map(r=>card(r)).join(""):`<div class="empty">Пока ничего не отправлено.</div>`;
   }
   box.innerHTML=html+"</div>";
+  {const fc=$("focusClose");if(fc)fc.addEventListener("click",()=>{FOCUS="";try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}renderList(page);});}
   box.querySelectorAll("[data-seg] button").forEach(b=>b.addEventListener("click",()=>{S[b.parentNode.dataset.seg][page]=b.dataset.v;save();renderList(page);}));
   box.querySelectorAll("[data-sort]").forEach(s=>s.addEventListener("change",()=>{S.sort=S.sort||{};S.sort[page]=s.value;save();renderList(page);}));
   box.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",()=>act(b.dataset.act,b.dataset.id,b)));
@@ -2012,7 +2022,7 @@ function spaceDeco(on){
 }
 
 /* ================= ЗАПУСК ================= */
-applyTheme();showPage(S.page);connect();
+applyTheme();showPage(FOCUS?"reviews":S.page);connect();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
