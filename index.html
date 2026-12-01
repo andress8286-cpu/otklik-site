@@ -1077,7 +1077,8 @@ function urgency(a,b){return (b.top3?1:0)-(a.top3?1:0)||(a.stars||9)-(b.stars||9
 function renderList(page){
   const kind=page==="reviews"?"review":"question",isQ=kind==="question";
   let tab=S.tab[page]||"wait";const cab=CABS.some(c=>c.id===S.cab[page])?S.cab[page]:"all";
-  const noQuar=isQ||!SHOW_QUAR;
+  const ozQuar=D.reviews().filter(r=>r.kind==="review"&&r.kab==="oz"&&r.status==="quarantine").length;          // 01.12: личка Озона — плохой отзыв первые 4 дня
+  const noQuar=isQ||!(SHOW_QUAR||ozQuar);
   if(noQuar&&tab==="quar")tab="wait";
   const all=D.reviews().filter(r=>r.kind===kind&&(cab==="all"||r.kab===cab));
   const sortKey=(S.sort&&S.sort[page])||"urgent";
@@ -1092,7 +1093,7 @@ function renderList(page){
   const box=$("page-"+page);
   let html=`<div class="stack">
     <div><h1>${isQ?"Вопросы покупателей":"Отзывы"}</h1><p class="muted small">${isQ?"Ответ строится только по карточке товара и разделу «Знания». Если данных нет, сервис не выдумывает, а ждёт вашего ответа и запоминает его.":"Сверху самое срочное: негатив в топ-3 ленты, затем низкие оценки. Ответ уходит на площадку только после вашей кнопки «Отправить»."}</p></div>
-    <div class="seg wide" data-seg="tab"><button data-v="wait" class="${tab==="wait"?"active":""}">${isQ?"Ждут ответа":"Ждут проверки"} · ${wait.length}</button><button data-v="done" class="${tab==="done"?"active":""}">${isQ?"Отвечено":"Отправлено"} · ${done.length}</button>${noQuar?"":`<button data-v="quar" class="${tab==="quar"?"active":""}">Карантин · ${quar.length}</button>`}</div>
+    <div class="seg wide" data-seg="tab"><button data-v="wait" class="${tab==="wait"?"active":""}">${isQ?"Ждут ответа":"Ждут проверки"} · ${wait.length}</button><button data-v="done" class="${tab==="done"?"active":""}">${isQ?"Отвечено":"Отправлено"} · ${done.length}</button>${noQuar?"":`<button data-v="quar" class="${tab==="quar"?"active":""}">${SHOW_QUAR?"Карантин":"Личка Озона"} · ${quar.length}</button>`}</div>
     <label class="f sortbox">Сортировка<select data-sort="${page}">${Object.entries(SORT_LABEL).filter(([k])=>!(isQ&&k.startsWith("stars"))).map(([k,l])=>`<option value="${k}" ${sortKey===k?"selected":""}>${l}</option>`).join("")}</select></label>
     <div class="filters" data-seg="cab"><button data-v="all" class="${cab==="all"?"active":""}">Все магазины · ${cnt("all")}</button>${CABS.map(c=>`<button data-v="${c.id}" class="${cab===c.id?"active":""}">${c.label} · ${cnt(c.id)}</button>`).join("")}</div>`;
   if(FOCUS){          // открыт по ссылке из Telegram
@@ -1106,7 +1107,8 @@ function renderList(page){
     if(fresh.length)html+=`<div class="sect"><h2>Черновик ещё не написан</h2><span class="small muted">сервис напишет при ближайшем прогоне; можно ответить самому или нажать «Переписать ИИ»</span></div>`+fresh.map(r=>card(r)).join("");
     if(need.length)html+=`<div class="sect"><h2>Нужен ваш ответ</h2><span class="small muted">${isQ?"нет данных в карточке или сложный случай":"правило «вручную» или сложный случай"}</span></div>`+need.map(r=>card(r)).join("");
   }else if(tab==="quar"){
-    html+=`<div class="note">Карантин — только Каб 1, отзывы 1–4★, только посмотреть. Пока покупатель может исправить отзыв (3 дня после его ответа в чате), не отвечаем; срок вышел — отзыв сам переходит во «Ждут проверки». Покупатель молчит — отзыв скрыт с сайта, отвечать не нужно. Четыре звезды — ничего не делаем.</div>`;
+    if(!SHOW_QUAR)html+=`<div class="note"><b>Личка Озона</b> — плохие отзывы 🔵 Озона (1–3★), которые первые 4 дня видим только мы. Сервис сам пишет покупателю в чат: извинение, возврат, промокод 20%. Публично не отвечаем. Ответ покупателя придёт во «Вопросы» → чаты Озона: отвечаете там, возврат одобряете. Через 4 дня отзыв сам перейдёт во «Ждут проверки» — тогда отвечаем публично, как на все. Если в карточке написано «не написали» — напишите сами по кнопке «Открыть чат».</div>`;
+    else html+=`<div class="note">Карантин — только Каб 1, отзывы 1–4★, только посмотреть. Пока покупатель может исправить отзыв (3 дня после его ответа в чате), не отвечаем; срок вышел — отзыв сам переходит во «Ждут проверки». Покупатель молчит — отзыв скрыт с сайта, отвечать не нужно. Четыре звезды — ничего не делаем.</div>`;
     html+=quar.length?quar.map(r=>card(r)).join(""):`<div class="empty">В карантине пусто.</div>`;
   }else{
     html+=done.length?done.map(r=>card(r)).join(""):`<div class="empty">Пока ничего не отправлено.</div>`;
@@ -1171,6 +1173,12 @@ function card(r){
   const hasChat=(Array.isArray(r.chat)&&r.chat.length)||(Array.isArray(r.chat_out)&&r.chat_out.length);
   const replyBox=!hasChat&&r.chat_reply?`<div class="chat"><b>Покупатель ответил в чате</b>${r.chat_reply_at?" · "+fmtDate(r.chat_reply_at):""}\n${esc(r.chat_reply)}</div>`:"";
   let body;
+  if(r.status==="quarantine"&&r.kab==="oz"){          // 01.12: личка Озона — что сделал сервис и что делать менеджеру
+    body=`<div class="reply"><div class="lbl">${esc(String(r.reason||"").replace(/^🔒\s*/,""))}</div>`
+      +(r.oz_chat?`<div class="actions"><a class="btn" href="${esc(r.oz_chat)}" target="_blank" rel="noopener">Открыть чат в кабинете Озона</a></div>`:"")+`</div>`
+      +(hasChat?`<details class="chatopen" open><summary>Что написали покупателю</summary><div class="chat">${chatLines(r)}</div></details>`:"");
+    return `<article class="rev s-quar">${head}${body}</article>`;
+  }
   if(r.status==="quarantine"){          // 25.10 Андрей: в карантине черновиков нет — только посмотреть, что в чате
     const why=r.stars===4?"Четыре звезды — ничего не делаем":r.deadline?(new Date(r.deadline)>Date.now()?"Покупатель может исправить отзыв до "+fmtDate(r.deadline)+" — до этого не отвечаем":"Срок исправления вышел — отзыв скоро перейдёт в работу"):"Покупатель не ответил в чате — отзыв скрыт с сайта, отвечать не нужно";
     body=`<div class="reply"><div class="lbl">Только посмотреть · ${esc(why)}</div></div>`
