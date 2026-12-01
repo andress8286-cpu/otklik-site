@@ -846,6 +846,7 @@ var S=loadState();
 /* ================= ДАННЫЕ: живая база или демо ================= */
 let dbase=null,sample=null,LIVE=false,cfgReady=false,cfgExists=false,cfgBusy=false,dbError="";
 const L={reviews:[],skills:[],edits:[],decisions:[],analytics:[],requests:[],config:null,status:null};
+const LS_DRAFTS={};          // 01.12: набранное сообщение в личку Озона
 const DRAFTS={};            // набранный, но не отправленный текст: id → строка
 let needRender=false;
 const D={
@@ -1109,7 +1110,7 @@ function renderList(page){
     if(fresh.length)html+=`<div class="sect"><h2>Черновик ещё не написан</h2><span class="small muted">сервис напишет при ближайшем прогоне; можно ответить самому или нажать «Переписать ИИ»</span></div>`+fresh.map(r=>card(r)).join("");
     if(need.length)html+=`<div class="sect"><h2>Нужен ваш ответ</h2><span class="small muted">${isQ?"нет данных в карточке или сложный случай":"правило «вручную» или сложный случай"}</span></div>`+need.map(r=>card(r)).join("");
   }else if(tab==="quar"){
-    if(!SHOW_QUAR)html+=`<div class="note"><b>Личка Озона</b> — плохие отзывы 🔵 Озона (1–3★), которые первые 4 дня видим только мы. Сервис сам пишет покупателю в чат: извинение, возврат, промокод 20%. Публично не отвечаем. Ответ покупателя придёт во «Вопросы» → чаты Озона: отвечаете там, возврат одобряете. Через 4 дня отзыв сам перейдёт во «Ждут проверки» — тогда отвечаем публично, как на все. Если в карточке написано «не написали» — напишите сами по кнопке «Открыть чат».</div>`;
+    if(!SHOW_QUAR)html+=`<div class="note"><b>Личка Озона</b> — плохие отзывы 🔵 Озона (1–3★), которые первые 4 дня видим только мы. Сервис сам пишет покупателю в чат: извинение, возврат, промокод 20%. Публично не отвечаем. Переписка видна в карточке, писать покупателю можно прямо здесь: поле «Написать покупателю в личку» → «Написать в личку», сообщение уйдёт в его чат за несколько минут. Ответ покупателя появится в карточке (обновляется раз в час) и во «Вопросах» → чаты Озона. Через 4 дня отзыв сам перейдёт во «Ждут проверки» — тогда отвечаем публично, как на все.</div>`;
     else html+=`<div class="note">Карантин — только Каб 1, отзывы 1–4★, только посмотреть. Пока покупатель может исправить отзыв (3 дня после его ответа в чате), не отвечаем; срок вышел — отзыв сам переходит во «Ждут проверки». Покупатель молчит — отзыв скрыт с сайта, отвечать не нужно. Четыре звезды — ничего не делаем.</div>`;
     html+=quar.length?quar.map(r=>card(r)).join(""):`<div class="empty">В карантине пусто.</div>`;
   }else{
@@ -1120,6 +1121,7 @@ function renderList(page){
   box.querySelectorAll("[data-seg] button").forEach(b=>b.addEventListener("click",()=>{S[b.parentNode.dataset.seg][page]=b.dataset.v;save();renderList(page);}));
   box.querySelectorAll("[data-sort]").forEach(s=>s.addEventListener("change",()=>{S.sort=S.sort||{};S.sort[page]=s.value;save();renderList(page);}));
   box.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",()=>act(b.dataset.act,b.dataset.id,b)));
+  box.querySelectorAll("textarea[id^='ls-']").forEach(t=>t.addEventListener("input",()=>{LS_DRAFTS[t.id.slice(3)]=t.value;}));
   box.querySelectorAll("textarea[data-id]").forEach(t=>t.addEventListener("input",()=>{DRAFTS[t.dataset.id]=t.value;paintChecks(t.dataset.id,t.value);}));
 }
 const ALT={};               // какой из вариантов ответа сейчас показан: id → номер
@@ -1177,8 +1179,12 @@ function card(r){
   let body;
   if(r.status==="quarantine"&&r.kab==="oz"){          // 01.12: личка Озона — что сделал сервис и что делать менеджеру
     body=`<div class="reply"><div class="lbl">${esc(String(r.reason||"").replace(/^🔒\s*/,""))}</div>`
-      +(r.oz_chat?`<div class="actions"><a class="btn" href="${esc(r.oz_chat)}" target="_blank" rel="noopener">Открыть чат в кабинете Озона</a></div>`:"")+`</div>`
-      +(hasChat?`<details class="chatopen" open><summary>Что написали покупателю</summary><div class="chat">${chatLines(r)}</div></details>`:"");
+      +(hasChat?`<details class="chatopen" open><summary>Переписка с покупателем</summary><div class="chat">${chatLines(r)}</div></details>`:"")
+      +((r.oz_chat||hasChat)?`<div class="lbl">Написать покупателю в личку</div>
+      <textarea id="ls-${esc(r.id)}" placeholder="Сообщение покупателю в чат Озона…">${esc(LS_DRAFTS[r.id]||"")}</textarea>
+      ${r.oz_ls_q?`<div class="small muted">Ваше сообщение отправляется: уйдёт в течение нескольких минут.</div>`:""}
+      ${r.oz_ls_err?`<div class="small"><span class="chip bad">${esc(r.oz_ls_err)}</span></div>`:""}
+      <div class="actions"><button class="btn primary" data-act="ozls" data-id="${esc(r.id)}">Написать в личку</button>${r.oz_chat?`<a class="btn ghost" href="${esc(r.oz_chat)}" target="_blank" rel="noopener">Открыть чат в кабинете Озона</a>`:""}</div>`:"")+`</div>`;
     return `<article class="rev s-quar">${head}${body}</article>`;
   }
   if(r.status==="quarantine"){          // 25.10 Андрей: в карантине черновиков нет — только посмотреть, что в чате
@@ -1250,6 +1256,15 @@ async function act(a,id,btn){
     else if(a==="alt"){          // запасные варианты написаны заранее — переключение мгновенное, без ожидания ИИ
       const v=variantsOf(r);if(v.length<2)return;ALT[id]=((ALT[id]||0)+1)%v.length;const t=v[ALT[id]];
       if(ta){ta.value=t;DRAFTS[id]=t;paintChecks(id,t);}btn.textContent="Другой вариант · "+(ALT[id]+1)+"/"+v.length;return;
+    }
+    else if(a==="ozls"){          // 01.12 Андрей: менеджер пишет покупателю в личку Озона прямо отсюда
+      const box=$("ls-"+id),text=box?box.value.trim():"";
+      if(text.length<2){toast("Напишите сообщение покупателю.");return;}
+      if(text.length>1000){toast("Слишком длинно: не больше 1000 знаков.");return;}
+      if(/https?:\/\/|www\./i.test(text)){toast("Ссылки в чат Озона писать нельзя.");return;}
+      if(!confirm("Отправить покупателю в личку Озона?\n\n"+text))return;
+      btn.disabled=true;await decide(r,"ozls",text);delete LS_DRAFTS[id];if(box)box.value="";
+      toast(LIVE?(dryNow()?"Принято, но сервис в тренировочном режиме: в чат не уйдёт.":"Сообщение уйдёт покупателю в течение нескольких минут."):"В демо чат не отправляется.");
     }
     else if(a==="chatsend"){
       const box=$("chat-"+id), raw=box?box.value:"";
