@@ -1,0 +1,2054 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#145C6B">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Отклик</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<script>/* тема — до отрисовки страницы, без мигания; шрифт Rubik грузится, только когда выбрана «Angry Birds» */
+var TF={birds:"Rubik:wght@400;500;600;700;800;900",space:"Unbounded:wght@600;700&family=Manrope:wght@400;500;600;700;800"};
+function themeFont(t){if(!TF[t]||document.getElementById("tf-"+t))return;var l=document.createElement("link");l.id="tf-"+t;l.rel="stylesheet";
+  l.href="https://fonts.googleapis.com/css2?family="+TF[t]+"&display=swap";document.head.appendChild(l);}
+/* Андрей 28.10: «при следующем обновлении страницы разово тема сама поменяется на «Космос», а дальше в обычном режиме» — один раз на устройство */
+try{if(!localStorage.getItem("otklik.space1")){localStorage.setItem("otklik.space1","1");localStorage.setItem("otklik.theme","space");}}catch(e){}
+/* Андрей 28.10: «звук чтобы включён был ещё в тот момент» — раз на устройство звук «Космоса» включён, даже если раньше его выключали (заиграет с первого нажатия) */
+try{if(!localStorage.getItem("otklik.space1snd")){localStorage.setItem("otklik.space1snd","1");if(localStorage.getItem("otklik.theme")==="space")localStorage.setItem("otklik.mute","0");}}catch(e){}
+try{var t0=localStorage.getItem("otklik.theme");if(/^(light|dark|birds|space)$/.test(t0)){document.documentElement.setAttribute("data-theme",t0);themeFont(t0);}}catch(e){}</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F6F8FB;--surface:#FFFFFF;--surface2:#F1F4F8;--text:#1B242E;--muted:#66737F;--line:#E1E7EE;
+  --accent:#D99A1E;--accent-ink:#7A5306;--accent-soft:#FBF1D9;
+  --primary:#145C6B;--primary-ink:#FFFFFF;--primary-soft:#DDEFF2;
+  --good:#2F8F5B;--good-soft:#DFF3E7;--warn:#C98A10;--warn-soft:#FBEFD2;--bad:#C4433E;--bad-soft:#F9E0DF;
+  --wb:#7B2CBF;--wb-soft:#EFE3FA;--ozon:#005BFF;--ozon-soft:#E0EAFF;
+  --shadow:0 1px 2px rgba(23,32,41,.06),0 4px 14px rgba(23,32,41,.06);
+  --display:"Manrope","IBM Plex Sans",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme]){
+  color-scheme:dark;
+  --bg:#1A2129;--surface:#242D37;--surface2:#2D3743;--text:#EEF2F6;--muted:#A3B0BD;--line:#3A4652;
+  --accent:#F2BC4A;--accent-ink:#F8D98F;--accent-soft:#4A3A14;
+  --primary:#6FCBDB;--primary-ink:#0B1A1E;--primary-soft:#1B4650;
+  --good:#6BCF95;--good-soft:#1B4530;--warn:#EDB955;--warn-soft:#4A3A14;--bad:#F08A85;--bad-soft:#4E2826;
+  --wb:#C59DEE;--wb-soft:#39274F;--ozon:#8FB4FF;--ozon-soft:#1E3157;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1A2129;--surface:#242D37;--surface2:#2D3743;--text:#EEF2F6;--muted:#A3B0BD;--line:#3A4652;
+  --accent:#F2BC4A;--accent-ink:#F8D98F;--accent-soft:#4A3A14;
+  --primary:#6FCBDB;--primary-ink:#0B1A1E;--primary-soft:#1B4650;
+  --good:#6BCF95;--good-soft:#1B4530;--warn:#EDB955;--warn-soft:#4A3A14;--bad:#F08A85;--bad-soft:#4E2826;
+  --wb:#C59DEE;--wb-soft:#39274F;--ozon:#8FB4FF;--ozon-soft:#1E3157;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);
+}
+:root[data-theme="dark"] .sw::after{background:#EEF2F6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.2}
+h1{font-size:22px;font-weight:800}
+h2{font-size:18px;font-weight:800}
+h3{font-size:15px;font-weight:600}
+p{margin:0}
+a{color:var(--primary)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* shell */
+.app{display:grid;grid-template-rows:auto 1fr auto;min-height:100vh}
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding-block:10px;padding-inline:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo .mark{width:26px;height:26px;border-radius:8px;background:var(--primary);color:var(--primary-ink);display:grid;place-items:center;font-size:14px}
+.pilot{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.gear{border:1px solid var(--line);background:var(--surface);border-radius:10px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.gear svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gear.active{color:var(--primary);border-color:var(--primary)}
+.sect{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
+.sect h2{font-size:16px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.dot.on{background:var(--good);box-shadow:0 0 0 4px var(--good-soft)}
+main{padding-inline:16px;padding-block:16px 96px;max-width:920px;width:100%;margin:0 auto}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav.tabs button{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:6px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted);cursor:pointer;position:relative}
+nav.tabs button:hover{filter:brightness(.97)}
+nav.tabs button.active{background:var(--primary-soft);border-color:var(--primary)}
+nav.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button.active{color:var(--primary);font-weight:600}
+nav.tabs .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--bad);color:#fff;font-size:10px;font-weight:600;border-radius:9px;padding:0 5px;line-height:16px}
+@media (min-width:900px){
+  .app{grid-template-columns:200px 1fr;grid-template-rows:auto 1fr}
+  header.top{grid-column:1/-1}
+  nav.tabs{position:sticky;top:57px;bottom:auto;align-self:start;height:calc(100vh - 57px);grid-template-columns:1fr;grid-template-rows:repeat(6,auto) 1fr;gap:6px;border-top:0;border-right:1px solid var(--line);padding:12px 8px}
+  nav.tabs button{flex-direction:row;justify-content:flex-start;gap:10px;font-size:14px;padding:10px 12px;border-radius:10px}
+  nav.tabs button.active{background:var(--primary-soft)}
+  nav.tabs .badge{position:static;margin-left:auto}
+  main{padding-block:24px 40px;padding-inline:32px}
+}
+.page{display:none}.page.active{display:block}
+
+/* components */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;transition:filter .12s}
+.btn:hover{filter:brightness(.97)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.btn.primary{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--bad)}
+.btn.sm{padding:6px 10px;min-height:32px;font-size:13px}
+.btn[disabled]{opacity:.5;cursor:default}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;line-height:18px;border:1px solid transparent}
+/* значок магазина — одинаковый на карточке и на кнопках выбора, отличается только размер; фирменные цвета в обеих темах */
+.chip.wb{background:linear-gradient(135deg,#CB11AB,#481173);color:#fff}
+.chip.ozon{background:#005BFF;color:#fff}
+.chip.ym{background:#FFD21E;color:#1a1a1a}
+.chip.auto{background:var(--good-soft);color:var(--good)}
+.chip.review{background:var(--warn-soft);color:var(--warn)}
+.chip.manual{background:var(--surface2);color:var(--muted)}
+.chip.sent{background:var(--primary-soft);color:var(--primary)}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{white-space:nowrap;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.filters button.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+/* кнопки магазинов = тот же значок, что на карточке, только крупнее: невыбранные бледнее, выбранная яркая с обводкой */
+.filters{padding:3px 3px 6px}
+.filters button[data-v=kab1],.filters button[data-v=kab2],#statScope button[data-v=kab1],#statScope button[data-v=kab2]{background:linear-gradient(135deg,#CB11AB,#481173);color:#fff;border-color:transparent;font-weight:600;opacity:.5}
+.filters button[data-v=oz]{background:#005BFF;color:#fff;border-color:transparent;font-weight:600;opacity:.5}
+.filters button[data-v=ym]{background:#FFD21E;color:#1a1a1a;border-color:transparent;font-weight:600;opacity:.5}
+.filters button[data-v=kab1].active,.filters button[data-v=kab2].active,#statScope button[data-v=kab1].active,#statScope button[data-v=kab2].active{opacity:1;box-shadow:0 0 0 2px var(--surface),0 0 0 4px #CB11AB}
+.filters button[data-v=oz].active{opacity:1;box-shadow:0 0 0 2px var(--surface),0 0 0 4px #005BFF}
+.filters button[data-v=ym].active{opacity:1;box-shadow:0 0 0 2px var(--surface),0 0 0 4px #FFD21E}
+.dot.bad{background:var(--bad);box-shadow:0 0 0 4px var(--bad-soft)}
+.runs{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;align-items:baseline}
+.runs .ok{color:var(--good);font-weight:700}.runs .no{color:var(--bad);font-weight:700}
+.stars{color:var(--accent);letter-spacing:1px;font-size:14px}
+.stars .off{color:var(--line)}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat .n{font-family:var(--display);font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .n.warn{color:var(--warn)}.stat .n.good{color:var(--good)}
+textarea{width:100%;border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:10px;min-height:96px;resize:vertical;line-height:1.5}
+input[type=text],input[type=password],select{width:100%;border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:9px 10px;min-height:40px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:500}
+.seg{display:inline-grid;grid-auto-flow:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface2)}
+.seg button{border:0;background:transparent;padding:7px 10px;font-size:13px;cursor:pointer;color:var(--muted)}
+.seg button.active{background:var(--surface);color:var(--text);font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
+.seg button.active[data-v=auto]{color:var(--good)}.seg button.active[data-v=draft]{color:var(--warn)}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.toggle:first-child{border-top:0}
+.sw{position:relative;width:44px;height:26px;border-radius:13px;background:var(--line);border:0;cursor:pointer;flex:none;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.sw.on{background:var(--good)}.sw.on::after{transform:translateX(18px)}
+
+/* review card */
+.rev{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--line)}
+.rev.s-review{border-left-color:var(--warn)}
+.rev.s-auto,.rev.s-sent{border-left-color:var(--good)}
+.rev.s-manual{border-left-color:var(--muted)}
+.rev.s-quar{border-left-color:var(--muted);border-left-style:dashed}
+.rev .chat{font-size:13px;padding:8px 10px;background:var(--surface2);border-radius:10px;white-space:pre-wrap}
+.rev .head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rev .who{font-weight:600}
+.rev .prod{font-size:13px;color:var(--muted)}
+.rev .txt{white-space:pre-wrap}
+.pc{display:grid;gap:4px;font-size:13px}
+.pc span b{font-weight:600}
+.pc .plus b{color:var(--good)}.pc .minus b{color:var(--bad)}
+.reply{background:var(--surface2);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.reply .lbl{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.reply .body{white-space:pre-wrap}
+.checks{display:flex;gap:6px;flex-wrap:wrap}
+.checks .chip{font-weight:500}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions .btn{flex:1 1 auto;justify-content:center}
+@media (min-width:600px){.actions .btn{flex:0 0 auto}}
+
+/* rules */
+.rule{display:grid;grid-template-columns:1fr;gap:10px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.rule .rh{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.rule .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:480px){.rule .opts{grid-template-columns:1fr}}
+
+/* skills */
+.skill{display:flex;flex-direction:column;gap:6px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.skill .bar{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden}
+.skill .bar i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .4s}
+.lvl{font-family:var(--display);font-weight:800;font-size:13px;color:var(--accent-ink)}
+.ex{display:grid;gap:6px;padding:10px;border:1px dashed var(--line);border-radius:10px;font-size:13px}
+.ex .was{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--bad)}
+.grade{display:flex;flex-direction:column;gap:8px}
+.grade .score{font-family:var(--display);font-size:34px;font-weight:800;color:var(--accent-ink);line-height:1}
+.grade ul{margin:0;padding-left:18px}
+
+/* charts */
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px}
+.bars div{flex:1;background:var(--primary);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
+.bars div.neg{background:var(--bad)}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dist{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.dist .b{height:10px;background:var(--surface2);border-radius:5px;overflow:hidden}
+.dist .b i{display:block;height:100%;background:var(--accent)}
+.reasons{display:grid;gap:6px}
+.reasons div{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;background:var(--surface2);border-radius:8px;font-size:13px}
+
+.tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td.n{text-align:right;white-space:nowrap}.tbl th.n{text-align:right}
+.tbl td.bad{color:var(--bad);font-weight:600}.tbl td.good{color:var(--good)}
+.tbl tr:last-child td{border-bottom:0}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;box-shadow:var(--shadow);z-index:50;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.show{opacity:1}
+@media (min-width:900px){.toast{bottom:24px}}
+.empty{text-align:center;color:var(--muted);padding:32px 12px}
+.note{font-size:13px;color:var(--muted);padding:10px 12px;background:var(--surface2);border-radius:10px}
+.modebar{background:var(--bad-soft);color:var(--bad);font-size:13px;font-weight:600;line-height:1.35;padding:8px 16px;text-align:center}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--primary);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){:root:not([data-theme="birds"]):not([data-theme="space"]) *{transition:none!important;animation:none!important}}          /* «Angry Birds» двигается всегда, как в Юнитке */
+
+/* v2 */
+html,body{max-width:100%;overflow-x:clip}          /* clip, а не hidden: hidden делает body прокручиваемым блоком, и закреплённые шапка и меню уезжают */
+main,.stack,.card,.rev,.reply,.rule{min-width:0}
+.txt,.reply .body,.skill-item .body,.ex,.prod,.pc{overflow-wrap:anywhere}
+nav.tabs{grid-template-columns:repeat(6,1fr)}
+@media (min-width:900px){nav.tabs{grid-template-columns:1fr;grid-template-rows:repeat(6,auto) 1fr}}
+.todo-g{border-left:4px solid var(--line)}.todo-g.first{border-left-color:var(--bad)}.todo-g.ready{border-left-color:var(--warn)}.todo-g.wait{border-left-color:var(--primary)}
+.todo-i{padding:8px 0;border-top:1px solid var(--line)}.todo-i:first-of-type{border-top:0}.todo-i .t{font-size:13px;color:var(--muted);margin-top:2px}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.seg.wide{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%}
+.seg.wide button{padding:9px 6px;min-height:40px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.filters button{min-height:36px}
+details.facts{background:var(--surface2);border-radius:10px;padding:8px 12px;font-size:13px}
+details.facts summary,details.chatopen summary{cursor:pointer;color:var(--primary);font-weight:600}
+details.facts div{margin-top:6px;color:var(--muted)}
+details.chatopen{background:var(--surface2);border-radius:10px;padding:8px 12px}
+details.chatopen .chat{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.skill-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.skill-item.off{opacity:.6}
+.skill-item summary{cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap;list-style:none}
+.skill-item summary::-webkit-details-marker{display:none}
+.skill-item .body{white-space:pre-wrap;margin:10px 0 6px;font-size:14px}
+.skill-item .actions{margin-top:8px}
+.rev.s-sent{border-left-color:var(--good)}
+.rule .rh{flex-wrap:wrap}
+#skillSearch{width:100%}
+button[disabled],select[disabled],input[disabled],textarea[disabled]{opacity:.55;cursor:not-allowed}
+.tbl th.sortable{cursor:pointer;user-select:none;white-space:nowrap}
+.tbl th.sortable:hover{color:var(--primary)}
+.sortbox{max-width:260px}
+/* Аналитика: блоки постоянного размера — при смене периода и магазина меняются только данные */
+#page-stats .stat{display:flex;flex-direction:column;gap:2px}
+#page-stats .stat .eyebrow{line-height:14px;height:28px;overflow:hidden}
+#page-stats .stat .n{line-height:30px;height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .sub{font-size:12px;line-height:16px;height:16px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-stats .dist{grid-template-columns:28px 1fr 48px}
+#page-stats .dist span:nth-child(3n){text-align:right}
+#page-stats .reasons{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+#page-stats .reasons div{min-width:0;align-items:center}
+#page-stats .reasons div span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reasons div.zero{opacity:.45}
+.fixh{overflow:auto;-webkit-overflow-scrolling:touch}
+.fixh.cat{height:300px}.fixh.prod{height:420px}
+.fixh .tbl th{position:sticky;top:0;z-index:1;background:var(--surface);border-bottom:0;box-shadow:inset 0 -1px 0 var(--line)}
+#page-stats .tbl{table-layout:fixed;min-width:620px}
+#page-stats .tbl th[data-k="n"]{width:96px}#page-stats .tbl th[data-k="avg"]{width:66px}#page-stats .tbl th[data-k="neg"]{width:74px}#page-stats .tbl th[data-k="neg_share"]{width:80px}#page-stats .tbl th[data-k="unanswered"]{width:124px}
+.tbl th .sm{display:none}
+@media (max-width:600px){
+#page-stats .tbl{min-width:475px}
+#page-stats .tbl th,#page-stats .tbl td{padding-inline:6px}
+#page-stats .tbl th[data-k="n"]{width:64px}#page-stats .tbl th[data-k="avg"]{width:55px}#page-stats .tbl th[data-k="neg"]{width:64px}#page-stats .tbl th[data-k="neg_share"]{width:64px}#page-stats .tbl th[data-k="unanswered"]{width:98px}
+.tbl th .lg{display:none}.tbl th .sm{display:inline}
+}
+#page-stats .tbl td:first-child{overflow-wrap:anywhere}
+.tbl tr.cur td{background:var(--surface2);font-weight:600}
+/* Вход по ключу доступа (когда сайт открыт с GitHub, а не внутри Claude) */
+.login{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.login[hidden]{display:none}
+.login .card{max-width:420px;width:100%;box-shadow:var(--shadow)}
+[hidden]{display:none!important}          /* скрытое скрыто всегда: без этого карточки с display:flex показывались, даже когда не нужны */
+.pilot #runText{min-width:0}
+.rph{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rph a{position:relative;display:block;width:64px;height:84px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--surface2)}
+.rph img{width:100%;height:100%;object-fit:cover;display:block}.rph .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;background:rgba(0,0,0,.3)}
+.lbox{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center}.lbox img,.lbox video{max-width:96vw;max-height:88vh;object-fit:contain}
+.lbox button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer}.lbox .x{top:12px;right:12px}.lbox .pv{left:10px;top:50%}.lbox .nx{right:10px;top:50%}.lbox .cnt{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#ddd;font-size:13px}
+.prod{display:flex;align-items:center;gap:10px}.prod .pimg{width:44px;height:58px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--surface2);flex:none}.prod .ptx{min-width:0}
+@media (max-width:640px){
+  header.top{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"logo sound theme gear" "status status status status";align-items:center;column-gap:8px;row-gap:6px;padding-block:8px}
+  .logo{grid-area:logo;margin:0;min-width:0}
+  #btnSound{grid-area:sound}
+  #btnTheme{grid-area:theme}
+  #btnSettings{grid-area:gear}
+  .pilot{grid-area:status;order:0;flex:none;width:auto;max-width:100%;margin:0;min-width:0;font-size:12px}
+  .pilot #runText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;min-width:0}
+  .gear{flex:none}
+  nav.tabs button{font-size:10px;min-width:0;padding:6px 0 7px}
+  nav.tabs button svg{width:18px;height:18px}
+  .seg.wide{display:flex;flex-wrap:wrap;overflow:visible}
+  .seg.wide button{flex:1 1 42%;font-size:12px;line-height:1.25;white-space:normal}
+}
+/* меню тем у кнопки в шапке */
+.tmenu{position:fixed;z-index:70;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow),0 12px 32px rgba(0,0,0,.18);padding:6px;display:flex;flex-direction:column;gap:2px}
+.tmenu button{display:flex;align-items:center;gap:10px;border:0;background:transparent;border-radius:8px;padding:9px 10px;text-align:left;cursor:pointer;font-size:14px;color:var(--text)}
+.tmenu button:hover{background:var(--surface2)}
+.tmenu button[aria-checked="true"]{font-weight:600;background:var(--primary-soft)}
+.tmenu .tsw{width:20px;height:20px;flex:none}
+.tmenu .tgrp{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px 10px 2px}
+.gear svg .fill{fill:currentColor;stroke:none}
+#btnSound .off,#btnSound[aria-pressed="true"] .on{display:none}
+#btnSound[aria-pressed="true"] .off{display:block}
+
+/* «Космос» (28.10.2026, Андрей: «только аффирмации перенести» из Юнитки, Код\unitka\site\index.html 25.10): фон — глубокий космос
+   (space-bg*.webp), мерцают звёзды и пролетают метеоры (#spDeco); карточки — тёмное стекло; над разделами окошко #spCard — слайд-шоу
+   аффирмаций Андрея (SP_AFF) с переходом «как у Apple», стрелки / свайп / тап по краю / ← →, сами каждые 7 с, музыка space-music.mp3. */
+:root[data-theme="space"]{
+  color-scheme:dark;
+  --bg:#060818;--surface:rgba(14,18,42,.74);--surface2:rgba(255,255,255,.06);--text:#eef0ff;--muted:#a9aed6;--line:rgba(255,255,255,.1);
+  --accent:#ffd27a;--accent-ink:#ffe2a6;--accent-soft:rgba(255,210,122,.14);
+  --primary:#a493ff;--primary-ink:#0b0a26;--primary-soft:rgba(164,147,255,.2);
+  --good:#7fe0a6;--good-soft:rgba(127,224,166,.13);--warn:#ffd27a;--warn-soft:rgba(255,210,122,.13);--bad:#ff8f9e;--bad-soft:rgba(255,143,158,.14);
+  --wb:#d6a2ff;--wb-soft:rgba(214,162,255,.16);--ozon:#8fb4ff;--ozon-soft:rgba(143,180,255,.16);
+  --shadow:0 12px 34px rgba(0,0,0,.35);
+  --display:"Unbounded","Manrope",system-ui,sans-serif;--body:"Manrope","IBM Plex Sans",system-ui,sans-serif;
+  --solid:#11152f;--spbg:url("space-bg.webp");--sph:url("space-hero.webp");--sbh:clamp(270px,31vw,400px);
+}
+[data-theme="space"] body{background:#060818}
+[data-theme="space"] body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,8,24,.2),rgba(6,8,24,.5)),var(--spbg) center/cover}
+#spDeco{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#spDeco .tw{position:absolute;width:var(--z);height:var(--z);border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(200,215,255,.85);opacity:.15;animation:sp-tw var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes sp-tw{0%,100%{opacity:.12;transform:scale(.55)}50%{opacity:1;transform:scale(1)}}
+#spDeco .met{position:absolute;left:0;top:0;width:190px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(214,206,255,.7) 70%,#fff);
+  box-shadow:0 0 8px rgba(190,180,255,.7);opacity:0}
+[data-theme="space"] header.top{background:rgba(7,9,26,.9);border-bottom-color:rgba(164,147,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+[data-theme="space"] nav.tabs{background:rgba(7,9,26,.9);border-color:rgba(164,147,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+[data-theme="space"] nav.tabs button{background:rgba(255,255,255,.05);border-color:rgba(200,190,255,.14)}
+[data-theme="space"] nav.tabs button.active{background:rgba(164,147,255,.22);border-color:#a493ff;color:#cfc6ff}
+[data-theme="space"] :is(.card,.rev,.rule,.skill,.skill-item,.stat,.empty){background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(200,190,255,.12);border-radius:18px}
+[data-theme="space"] :is(.tmenu,.toast){background:var(--solid)}
+[data-theme="space"] .logo{font-family:var(--display);font-weight:700;letter-spacing:.04em}
+[data-theme="space"] .logo .mark{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#cfc6ff 18%,#7a64ff 55%,#2c1f80 100%);color:#fff;box-shadow:0 0 14px rgba(164,147,255,.6)}
+[data-theme="space"] .btn.primary{background:linear-gradient(135deg,#c2b6ff,#806cff);color:#0b0a26;border-color:transparent}
+[data-theme="space"] :is(.btn,textarea,input[type=text],input[type=password],select){border-radius:14px}
+[data-theme="space"] :is(textarea,input[type=text],input[type=password],select){background:rgba(255,255,255,.06)}
+[data-theme="space"] main{position:relative;padding-top:24px}
+#spCard{position:relative;height:var(--sbh);margin:0 0 26px;border-radius:22px;overflow:hidden;isolation:isolate;background:#050716;outline:none;
+  box-shadow:0 0 0 1px rgba(190,180,255,.3),0 0 42px rgba(120,100,255,.24),0 18px 50px rgba(0,0,0,.55);-webkit-user-select:none;user-select:none}
+#spCard:focus-visible{box-shadow:0 0 0 2px #cfc6ff,0 0 42px rgba(120,100,255,.4)}
+#spCard .spimg{position:absolute;inset:-7%;background:var(--sph) 50% 50%/cover;transition:transform 2.6s cubic-bezier(.2,.7,.2,1);will-change:transform}
+#spCard .spsh{position:absolute;inset:0;background:radial-gradient(ellipse 62% 60% at 50% 48%,rgba(4,6,20,.58),rgba(4,6,20,.18) 72%,transparent),
+  linear-gradient(180deg,rgba(4,6,20,.6),transparent 26%,transparent 72%,rgba(4,6,20,.6))}
+#spCard canvas.spst{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#spCard .spfl{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(220,214,255,.16) 45%,rgba(255,255,255,.28) 50%,rgba(220,214,255,.16) 55%,transparent 70%)}
+#spCard .sphud{position:absolute;z-index:2;inset:10px;pointer-events:none;border-radius:16px;border:1px solid rgba(200,190,255,.16)}
+#spCard .sphud i{position:absolute;width:24px;height:24px;border:2px solid #d3cbff;filter:drop-shadow(0 0 5px rgba(164,147,255,.95))}
+#spCard .sphud i:nth-child(1){left:-1px;top:-1px;border-right:0;border-bottom:0;border-top-left-radius:16px}
+#spCard .sphud i:nth-child(2){right:-1px;top:-1px;border-left:0;border-bottom:0;border-top-right-radius:16px}
+#spCard .sphud i:nth-child(3){left:-1px;bottom:-1px;border-right:0;border-top:0;border-bottom-left-radius:16px}
+#spCard .sphud i:nth-child(4){right:-1px;bottom:-1px;border-left:0;border-top:0;border-bottom-right-radius:16px}
+#spCard .sptop{position:absolute;z-index:3;left:26px;right:26px;top:22px;display:flex;align-items:center;gap:10px;pointer-events:none;
+  font:700 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:rgba(232,229,255,.85)}
+#spCard .splogo{font:700 13px/1 var(--display);letter-spacing:.26em;color:#fff;text-shadow:0 0 12px rgba(164,147,255,.95)}
+#spCard .spch{padding:5px 10px;border-radius:999px;background:rgba(164,147,255,.16);border:1px solid rgba(200,190,255,.32)}
+#spCard .spnum{margin-left:auto;font-variant-numeric:tabular-nums}
+#spCard .spstage{position:absolute;z-index:2;inset:58px 78px 56px;display:grid;place-items:center;text-align:center;cursor:grab;touch-action:pan-y}
+#spCard .spstage:active{cursor:grabbing}
+#spCard .spq{grid-area:1/1;margin:0;max-width:21ch;font:800 clamp(25px,3.5vw,50px)/1.16 "Manrope",var(--body);letter-spacing:-.022em;color:#fff;text-wrap:balance;
+  text-shadow:0 2px 22px rgba(5,6,25,.85),0 0 40px rgba(130,110,255,.35)}
+#spCard .spq span{display:inline-block}
+#spCard .spq.drag{transition:none}
+#spCard .spq.back{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+#spCard .spnav{position:absolute;z-index:3;top:50%;width:46px;height:46px;margin-top:-23px;padding:0;border-radius:50%;border:1px solid rgba(220,215,255,.36);
+  background:rgba(10,12,36,.42);color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .2s,background .2s}
+#spCard .spnav:hover{background:rgba(164,147,255,.38);transform:scale(1.08)}
+#spCard .spnav:active{transform:scale(.94)}
+#spCard .spnav.prev{left:20px} #spCard .spnav.next{right:20px}
+#spCard .spnav svg,#spCard .spbtns svg{width:20px;height:20px;display:block}
+#spCard .spbar{position:absolute;z-index:3;left:26px;right:146px;bottom:20px;display:flex;gap:6px}
+#spCard .spbar button{flex:1;min-width:0;height:16px;padding:6px 0;border:0;background:none;cursor:pointer}
+#spCard .spbar button i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+#spCard .spbar button i b{display:block;height:100%;width:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+#spCard .spbar button.done i b{transform:scaleX(1);background:rgba(255,255,255,.75)}
+#spCard .spbar button.cur i b{animation:sp-fill 7s linear forwards;box-shadow:0 0 8px #b3a5ff}
+#spCard:is(.hold,.stop) .spbar button.cur i b{animation-play-state:paused}
+@keyframes sp-fill{to{transform:scaleX(1)}}
+#spCard .spbtns{position:absolute;z-index:3;right:22px;bottom:10px;display:flex;gap:6px}
+#spCard .spbtns button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(220,215,255,.36);background:rgba(10,12,36,.42);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+#spCard .spbtns button:hover{background:rgba(164,147,255,.38)}
+#spCard .spbtns svg{width:16px;height:16px}
+#spCard [data-sp="play"] .pl,#spCard.stop [data-sp="play"] .pa,#spCard [data-sp="mute"] .off,#spCard [data-sp="mute"][aria-pressed="true"] .on{display:none}
+#spCard [data-sp="mute"][aria-pressed="true"] .off{display:block}
+#spCard.stop [data-sp="play"] .pl{display:block}
+#spCard.big{position:fixed;inset:0;z-index:300;height:auto;margin:0;border-radius:0}
+#spCard.big .spq{font-size:clamp(30px,5.2vw,80px)}
+#spCard.big .spstage{inset:84px 96px 84px}
+@media (max-width:899px){
+  :root[data-theme="space"]{--spbg:url("space-bg-m.webp");--sph:url("space-hero-m.webp");--sbh:max(300px,82vw)}
+  [data-theme="space"] main{padding-top:16px}
+  #spCard{margin:0 0 22px;border-radius:18px}
+  #spCard .sptop{left:20px;right:20px;top:20px;font-size:10px;letter-spacing:.12em}
+  #spCard .splogo{font-size:11.5px}
+  #spCard .spstage{inset:52px 20px 56px}
+  #spCard .spq{max-width:none;font-size:clamp(21px,6.3vw,30px)}
+  #spCard .spnav{display:none}
+  #spCard .spbar{left:20px;right:150px;bottom:18px;gap:4px}
+  #spCard .spbtns{right:16px;bottom:9px}
+  #spCard.big .spq{font-size:clamp(26px,8vw,44px)}
+  #spCard.big .spstage{inset:70px 22px 70px}
+}
+@media (orientation:portrait) and (max-width:899px){#spCard.big .spimg{background-image:url("space-hero-tall.webp")}}
+/* «Angry Birds» (24.10.2026, Андрей: «добавь тему энгри бердс в отклик из юнитки») — та же тема, что в Юнитке (Код\unitka, 23.10).
+   Картинки NeuralBox NB Pro, игра и физика — копии из Код\unitka\site, лежат в site_assets (build_pages.py кладёт их рядом со страницей).
+   Фон — остров свиней во весь экран (#abDeco: едет от мыши и при прокрутке, пролетают птицы, падают перья); шапка и нижнее меню —
+   деревянная доска с травой; карточки — кремовые плашки с толстой коричневой обводкой и объёмным краем; главные кнопки — красные
+   глянцевые, как Ред; выбор в переключателях — голубой глянец. Баннер #abCard — объёмная диорама с живой сценой (рогатка стреляет
+   сама), «ОТКЛИК» — кнопка: карточка переворачивается, на обороте игра (5 уровней), во весь экран — кнопкой. */
+:root[data-theme="birds"]{
+  color-scheme:light;
+  --bg:#52c1ec;--surface:#fffaf0;--surface2:#f6ecd6;--text:#2b1a0c;--muted:#76603f;--line:#e3cfa6;
+  --accent:#f5a300;--accent-ink:#8a4b00;--accent-soft:#fff1c2;
+  --primary:#e0241c;--primary-ink:#FFFFFF;--primary-soft:#ffe4d8;
+  --good:#2f8a10;--good-soft:#e2f5d3;--warn:#a86400;--warn-soft:#fff1c2;--bad:#d2261c;--bad-soft:#ffe0d9;
+  --wb:#7B2CBF;--wb-soft:#EFE3FA;--ozon:#005BFF;--ozon-soft:#E0EAFF;
+  --shadow:0 5px 0 #3b220e,0 12px 26px rgba(16,45,80,.28);
+  --display:"Rubik",system-ui,sans-serif;--body:"Rubik",system-ui,sans-serif;
+  --ol:-2px -2px 0 #2b1405,2px -2px 0 #2b1405,-2px 2px 0 #2b1405,2px 2px 0 #2b1405,0 -2px 0 #2b1405,0 2px 0 #2b1405,-2px 0 0 #2b1405,2px 0 0 #2b1405;
+  --ol1:-1px -1px 0 #2b1405,1px -1px 0 #2b1405,-1px 1px 0 #2b1405,1px 1px 0 #2b1405,0 -1px 0 #2b1405,0 1px 0 #2b1405,-1px 0 0 #2b1405,1px 0 0 #2b1405;
+  --ol3:-3px -3px 0 #2b1405,3px -3px 0 #2b1405,-3px 3px 0 #2b1405,3px 3px 0 #2b1405,0 -3px 0 #2b1405,0 3px 0 #2b1405,-3px 0 0 #2b1405,3px 0 0 #2b1405;
+  --wood:url("ab-wood.webp") 50% 50%/100% 100% no-repeat;
+  --grass:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16' viewBox='0 0 64 16'%3E%3Cpath fill='%233f8a0c' d='M0 0h64v8l-3 5-3-5-4 7-3-6-3 4-4-6-3 7-3-5-3 5-4-7-3 6-3-4-4 6-3-7-3 5-3-5-4 7-2-5L0 8Z'/%3E%3Cpath fill='%2389d12a' transform='translate(0 -2.6)' d='M0 0h64v8l-3 5-3-5-4 7-3-6-3 4-4-6-3 7-3-5-3 5-4-7-3 6-3-4-4 6-3-7-3 5-3-5-4 7-2-5L0 8Z'/%3E%3Crect width='64' height='3.2' fill='%23b6ee48'/%3E%3C/svg%3E");
+  --abh:clamp(220px,30vw,360px);--abt:clamp(46px,7vw,96px);--abp:min(2.4vw,26px);--abl:min(3.2vw,36px);
+}
+/* живой фон: остров свиней едет от мыши (--bx/--by) и при прокрутке; птицы пролетают дугой (abFly), перья падают и качаются */
+#abDeco{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#abDeco .abscw{position:absolute;inset:-50px}
+#abDeco .absc{position:absolute;inset:0;background:url("ab-scene.webp") 50% 62%/cover no-repeat;transform:translate3d(calc(var(--bx,0) * -18px),calc(var(--by,0) * -12px),0) scale(1.03);will-change:transform}
+#abDeco .abfly{position:absolute;left:0;top:0;width:var(--z);height:var(--z);background:url("ab-chars.webp") var(--c)/400% 300% no-repeat;filter:drop-shadow(0 10px 8px rgba(10,40,70,.28));will-change:transform}
+#abDeco .abft{position:absolute;top:-30px;width:var(--z);height:calc(var(--z) * .36);border-radius:50%;background:var(--c);box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);opacity:.9;
+  animation:ab-fall var(--d) linear var(--dl) infinite}
+#abDeco .abft::after{content:"";position:absolute;left:8%;right:8%;top:47%;height:1px;background:rgba(0,0,0,.22)}
+@keyframes ab-fall{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(28px,26vh) rotate(70deg)}50%{transform:translate(-14px,52vh) rotate(-30deg)}75%{transform:translate(24px,78vh) rotate(60deg)}100%{transform:translate(-6px,108vh) rotate(-20deg)}}
+@supports (animation-timeline: scroll()){
+  #abDeco .abscw{animation:ab-up linear both;animation-timeline:scroll(root)}
+  @keyframes ab-up{to{transform:translateY(-80px)}}
+}
+html.ab-play #abDeco *{animation-play-state:paused!important}
+/* шапка — деревянная доска, под ней трава */
+[data-theme="birds"] header.top{background:linear-gradient(180deg,rgba(255,240,200,.18),rgba(60,25,0,.18)),var(--wood);border-bottom:0;box-shadow:0 3px 0 #3b220e}
+[data-theme="birds"] header.top::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 3px);height:16px;pointer-events:none;background:var(--grass) 0 0/64px 16px repeat-x;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+[data-theme="birds"] .logo{color:#fff;font-weight:900;font-size:22px;text-shadow:var(--ol),0 4px 0 #2b1405}
+[data-theme="birds"] .logo .mark{width:36px;height:36px;margin:-6px -2px -6px 0;border-radius:0;background:url("ab-i-red.webp") center/contain no-repeat;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 rgba(43,20,5,.55))}
+[data-theme="birds"] .pilot{color:#fff;font-weight:600;text-shadow:var(--ol1),0 0 6px rgba(43,20,5,.7)}
+[data-theme="birds"] .gear{background:linear-gradient(#fffdf6,#f1e2c2);border:2.5px solid #3b220e;box-shadow:0 3px 0 #3b220e,inset 0 2px 0 #fff;color:#3b220e}
+[data-theme="birds"] .gear:active{transform:translateY(3px);box-shadow:none}
+[data-theme="birds"] .gear.active{color:#fff;background:linear-gradient(#ff7a5c,#e0241c 55%,#a8140d);border-color:#3b0d06;box-shadow:0 3px 0 #3b0d06,inset 0 2px 0 rgba(255,255,255,.45)}
+[data-theme="birds"] .modebar{padding-top:24px;background:#ffe0d9;color:#a8140d;border-bottom:3px solid #3b220e}
+/* меню внизу (телефон) — тоже доска с травой; выбранный раздел — красная глянцевая кнопка */
+[data-theme="birds"] nav.tabs{background:linear-gradient(180deg,rgba(255,240,200,.12),rgba(40,15,0,.3)),var(--wood);border-top:0;box-shadow:0 -3px 0 #3b220e}
+[data-theme="birds"] nav.tabs::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% + 2px);height:16px;pointer-events:none;background:var(--grass) 0 0/64px 16px repeat-x;transform:scaleY(-1)}
+[data-theme="birds"] nav.tabs button{background:transparent;border:2.5px solid transparent;color:#fff;font-weight:800;text-shadow:var(--ol1)}
+[data-theme="birds"] nav.tabs button svg{filter:drop-shadow(1px 0 0 #2b1405) drop-shadow(-1px 0 0 #2b1405) drop-shadow(0 1px 0 #2b1405) drop-shadow(0 -1px 0 #2b1405)}
+[data-theme="birds"] nav.tabs button.active{color:#fff;background:linear-gradient(#ff7a5c,#e0241c 55%,#a8140d);border-color:#3b0d06;box-shadow:0 3px 0 #3b0d06,inset 0 2px 0 rgba(255,255,255,.45)}
+[data-theme="birds"] nav.tabs .badge{background:#ffd21f;color:#2b1405;border:1.5px solid #3b220e;text-shadow:none;font-weight:800}
+[data-theme="birds"] main{position:relative;padding-top:38px}
+/* заголовки прямо на картинке — белые с обводкой, как в игре; пояснения — на кремовой плашке */
+[data-theme="birds"] main h1,[data-theme="birds"] .page>.stack>h2,[data-theme="birds"] .sect>h2{color:#fff;font-weight:900;letter-spacing:.01em;text-shadow:var(--ol),0 3px 0 #2b1405}
+[data-theme="birds"] main h1{font-size:25px}
+[data-theme="birds"] .sect>h2{padding-left:34px;background:url("ab-i-red.webp") 0 50%/27px 27px no-repeat}
+[data-theme="birds"] .sect:nth-of-type(3n+2)>h2{background-image:url("ab-i-chuck.webp")}
+[data-theme="birds"] .sect:nth-of-type(3n)>h2{background-image:url("ab-i-blues.webp")}
+[data-theme="birds"] .page>.stack>div:first-child>p:not(:empty){margin-top:8px;padding:7px 11px;background:rgba(255,250,240,.94);border:2px solid #3b220e;border-radius:12px;color:#5c4329;box-shadow:0 3px 0 #3b220e}
+[data-theme="birds"] .sect>span{padding:1px 9px;background:rgba(255,250,240,.94);border:1.5px solid #3b220e;border-radius:999px;color:#5c4329}
+[data-theme="birds"] label.f.sortbox{color:#fff;font-weight:700;text-shadow:var(--ol1)}
+[data-theme="birds"] .empty{background:rgba(255,250,240,.94);border:3px solid #3b220e;border-radius:18px;color:#5c4329;font-weight:600;box-shadow:var(--shadow)}
+/* карточки — кремовые плашки с толстой обводкой и объёмным краем; заголовок карточки — с головой свиньи */
+[data-theme="birds"] :is(.card,.rev,.rule,.skill,.skill-item,.stat){background:linear-gradient(180deg,#fffdf7,#fff4dc);border:3px solid #3b220e;border-radius:18px;box-shadow:var(--shadow),inset 0 2px 0 #fff}
+[data-theme="birds"] :is(.card,.rule)>:is(h2,h3):first-child{padding-left:29px;background:url("ab-i-pig.webp") 0 50%/23px 23px no-repeat}
+[data-theme="birds"] .rev{border-left-width:9px}
+[data-theme="birds"] .rev.s-review{border-left-color:#f5b400}
+[data-theme="birds"] :is(.rev.s-auto,.rev.s-sent){border-left-color:#5cb51c}
+[data-theme="birds"] :is(.rev.s-manual,.rev.s-quar){border-left-color:#8c7556}
+[data-theme="birds"] .rev.s-quar{border-left-style:dashed}
+[data-theme="birds"] .reply{background:#eaf6ff;border:2px solid #3b220e;border-radius:14px}
+[data-theme="birds"] .note{background:#fff1c2;border:2px solid #3b220e;color:#5c4329;box-shadow:0 3px 0 #3b220e}
+[data-theme="birds"] .chip{border:1.5px solid #3b220e;font-weight:700}
+[data-theme="birds"] .stat .n{font-weight:900}
+/* кнопки — объёмные, вдавливаются; главная — красная глянцевая */
+[data-theme="birds"] .btn{background:linear-gradient(#fff,#f3e6c8);border:2px solid #3b220e;box-shadow:0 3px 0 #3b220e,inset 0 2px 0 rgba(255,255,255,.7);font-weight:700;transition:transform .08s,box-shadow .08s}
+[data-theme="birds"] .btn:not([disabled]):active{transform:translateY(3px);box-shadow:0 0 0 #3b220e}
+[data-theme="birds"] .btn.primary{background:linear-gradient(#ff7a5c,#e0241c 55%,#ad150e);color:#fff;border-color:#3b0d06;box-shadow:0 3px 0 #3b0d06,inset 0 2px 0 rgba(255,255,255,.45);text-shadow:0 1px 0 #6e0d06}
+[data-theme="birds"] .btn.ghost{background:rgba(255,253,246,.9)}
+[data-theme="birds"] .btn.danger{color:#c4170f}
+[data-theme="birds"] .filters button{border:2px solid #3b220e;box-shadow:0 3px 0 #3b220e;font-weight:700}
+[data-theme="birds"] .filters button:not([data-v=kab1]):not([data-v=kab2]):not([data-v=oz]){background:linear-gradient(#fff,#f3e6c8);color:var(--text)}
+[data-theme="birds"] .filters button.active:not([data-v=kab1]):not([data-v=kab2]):not([data-v=oz]){background:linear-gradient(#ff7a5c,#e0241c 55%,#ad150e);color:#fff;border-color:#3b0d06;text-shadow:0 1px 0 #6e0d06}
+[data-theme="birds"] .seg{background:#f3e6c8;border:2px solid #3b220e;box-shadow:0 3px 0 #3b220e}
+[data-theme="birds"] .seg button{color:#5c4329;font-weight:600}
+[data-theme="birds"] .seg button.active{background:linear-gradient(#8fdcff,#2f8fd6 60%,#1d63a8);color:#fff;text-shadow:0 1px 0 #0c3a66;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.45)}
+[data-theme="birds"] :is(textarea,input[type=text],input[type=password],select){background:#fff;border:2px solid #3b220e;color:var(--text);text-shadow:none;font-weight:400}
+[data-theme="birds"] .sw{background:#d9c49b;box-shadow:0 0 0 2px #3b220e,inset 0 2px 0 rgba(0,0,0,.15)}
+[data-theme="birds"] .sw.on{background:linear-gradient(#c4f56a,#5cb51c 55%,#2f7a0a)}
+[data-theme="birds"] .sw::after{box-shadow:0 0 0 2px #3b220e}
+[data-theme="birds"] .toast{background:linear-gradient(rgba(40,15,0,.12),rgba(40,15,0,.22)),var(--wood);color:#fff;font-weight:800;text-shadow:var(--ol1);border:3px solid #3b220e;box-shadow:0 4px 0 #3b220e,0 10px 24px rgba(0,0,0,.3)}
+[data-theme="birds"] .login{background:#52c1ec url("ab-scene-m.webp") 50% 50%/cover no-repeat}
+[data-theme="birds"] .tmenu{background:#fffaf0;border:2px solid #3b220e;box-shadow:0 5px 0 #3b220e,0 14px 30px rgba(0,0,0,.25)}
+[data-theme="birds"] .tmenu .tgrp{font-weight:800;color:#8a5a2b}
+@media (min-width:900px){                                             /* ПК: меню слева — кремовые плашки на картинке, без доски */
+  [data-theme="birds"] nav.tabs{background:transparent;box-shadow:none;border-right:0;padding-top:30px}
+  [data-theme="birds"] nav.tabs::before{display:none}
+  [data-theme="birds"] nav.tabs button{background:linear-gradient(#fffdf6,#f1e2c2);border-color:#3b220e;color:#2b1a0c;text-shadow:none;box-shadow:0 3px 0 #3b220e,inset 0 2px 0 #fff}
+  [data-theme="birds"] nav.tabs button svg{filter:none}
+  [data-theme="birds"] nav.tabs button.active{color:#fff;background:linear-gradient(#ff7a5c,#e0241c 55%,#a8140d);border-color:#3b0d06;text-shadow:0 1px 0 #6e0d06}
+  [data-theme="birds"] main{padding-top:40px}
+}
+/* карточка-баннер: лицо — объёмная диорама (небо дальше, земля и живая сцена ближе), «ОТКЛИК» и Чак впереди; оборот — игра */
+#abCard{position:relative;height:var(--abh);margin:0 0 32px;--tx:0;--ty:0}
+#abCard .abin{position:absolute;inset:0}
+#abCard .abf{position:absolute;inset:0;border:3px solid #3b220e;border-radius:18px;box-shadow:0 7px 0 #3b220e,0 18px 34px rgba(16,45,80,.35);overflow:hidden;background:#52c1ec}
+#abCard .abfr{perspective:900px}
+#abCard .abfr::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 -40px 50px -30px rgba(40,20,0,.35)}
+#abCard .ab3d{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(calc(var(--tx) * 5deg)) rotateX(calc(var(--ty) * -3.5deg))}
+#abCard :is(.absky,.abrun){position:absolute;left:-4%;top:-4%;width:108%;height:108%;display:block}
+#abCard .absky{background:url("ab-land.webp") 50% 78%/cover no-repeat;transform:translateZ(-90px) scale(1.1)}
+#abCard .abrun{pointer-events:none}
+#abCard:not(.anim).flip .abfr,#abCard:not(.anim):not(.flip) .abbk{visibility:hidden}
+#abCard.flip .abfr,#abCard:not(.flip) .abbk{pointer-events:none}
+#abCard.anim{perspective:1800px}
+#abCard.anim .abin{transform-style:preserve-3d}
+#abCard.anim.tr .abin{transition:transform .9s cubic-bezier(.3,.1,.2,1)}
+#abCard.anim.flip .abin{transform:rotateY(180deg)}
+#abCard.anim .abf{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#abCard.anim .abbk{transform:rotateY(180deg)}
+#abCard .abbk{background:#52c1ec}
+#abCard .abgame{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;outline:0}
+/* «ОТКЛИК» — как логотип игры: буквы вразнобой, красные глянцевые, толстая обводка, объём; рядом «▶ ИГРАТЬ» */
+#abCard .abtitle{position:absolute;z-index:3;left:var(--abl);top:var(--abp);margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transform:translate(calc(var(--tx) * -8px),calc(var(--ty) * -6px))}
+#abCard .abt{display:flex;font:900 var(--abt)/1.05 "Rubik",var(--body);letter-spacing:.01em;padding:0 .05em .12em 0}
+#abCard .abt b{position:relative;display:inline-block;font-weight:900;color:#c4170f;text-shadow:var(--ol3),0 5px 0 #6b1006,0 8px 0 #2b1405,0 14px 16px rgba(0,0,0,.35);
+  transform:rotate(var(--r)) translateY(var(--y));transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+#abCard .abt b::after{content:attr(data-l);position:absolute;left:0;top:0;text-shadow:none;background:linear-gradient(180deg,#ffb79c 0%,#ff5a3a 30%,#e3211a 58%,#a8100a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#abCard .abtitle:hover .abt b,#abCard .abtitle:focus-visible .abt b{transform:rotate(calc(var(--r) * -1)) translateY(calc(var(--y) - 5px))}
+#abCard .abtitle:active .abt b{transform:rotate(var(--r)) translateY(calc(var(--y) + 2px)) scale(.97)}
+#abCard .abtitle:focus-visible{outline:3px solid #fff;outline-offset:8px;border-radius:.3em}
+#abCard .abgo{position:absolute;right:-.5em;bottom:-.7em;font:900 clamp(12px,1.35vw,17px)/1 "Rubik",var(--body);letter-spacing:.03em;color:#fff;text-shadow:0 2px 0 #173d04;white-space:nowrap;
+  background:linear-gradient(#c4f56a,#5cb51c 55%,#2f7a0a);border:3px solid #173d04;border-radius:999px;padding:.45em .95em;box-shadow:0 4px 0 #173d04,inset 0 2px 0 rgba(255,255,255,.55);transform:rotate(-4deg);animation:ab-go 1.4s ease-in-out infinite}
+@keyframes ab-go{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(-4deg) scale(1.08)}}
+#abCard .abprize{position:absolute;z-index:3;left:calc(var(--abl) + 6px);bottom:2.4%;cursor:pointer;font:800 clamp(12px,1.35vw,17px)/1.15 "Rubik",var(--body);color:#3b220e;
+  white-space:nowrap;background:linear-gradient(#fff07a,#ffc21a);border:2.5px solid #3b220e;border-radius:999px;padding:.42em .9em;box-shadow:0 3px 0 #3b220e,inset 0 2px 0 rgba(255,255,255,.6);transform:rotate(-2deg);-webkit-tap-highlight-color:transparent}
+#abCard .abprize:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#abCard .abprize .sm{display:none}
+/* Чак вылетает из рамки к зрителю — едет сильнее всех слоёв */
+#abCard .abpop{position:absolute;z-index:4;right:2%;top:-15%;width:clamp(76px,10.5vw,130px);aspect-ratio:1;pointer-events:none;background:url("ab-chars.webp") 100% 0/400% 300% no-repeat;
+  filter:drop-shadow(0 16px 12px rgba(10,30,60,.35));transform:translate(calc(var(--tx) * 20px),calc(var(--ty) * 14px)) rotate(-14deg);transition:opacity .3s}
+#abCard .abpop::after{content:"";position:absolute;right:88%;top:46%;width:120%;height:6%;border-radius:4px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85));box-shadow:0 -14px 0 -1px rgba(255,255,255,.6),0 14px 0 -1px rgba(255,255,255,.5)}
+#abCard.flip .abpop,#abCard.anim .abpop{opacity:0}
+/* кнопки игры на обороте: пауза, звук, во весь экран, назад */
+#abCard .abbtns{position:absolute;z-index:3;top:8px;right:8px;display:flex;gap:6px}
+#abCard .abbtns button{width:36px;height:36px;border-radius:50%;border:2.5px solid #3b220e;background:linear-gradient(#fffdf6,#f1e2c2);color:#3b220e;display:grid;place-items:center;padding:0;box-shadow:0 3px 0 #3b220e,inset 0 2px 0 #fff;cursor:pointer}
+#abCard .abbtns button:active{transform:translateY(3px);box-shadow:none}
+#abCard .abbtns svg{width:18px;height:18px;display:block}
+#abCard .abbtns [data-ab="mute"] .off,#abCard .abbtns [data-ab="mute"][aria-pressed="true"] .on{display:none}
+#abCard .abbtns [data-ab="mute"][aria-pressed="true"] .off{display:block}
+#abCard.big{position:fixed;inset:0;z-index:300;height:auto;margin:0}
+#abCard.big .abf{border-radius:0;border:0;box-shadow:none}
+#abCard.big .abfr{visibility:hidden}
+html.ab-big{overflow:hidden}
+@media (orientation: portrait){                                       /* во весь экран стоя — игра широкой полосой по центру */
+  #abCard.big .abbk{background:#1d4f7a}
+  #abCard.big .abgame{inset:auto 0;top:50%;height:min(100%,calc(100vw / 1.6));transform:translateY(-50%)}
+  #abCard.big .abbk::after{content:"Поверните телефон — будет крупнее";position:absolute;left:0;right:0;top:calc(50% + 100vw / 3.2 + 18px);text-align:center;color:#fff;font:800 14px/1.2 "Rubik",sans-serif;text-shadow:0 2px 0 #0c2f5c}
+}
+@media (max-width:640px){
+  :root[data-theme="birds"]{--abh:50vw;--abt:9.8vw;--abp:3vw;--abl:3.6vw}
+  #abDeco .absc{background-image:url("ab-scene-m.webp");background-position:50% 50%}
+  [data-theme="birds"] main{padding-top:30px}
+  [data-theme="birds"] .logo{font-size:20px}
+  #abCard{margin:0 0 24px}
+  #abCard .abprize{bottom:1.6%;font-size:10.5px;padding:.36em .8em;max-width:64%}
+  #abCard .abgo{font-size:10.5px;right:-1em;bottom:-.95em;border-width:2.5px}
+  #abCard .abt b{text-shadow:var(--ol),0 3px 0 #6b1006,0 5px 0 #2b1405,0 8px 10px rgba(0,0,0,.3)}
+  #abCard .abpop{width:19vw;top:-11%;right:1%}
+  #abCard .abbtns{top:6px;right:6px;gap:5px}
+  #abCard .abbtns button{width:31px;height:31px;border-width:2px}
+  #abCard .abbtns svg{width:16px;height:16px}
+  #abCard .abprize .lg{display:none} #abCard .abprize .sm{display:inline}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="logo"><span class="mark">✎</span>Отклик</div>
+  <div class="pilot"><span class="dot" id="runDot"></span><span id="runText">Загрузка…</span></div>
+  <button class="gear" id="btnSound" aria-label="Звук" aria-pressed="false" hidden><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path d="m17 9 5 6M22 9l-5 6"/></svg></button>
+  <button class="gear" id="btnTheme" aria-label="Тема" title="Светлая / тёмная"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c-4 1-8-3-9-9z"/></svg></button>
+  <button class="gear" id="btnSettings" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+<div class="modebar" id="modeBar" hidden></div>
+
+<nav class="tabs" id="nav">
+  <button data-page="reviews"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.3.9-4.5 4.4 1 6.1L12 17l-5.5 3 1-6.1L3 9.5l6.3-.9z"/></svg>Отзывы<span class="badge" id="badgeR" hidden></span></button>
+  <button data-page="questions"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Вопросы<span class="badge" id="badgeQ" hidden></span></button>
+  <button data-page="rules"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Правила</button>
+  <button data-page="know"><svg viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z"/><path d="M8 8h8M8 12h6"/></svg>Знания</button>
+  <button data-page="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Аналитика</button>
+  <button data-page="todo"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Что делать<span class="badge" id="badgeT" hidden></span></button>
+</nav>
+
+<main>
+<!-- ОТЗЫВЫ и ВОПРОСЫ: одна разметка на два раздела -->
+<section class="page" id="page-reviews"></section>
+<section class="page" id="page-questions"></section>
+
+<!-- ПРАВИЛА -->
+<section class="page" id="page-rules">
+  <div class="stack">
+    <div><h1>Правила</h1><p class="muted small" id="rulesNote"></p></div>
+    <div class="card stack">
+      <div class="toggle"><div><b>Автоответ на 5★</b><div class="small muted">Включён: на все отзывы 5★ — с текстом и без, с фото и без — ответ уходит сам сразу, как только написан, без вашей проверки. Если ответ не прошёл проверку, сервис переписывает его сам. Выключен: каждый ответ ждёт кнопки «Отправить». На 1–4★ и на вопросы сервис сам не отвечает никогда.</div></div><button class="sw" id="cAuto5" aria-label="Автоответ на 5 звёзд"></button></div>
+      <div class="toggle"><div><b>Отправлять ответы на 1–4★</b><div class="small muted">Выключено: ответы на отзывы 1–4★ можно готовить, но на площадку они не уходят, даже после кнопки «Отправить». Включено: уходят после вашей проверки. Карантин Каб 1 это не открывает.</div></div><button class="sw" id="cLow" aria-label="Отправлять ответы на 1–4 звезды"></button></div>
+      <div class="toggle"><div><b>Не предлагать возврат</b><div class="small muted">Включено: ни в ответах на отзывы, ни в ответах на вопросы сервис не предлагает возврат, замену и оформление брака. Если слово «возврат» всё же попало в черновик, он пометится и не уйдёт сам.</div></div><button class="sw" id="cNoRet" aria-label="Не предлагать возврат"></button></div>
+      <div class="toggle"><div><b>Сводка в Telegram</b><div class="small muted">Одно короткое сообщение ботом в рабочую группу магазина, когда появилось новое на проверку. Никого не отмечает.</div></div><button class="sw" id="cTg" aria-label="Сводка в Telegram"></button></div>
+      <div class="toggle"><div><b>Отзывы с фото — всегда на проверку</b><div class="small muted">Фото чаще всего про брак или несоответствие</div></div><button class="sw" id="cPhoto" aria-label="Фото на проверку"></button></div>
+    </div>
+    <h2>По оценкам</h2>
+    <div class="stack" id="rulesList"></div>
+    <div class="card stack">
+      <h2>Голос магазина</h2>
+      <div class="grid2">
+        <label class="f">Название магазина<input type="text" id="cBrand"></label>
+        <label class="f">Подпись в конце ответа<input type="text" id="cSigner"></label>
+      </div>
+      <label class="f">Обращение<select id="cAddress"><option value="вы">на «вы»</option><option value="ты">на «ты»</option></select></label>
+      <label class="f">Стоп-слова через запятую. Отзыв с ними всегда идёт на проверку<textarea id="cStop" style="min-height:64px"></textarea></label>
+      <label class="f">Что нельзя обещать<input type="text" id="cNever"></label>
+      <div class="row"><button class="btn primary" id="btnSaveVoice">Сохранить</button><span class="small muted" id="voiceSaved"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ЗНАНИЯ -->
+<section class="page" id="page-know">
+  <div class="stack">
+    <div><h1>Знания</h1><p class="muted small">Всё, что сервис усвоил и использует в ответах. Обучение идёт по ходу работы: из ваших правок и ответов. Любое знание можно поправить, выключить или удалить.</p></div>
+    <div class="card"><div class="toggle"><div><b id="learnTitle">Обучение идёт</b><div class="small muted" id="learnNote"></div></div><button class="btn" id="btnLearn">Стоп обучение</button></div></div>
+    <div class="card stack" id="skillForm">
+      <h2 id="sfTitle">Добавить знание</h2>
+      <div class="grid2">
+        <label class="f">Вид<select id="sfKind"><option value="rule">Правило ответа</option><option value="style">Стиль</option><option value="product">Знание о товаре</option></select></label>
+        <label class="f">Где применять<select id="sfScope"><option value="all">Везде</option><option value="reviews">Только отзывы</option><option value="questions">Только вопросы</option></select></label>
+      </div>
+      <label class="f" id="sfArtWrap">Артикул продавца (для знания о товаре)<input type="text" id="sfArt" placeholder="например: Уплотнитель белый"></label>
+      <label class="f">Короткое название<input type="text" id="sfName" placeholder="например: Не желтеет"></label>
+      <label class="f">Текст знания<textarea id="sfText" placeholder="Факт или правило одной-двумя фразами. Для товара можно списком, по строке на факт."></textarea></label>
+      <div class="actions"><button class="btn primary" id="btnSkillSave">Сохранить</button><button class="btn ghost" id="btnSkillCancel" hidden>Отмена</button></div>
+    </div>
+    <div class="sect"><h2>Стиль и правила</h2><span class="small muted" id="cntStyle"></span></div>
+    <div class="stack" id="skillsStyle"></div>
+    <div class="sect"><h2>Знания о товарах</h2><span class="small muted" id="cntProd"></span></div>
+    <input type="text" id="skillSearch" placeholder="Поиск по артикулу или тексту">
+    <div class="stack" id="skillsProd"></div>
+    <div class="sect"><h2>Память правок</h2><span class="small muted">ваши исправления черновиков: было → стало</span></div>
+    <div class="stack" id="editsList"></div>
+  </div>
+</section>
+
+<!-- АНАЛИТИКА -->
+<section class="page" id="page-stats">
+  <div class="stack">
+    <div><h1>Аналитика отзывов</h1><p class="muted small" id="statNote"></p></div>
+    <div class="seg wide" id="statScope"><button data-v="all">Все вместе</button><button data-v="kab1">WB Каб 1</button><button data-v="kab2">WB Каб 2</button></div>
+    <div class="seg wide" id="statDays"><button data-v="7">7 дней</button><button data-v="30">30 дней</button><button data-v="90">90 дней</button><button data-v="180">180 дней</button></div>
+    <div class="grid2">
+      <div class="stat"><div class="eyebrow">Отзывов за период</div><div class="n" id="aRev">0</div><div class="sub" id="aRevSub"></div></div>
+      <div class="stat"><div class="eyebrow">Средняя оценка</div><div class="n" id="aAvg">—</div><div class="sub" id="aAvgSub"></div></div>
+      <div class="stat"><div class="eyebrow">Изменение средней</div><div class="n" id="aTrend">—</div><div class="sub" id="aTrendSub"></div></div>
+      <div class="stat"><div class="eyebrow">Негатив 1–3★</div><div class="n warn" id="aNeg">0</div><div class="sub" id="aNegSub"></div></div>
+      <div class="stat"><div class="eyebrow">Без ответа</div><div class="n" id="aUn">0</div><div class="sub">за этот период</div></div>
+    </div>
+    <div class="card stack" id="cmpCard"><h3>Сравнение магазинов</h3><div class="scroll"><table class="tbl" id="tblCab"></table></div></div>
+    <div class="card stack"><h3 id="barsTitle">Отзывы по дням</h3><div class="bars" id="bars"></div><div class="axis"><span id="ax0"></span><span>сегодня</span></div></div>
+    <div class="card stack"><h3>Распределение оценок</h3><div class="dist" id="dist"></div></div>
+    <div class="card stack"><h3>Причины негатива</h3><div class="reasons" id="reasons"></div></div>
+    <div class="card stack"><div class="row" style="justify-content:space-between"><h3>По категориям</h3><span class="small muted">нажмите на заголовок столбца для сортировки</span></div><div class="scroll fixh cat"><table class="tbl" id="tblCat"></table></div></div>
+    <div class="card stack"><div class="row" style="justify-content:space-between"><h3>По товарам</h3><span class="small muted">нажмите на заголовок столбца для сортировки</span></div><div class="scroll fixh prod"><table class="tbl" id="tblProd"></table></div></div>
+  </div>
+</section>
+
+<!-- ЧТО ДЕЛАТЬ (Каб 1): тот же расчёт, что лист «Что делать (Каб 1)» таблицы негатива WB (Бондарев 18.11) -->
+<section class="page" id="page-todo">
+  <div class="stack">
+    <div><h1>Что делать · WB Каб 1</h1><p class="muted small" id="todoNote"></p></div>
+    <div id="todoBody" class="stack"></div>
+  </div>
+</section>
+
+<!-- НАСТРОЙКИ -->
+<section class="page" id="page-settings">
+  <div class="stack">
+    <div class="row"><button class="btn sm ghost" id="btnBack">← Назад</button></div>
+    <h1>Настройки</h1>
+    <div class="card stack">
+      <h2>Кто вы</h2>
+      <p class="small" id="roleText" hidden></p>
+      <div class="row"><div class="seg" id="roleSeg"><button data-v="owner">Владелец</button><button data-v="manager">Менеджер</button></div></div>
+      <p class="small muted">Владелец меняет правила и автопилот. Менеджер проверяет очередь и пополняет знания. Сами правила, автопилот и Telegram настраиваются во вкладке «Правила».</p>
+    </div>
+    <div class="card stack"><h2>Состояние сервиса</h2><div class="reasons" id="statusBox"></div></div>
+    <div class="card stack" id="runsCard" hidden><h2>Прогоны</h2><p class="small muted">Сбор идёт каждые 15 минут, отправка одобренного — каждые 3 минуты, когда есть что отправить. ✓ — прошло без ошибок, ✕ — был сбой.</p><div id="runsBox"></div></div>
+    <div class="card stack">
+      <h2>Как это работает</h2>
+      <p class="small">Воркер на компьютере магазина раз в полчаса забирает новые отзывы и вопросы, пишет черновики и выкладывает их сюда. Вы проверяете и нажимаете «Отправить». При следующем прогоне ответ уходит на площадку. Отзывы и вопросы Ozon тоже приходят сюда.</p>
+    </div>
+    <div class="card stack" id="orCard" hidden><h2>Мгновенная «Переписать ИИ»</h2><p class="small muted">Кнопка «Переписать ИИ» отвечает за несколько секунд, если вставить сюда ключ OpenRouter (openrouter.ai → Keys). Ключ вставляет только владелец, один раз: он сохраняется в настройках магазина и сам начинает работать у всех сотрудников (в течение нескольких минут). Бесплатные модели: до 50 запросов в день, после разового пополнения счёта на 10 $ — до 1000. Без ключа кнопка оставляет заявку, и ответ переписывается при следующем прогоне.</p>
+      <label class="f">Ключ OpenRouter<input type="password" id="orKey" name="otklik-or-key" autocomplete="new-password" data-lpignore="true" placeholder="sk-or-…"></label>
+      <label class="f">Модель<select id="orModel"></select></label>
+      <div class="row"><button class="btn primary" id="btnOrSave">Сохранить</button><span class="small muted" id="orSaved"></span></div></div>
+    <div class="card stack" id="appCard" hidden><h2>Приложение на телефон</h2><p class="small muted">Сайт можно поставить как приложение: значок на главном экране, открывается на весь экран. На Android откройте сайт в Chrome → меню ⋮ → «Установить приложение» (или «Добавить на главный экран»). На компьютере — значок установки в адресной строке Chrome.</p><div class="row"><button class="btn primary" id="btnInstall" hidden>Установить приложение</button></div></div>
+    <div class="card stack" id="accessCard" hidden><h2>Доступ</h2><p class="small" id="accessText"></p><p class="small muted" id="mkeyHelp">Как пустить сотрудника: 1) на GitHub сделайте отдельный ключ только для хранилища otklik-data (без otklik-owner) — с ним нельзя менять правила; 2) вставьте его сюда; 3) нажмите кнопку — скопируется готовая ссылка на сайт, в которую этот ключ уже вшит. Отправьте её сотруднику: он откроет ссылку, впишет имя и войдёт, ничего не вставляя.</p><label class="f" id="mkeyWrap" hidden>Ключ для сотрудников (не ваш ключ владельца)<input type="password" id="mKey" autocomplete="off" placeholder="github_pat_…"></label><div class="row"><button class="btn primary" id="btnInvite">Скопировать ссылку для сотрудника</button><button class="btn" id="btnLogout">Выйти на этом устройстве</button></div><input type="text" id="inviteBox" readonly hidden><p class="small muted" id="inviteNote">Ссылка работает как ключ: отправляйте её только своим людям личным сообщением. Сотрудник ушёл — удалите его ключ на GitHub и сделайте новый.</p></div>
+    <div class="card stack" id="demoCard"><h2>Демо-данные</h2><p class="small muted">Вернуть примеры к начальному виду. На живые данные не влияет.</p><button class="btn danger" id="btnReset">Сбросить демо</button></div>
+  </div>
+</section>
+</main>
+</div>
+<div class="login" id="login" hidden><div class="card stack">
+  <h1>Вход в «Отклик»</h1>
+  <p class="small muted" id="lgHint">Введите ключ доступа. Его выдаёт владелец магазина. Ключ хранится только в этом браузере.</p>
+  <label class="f">Ваше имя<input id="lgName" type="text" maxlength="30" autocomplete="name" placeholder="Например: Анна"></label>
+  <label class="f">Ключ доступа<input id="lgToken" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+  <p class="small" id="lgErr" style="color:var(--bad)" hidden></p>
+  <div class="row"><button class="btn primary" id="lgGo">Войти</button><button class="btn ghost" id="lgDemo">Посмотреть демо</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= СПРАВОЧНИКИ ================= */
+const HIDE_KABS=[];        // Андрей 27.10: «скрой с отклика каб1 ВБ вообще»; 29.10 — Каб 1 воркер выгружает только плохие отзывы, где покупатель ответил на промокод
+const HIDE_STATS=["kab1"]; // статистику Каб 1 по-прежнему не показываем
+const SHOW_QUAR=false;     // вкладки «Карантин» нет: до ответа покупателя на промокод отзыва в «Отклике» быть не должно (Андрей 29.10)
+const CABS=[{id:"kab1",label:"WB Каб 1",full:"WB · Каб 1",platform:"wb"},{id:"kab2",label:"WB Каб 2",full:"WB · Каб 2",platform:"wb"},{id:"oz",label:"Ozon",full:"Ozon",platform:"ozon"},{id:"ym",label:"Маркет",full:"Яндекс Маркет",platform:"ym"}].filter(c=>!HIDE_KABS.includes(c.id));
+const TYPES={thanks:"Благодарность",thanks_reco:"Благодарность + рекомендация",clarify:"Разбор замечания",apology:"Извинение + решение",escalate:"Извинение + возврат по браку"};
+const TONES={friendly:"Дружелюбно",formal:"Официально",expert:"Экспертно"};
+const MODES={auto:"Отвечает сам",draft:"Черновик мне",manual:"Вручную"};
+const STAR_HINT={5:"довольные",4:"довольные с замечанием",3:"сомневаются",2:"недовольны",1:"очень недовольны",0:"только оценка 4–5★, без текста: здесь тип и тон ответа; на 5★ без текста сервис отвечает сам, если включён автоответ на 5★"};
+const autoOn=(c,k)=>!!c.autopilot&&!!c.rules[k]&&c.rules[k].mode==="auto";          // автоответ включён именно для оценки k (4 или 5)
+const shownMode=(c,k,r)=>r.mode!=="auto"?r.mode:(k===0?"auto":(((k===4||k===5)&&autoOn(c,k))?"auto":"draft"));   // «отвечает сам» показываем, только когда он действительно работает
+const DEFAULT_CONFIG={learning:true,autopilot:false,tg_mode:"off",photo_to_review:true,brand:"Наш магазин",signer:"Команда магазина",address:"вы",
+  stop_words:["брак","подмена","верните деньги","суд","обман","мошенник","не тот товар","пустая коробка"],never_promise:"скидки, возврат денег напрямую, замену без оформления возврата, наличие на складе",
+  rules:{5:{mode:"auto",type:"thanks_reco",tone:"friendly"},4:{mode:"auto",type:"thanks",tone:"friendly"},3:{mode:"draft",type:"clarify",tone:"expert"},2:{mode:"draft",type:"apology",tone:"formal"},1:{mode:"manual",type:"escalate",tone:"formal"},0:{mode:"auto",type:"thanks",tone:"friendly"}}};
+const KEY="otklik.v3";
+
+/* ================= УТИЛИТЫ ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const ARM={};
+function ask(key,msg){const t=Date.now();if(ARM[key]&&t-ARM[key]<7000){delete ARM[key];return true;}ARM[key]=t;toast(msg+" Нажмите ещё раз, чтобы подтвердить.");return false;}
+const ERR_RU={invalid_argument:"база отклонила запись",quota_exceeded:"база переполнена",resource_exhausted:"слишком много запросов, подождите минуту",unavailable:"база временно недоступна",revoked:"доступ к базе отозван, обновите страницу",not_granted:"доступ к базе не выдан этой странице",not_found:"запись не найдена",no_db:"база не подключена",gh_auth:"ключ доступа не подходит или отозван",gh_notfound:"данные магазина не найдены, проверьте ключ доступа",gh_readonly:"ключ доступа только для чтения, попросите у владельца ключ с правом записи",gh_limit:"GitHub просит подождать: слишком много запросов",gh_conflict:"одновременная правка, попробуйте ещё раз",gh_http:"GitHub временно недоступен",gh_net:"нет связи с интернетом",gh_unsupported:"действие недоступно",gh_notowner:"правила меняет только владелец со своим ключом"};
+const errText=e=>(e&&e.code&&(ERR_RU[e.code]||e.code))||"неизвестная ошибка";
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),3200);}
+/* здоровье сервиса: последний сбор со сбоем или прогонов не было дольше 40 минут (обычный интервал — 15) */
+function runHealth(st){
+  if(!st)return {bad:false};
+  const runs=Array.isArray(st.runs)?st.runs:[],last=runs.find(x=>x.kind==="сбор");
+  const mins=Math.floor((Date.now()-new Date(st.last_run))/6e4);
+  if(!isNaN(mins)&&mins>40)return {bad:true,text:"Сервис не запускался "+(mins<120?mins+" мин":Math.floor(mins/60)+" ч")+" — проверьте, включён ли компьютер"};
+  if(last&&!last.ok)return {bad:true,text:"Сбой прогона "+fmtDate(last.at)+" — подробности в настройках"};
+  return {bad:false};
+}
+function runsHtml(st){
+  const runs=st&&Array.isArray(st.runs)?st.runs:[];
+  if(!runs.length)return '<p class="small muted">Журнал появится после ближайшего прогона.</p>';
+  return '<div class="runs">'+runs.map(x=>{
+    const what=x.kind==="сбор"?`новых ${x.collected||0}`+(x.moved?`, из карантина в работу ${x.moved}`:"")+(x.quarantine!=null?`, в карантине ${x.quarantine}`:"")
+      :x.kind==="отправка"?`отправлено ${x.sent||0}`:`написано ${x.written||0}, отправлено ${x.sent||0}`;
+    return `<span class="${x.ok?"ok":"no"}">${x.ok?"✓":"✕"}</span><span>${fmtDate(x.at)} · ${esc(x.kind)}: ${what}${x.errors&&x.errors.length?`<br><span class="small" style="color:var(--bad)">${esc(x.errors.join("; "))}</span>`:""}</span>`;
+  }).join("")+"</div>";
+}
+function plural(n,a,b,c){n=Math.abs(n)%100;const k=n%10;return n>10&&n<20?c:k===1?a:k>=2&&k<=4?b:c;}
+/* срок WB: после первого ответа покупателя в чате 3 дня — он ещё может исправить отзыв; потом отзыв 1–3★ публикуется и на него можно отвечать */
+function deadlineChip(r){
+  if(!r.deadline)return "";const ms=new Date(r.deadline)-Date.now();if(isNaN(ms))return "";
+  if(ms<=0)return '<span class="chip auto" title="Покупатель ответил в чате больше 3 дней назад — исправить отзыв он уже не может">срок исправления вышел</span>';
+  return `<span class="chip review" title="До этого времени покупатель может исправить отзыв — не отвечаем">исправление до ${fmtDate(r.deadline)}</span>`;
+}
+function fmtDate(v){const d=new Date(v);if(isNaN(d))return "";return d.toLocaleDateString("ru-RU",{day:"numeric",month:"short"})+", "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});}
+function starsHtml(n){let s="";for(let i=1;i<=5;i++)s+=`<span class="${i<=n?"":"off"}">★</span>`;return `<span class="stars" aria-label="${n} из 5">${s}</span>`;}
+const cabOf=id=>CABS.find(c=>c.id===id)||CABS[0];
+const cabFull=c=>{const st=D.status();return (st&&st.cabs&&st.cabs[c.id])||c.full;};   // полные названия магазинов приходят из данных, в коде сайта их нет
+const normArt=a=>String(a||"").trim().toLowerCase().replace(/\s+/g," ");
+const newId=p=>p+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);
+
+function checkRules(t){
+  t=t||"";const out=[];
+  if(/https?:\/\/|www\.|\b[\w-]+\.(ru|com|рф|net|org)\b/i.test(t))out.push("ссылка");
+  if(/\+?\d[\d\s\-()]{8,}\d/.test(t))out.push("телефон");
+  if(/[\w.+-]+@[\w-]+\.\w+|(^|[^\w])@\w{3,}|telegram|whatsapp|ватсап|вотсап|телеграм|вайбер|viber/i.test(t))out.push("контакты");
+  if(/(^|[^A-Za-zА-Яа-яЁё])[A-ZА-ЯЁ]{5,}(?![A-Za-zА-Яа-яЁё])/.test(t))out.push("слово КАПСОМ");
+  if(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(t))out.push("смайлы");
+  if(/свяжитесь|напишите нам|позвоните|(измените|поменяйте|исправьте|удалите)\s+(оценку|отзыв)/i.test(t))out.push("просьба связаться или изменить оценку");
+  if(/!{2,}|\?{2,}/.test(t))out.push("лишняя пунктуация");
+  if(t.length>5000)out.push("длиннее 5000 знаков");
+  if(t.trim().length<10)out.push("ответ пустой");
+  return out;
+}
+
+/* ================= СОСТОЯНИЕ ================= */
+function demoSeed(){
+  const now=Date.now(),h=3600e3,iso=ms=>new Date(now-ms).toISOString();
+  const R=(id,kab,kind,stars,art,product,category,user,text,cons,reply,status,extra)=>Object.assign({id,kab,kind,stars,art,product,category,user,text,pros:"",cons,photo:0,created:iso((parseInt(id.slice(1))*5+2)*h),status,reason:"",reply,reply_src:"ИИ",no_facts:0,top3:0,sent:null,sent_by:null,err:null,facts:""},extra||{});
+  return {
+    reviews:[
+      R("d1","kab1","review",1,"Рюкзак городской 20л","Рюкзак городской 20 л","Рюкзаки","Сергей","Пришёл с разошедшимся швом на кармане. Буду возвращать.","брак шва","Сергей, здравствуйте. Приносим извинения: шов так расходиться не должен. Оформите возврат по браку в личном кабинете, мы его подтвердим, а партию проверим.\nКоманда магазина","manual",{photo:1,top3:1,reason:"правило «вручную»"}),
+      R("d2","kab2","review",2,"Плед флис 150","Плед флисовый 150×200","Пледы","Ольга","Плед тоньше, чем на фото. Размер соответствует.","тонкий","Ольга, здравствуйте. Жаль, что плед оказался тоньше, чем вы ожидали. Плотность указана в характеристиках, но по фото её оценить трудно, мы это учтём. Возврат можно оформить в личном кабинете.\nКоманда магазина","draft",{reason:"негатив — на проверку"}),
+      R("d3","kab1","review",3,"Коврик йога 6мм","Коврик для йоги 183×61","Коврики для йоги","Дмитрий","Коврик неплохой, но запах резины первые дни сильный.","запах","Дмитрий, спасибо за честный отзыв. Запах нового материала обычно уходит за два-три дня в проветриваемом месте. Замечание передали на производство.\nКоманда магазина","draft",{reason:"покупатель ответил в чате",chat_reply:"Запах почти ушёл, но первые два дня было сильно.",chat_reply_at:iso(10*h),deadline:new Date(now+62*h).toISOString()}),
+      R("d9","kab1","review",2,"Фонарь налобный","Фонарь налобный аккумуляторный","Фонари","Павел","Держит заряд меньше, чем обещано.","слабый аккумулятор","","quarantine",{reason:"ждём ответа покупателя в чате",pinged:iso(40*h)}),
+      R("d4","kab1","review",5,"Термокружка 500","Термокружка 500 мл","Термокружки","Анна","Держит тепло часа четыре, крышка плотная. Беру вторую в подарок.","","Анна, спасибо, что рассказали про подарок. Рады, что кружка держит тепло так, как нужно.\nКоманда магазина","draft",{reason:"автопилот выключен"}),
+      R("d5","kab2","review",5,"Контейнеры 5шт","Набор контейнеров 5 шт","Контейнеры","Ирина","Плотно закрываются, ничего не течёт.","","Ирина, спасибо за отзыв. Приятно, что контейнеры не подводят.\nКоманда магазина","sent",{sent:iso(30*h),sent_by:"manual"}),
+      R("d6","kab1","question",0,"Уплотнитель белый","Уплотнитель самоклеящийся 10 м","Уплотнители","Оксана Б.","Не желтеет ли со временем?","","Здравствуйте. Уплотнитель сделан из EPDM-резины, на солнце не желтеет.\nКоманда магазина","draft",{reason:"вопрос покупателя",facts:"Название: Уплотнитель самоклеящийся 10 м; Материал: EPDM-резина; Цвет: белый; Длина: 10 м"}),
+      R("d7","oz","question",0,"стик","Игровая приставка Game Stick Pro","Игровые консоли","Александр С.","Есть ли Мортал Комбат 3 на сеге?","","Здравствуйте. Уточним список игр и дополним карточку товара.\nКоманда магазина","draft",{no_facts:1,reason:"нет данных в карточке — нужен ответ менеджера",facts:"Название: Игровая приставка Game Stick Pro; 20000 игр, 64 ГБ, HDMI"}),
+      R("d8","kab2","question",0,"Сушилка PHDZ-09","Сушилка для белья электрическая","Сушилки","","Издаёт ли она шум при работе?","","Здравствуйте. Сушилка работает без вентилятора, поэтому шума нет.\nКоманда магазина","sent",{sent:iso(50*h),sent_by:"manual"})
+    ],
+    skills:[
+      {id:"k1",kind:"style",title:"Без штампов",text:"Не писать «благодарим за уделённое время», «ждём вас снова», «нам очень приятно, что вы так высоко оценили».",scope:"all",art:"",enabled:true,source:"manual"},
+      {id:"k2",kind:"rule",title:"Брак — только через площадку",text:"При браке предлагать оформить возврат по браку в личном кабинете площадки. Деньги напрямую и замену без возврата не обещать.",scope:"reviews",art:"",enabled:true,source:"manual"},
+      {id:"k3",kind:"product",title:"Уплотнитель самоклеящийся",text:"Материал EPDM-резина, не желтеет.\nМягкий, сжимается до 2 мм.\nКлеится на обезжиренную сухую поверхность при температуре выше +5.",scope:"questions",art:"Уплотнитель белый",enabled:true,source:"learning"}
+    ],
+    edits:[{id:"e1",review_id:"d5",kind:"review",stars:5,product:"Набор контейнеров 5 шт",art:"Контейнеры 5шт",review_text:"Плотно закрываются, ничего не течёт.",was:"Здравствуйте! Спасибо за ваш положительный отзыв! Мы рады, что товар вам понравился.",final:"Ирина, спасибо за отзыв. Приятно, что контейнеры не подводят.",ts:iso(31*h),learned:1}],
+    config:clone(DEFAULT_CONFIG),status:null
+  };
+}
+function loadState(){
+  let s=null;try{s=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+  if(!s||!s.demo||!Array.isArray(s.demo.reviews))s={page:"reviews",tab:{reviews:"wait",questions:"wait"},cab:{reviews:"all",questions:"all"},role:"owner",demo:demoSeed()};
+  s.tab=s.tab||{reviews:"wait",questions:"wait"};s.cab=s.cab||{reviews:"all",questions:"all"};s.role=s.role||"owner";
+  return s;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var S=loadState();
+
+/* ================= ДАННЫЕ: живая база или демо ================= */
+let dbase=null,sample=null,LIVE=false,cfgReady=false,cfgExists=false,cfgBusy=false,dbError="";
+const L={reviews:[],skills:[],edits:[],decisions:[],analytics:[],requests:[],config:null,status:null};
+const LS_DRAFTS={};          // 01.12: набранное сообщение в личку Озона
+const DRAFTS={};            // набранный, но не отправленный текст: id → строка
+let needRender=false;
+const D={
+  reviews:()=>(LIVE?overlay(L.reviews,L.decisions):((GH_MODE&&dbase)?[]:S.demo.reviews)).filter(r=>!HIDE_KABS.includes(r.kab)),
+  skills:()=>(LIVE||dbase)?L.skills:S.demo.skills,
+  edits:()=>(LIVE||dbase)?L.edits:S.demo.edits,
+  config:()=>{const c=(LIVE||dbase)?(L.config||{}):S.demo.config;const out=Object.assign(clone(DEFAULT_CONFIG),c||{});out.rules=Object.assign(clone(DEFAULT_CONFIG.rules),(c&&c.rules)||{});return out;},
+  status:()=>LIVE?L.status:null
+};
+/* как в ЛК WB: «Отправить автору» и «Отклонить вопрос» — вопрос отклоняется (на WB его не видно), текст получает только автор. На Ozon и ЯМ такого нет */
+var WB_DECLINE_TEXT="Вопрос отклонён";
+function wbQ(r){return r.kind==="question"&&(r.kab==="kab1"||r.kab==="kab2");}
+function visChip(r){return r.vis==="author"?'<span class="chip manual" title="Вопрос отклонён, ответ видит только автор">только автору</span>':r.vis==="decline"?'<span class="chip bad" title="Вопрос не показывается на WB">вопрос отклонён</span>':"";}
+function overlay(list,decs){
+  if(!decs.length)return list;const m={};decs.forEach(d=>{m[d.id]=d;});
+  return list.map(r=>{const d=m[r.id];if(!d||r.status==="sent"||r.status==="gone"||r.status==="quarantine")return r;
+    if(d.action==="send")return Object.assign({},r,{status:"approved",reply:d.text||r.reply,no_facts:0,vis:d.to==="author"?"author":"",reason:(d.to==="author"?"только автору: ":"одобрил: ")+(d.by||"")});
+    if(d.action==="decline")return Object.assign({},r,{status:"approved",reply:WB_DECLINE_TEXT,no_facts:0,vis:"decline",reason:"отклонил: "+(d.by||"")});
+    /* решения «пропустить» больше нет: каждый отзыв и вопрос должен получить ответ; старые такие решения не учитываются */
+    if(d.action==="manual")return Object.assign({},r,{status:"manual",reason:"возвращён на проверку: "+(d.by||"")});
+    return r;});
+}
+const isOwner=()=>(GH_MODE&&dbase)?GHOWNER:S.role==="owner";
+function typing(){const a=document.activeElement;return a&&(a.tagName==="TEXTAREA"||a.tagName==="SELECT"||(a.tagName==="INPUT"&&a.type==="text"));}
+let voiceDirty=false;
+function refresh(){if(typing()){needRender=true;return;}needRender=false;render();}
+document.addEventListener("focusout",()=>{setTimeout(()=>{if(needRender&&!typing())refresh();},150);});
+
+/* ================= GitHub как база: сайт открыт с GitHub Pages, а не внутри Claude =================
+   Сводные файлы (reviews.json, analytics.json, edits.json, skills.json, config.json, status.json) пишет только воркер.
+   Сайт только добавляет маленькие файлы в inbox/ — воркер забирает их при следующем прогоне. Поэтому конфликтов нет. */
+const GHCFG=Object.assign({owner:"andress8286-cpu",repo:"otklik-data",ownerRepo:"otklik-owner",branch:"main",api:"https://api.github.com",poll:40000},window.OTKLIK_GH||{});
+const GH_MODE=!(window.claude&&window.claude.use)&&(!!window.OTKLIK_GH||/\.github\.io$/i.test(location.hostname)||/[?&]gh=1\b/.test(location.search));
+const GHKEY="otklik.gh";
+let GHUSER=null,GHINVITE="",GHOWNER=false;          // GHOWNER: вошли ключом владельца (роль задаёт ключ, а не выбор человека)
+/* Ссылка-приглашение: …/#k=ключ. Часть после # на сервер не уходит; ключ сразу убираем из адресной строки и истории. */
+/* Ссылка на один отзыв или вопрос: …/#otz=id (Андрей 29.11 «ссылку на отклик наш» — из отчётов в Telegram). Открывает карточку сверху, в любом статусе. */
+let FOCUS="";(function(){const m=/[#&]otz=([^&]+)/.exec(location.hash||"");if(m){try{FOCUS=decodeURIComponent(m[1]);}catch(e){FOCUS=m[1];}}})();
+window.addEventListener("hashchange",()=>{const m=/[#&]otz=([^&]+)/.exec(location.hash||"");if(m){try{FOCUS=decodeURIComponent(m[1]);}catch(e){FOCUS=m[1];}FOCUS_DONE=false;showPage("reviews");}});
+let FOCUS_DONE=false;
+(function(){const m=/[#&]k=([A-Za-z0-9_]{20,})/.exec(location.hash||"");if(!m)return;GHINVITE=m[1];try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
+function ghAuth(){try{return JSON.parse(localStorage.getItem(GHKEY))||null;}catch(e){return null;}}
+function ghDb(token,opts){
+  opts=opts||{};
+  const base=`${GHCFG.api}/repos/${GHCFG.owner}/${GHCFG.repo}`,obase=`${GHCFG.api}/repos/${GHCFG.owner}/${GHCFG.ownerRepo}`;
+  const fail=async r=>{let m="";try{m=(await r.json()).message||"";}catch(e){}
+    return {code:r.status===401?"gh_auth":r.status===404?"gh_notfound":(r.status===403&&/not accessible/i.test(m))?"gh_readonly":(r.status===403||r.status===429)?"gh_limit":(r.status===409||r.status===422)?"gh_conflict":"gh_http",status:r.status,message:m};};
+  const req=async(method,path,o)=>{o=o||{};let r;
+    try{r=await fetch((o.base||base)+path,{method,headers:{Authorization:"Bearer "+token,Accept:o.accept||"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body:o.body?JSON.stringify(o.body):undefined,cache:"no-store"});}
+    catch(e){throw {code:"gh_net"};}
+    if(!r.ok)throw await fail(r);return r;};
+  const FILES={reviews:"reviews.json",analytics:"analytics.json",edits:"edits.json",skills:"skills.json",config:"config.json",status:"status.json"};
+  const LISTS=["reviews","analytics","edits","skills"];
+  const state={reviews:[],analytics:[],edits:[],skills:[],config:null,status:null,inbox:{decisions:{},requests:{},skills:{},config:{}}};
+  const blobs=new Map(),subs=[];          // блобы неизменяемы: sha → разобранный JSON
+  let head="",tree={},busy=false,ohead="",otree={},ocfg={},ownerKey=false,ownerChecked=false;
+  async function blob(sha,b){if(blobs.has(sha))return blobs.get(sha);const r=await req("GET","/git/blobs/"+sha,{accept:"application/vnd.github.raw+json",base:b});let j=null;try{j=JSON.parse(await r.text());}catch(e){}blobs.set(sha,j);return j;}
+  async function loadOwner(){          // хранилище владельца: писать и читать его может только ключ владельца — так определяется роль
+    if(!ownerChecked){ownerChecked=true;try{await req("GET","",{base:obase});ownerKey=true;}catch(e){ownerKey=false;}if(opts.onRole)opts.onRole(ownerKey);}
+    if(!ownerKey)return false;
+    try{
+      const oh=(await (await req("GET","/commits/"+encodeURIComponent(GHCFG.branch),{accept:"application/vnd.github.sha",base:obase})).text()).trim();
+      if(oh===ohead)return false;
+      const t=await (await req("GET","/git/trees/"+oh+"?recursive=1",{base:obase})).json(),nt={},cfg={},jobs=[];
+      (t.tree||[]).forEach(e=>{if(e.type==="blob")nt[e.path]=e.sha;});
+      Object.keys(nt).forEach(p=>{const m=/^inbox\/config\/([^\/]+)\.json$/.exec(p);if(m)jobs.push(blob(nt[p],obase).then(j=>{if(j&&typeof j==="object")cfg[m[1]]=j;}));});
+      await Promise.all(jobs);otree=nt;ocfg=cfg;ohead=oh;return true;
+    }catch(e){return false;}
+  }
+  async function load(){
+    const och=await loadOwner();
+    const h=(await (await req("GET","/commits/"+encodeURIComponent(GHCFG.branch),{accept:"application/vnd.github.sha"})).text()).trim();
+    if(h===head){if(och)state.inbox=Object.assign({},state.inbox,{config:ocfg});return och;}
+    const t=await (await req("GET","/git/trees/"+h+"?recursive=1")).json(),nt={};
+    (t.tree||[]).forEach(e=>{if(e.type==="blob")nt[e.path]=e.sha;});
+    const next={},inbox={decisions:{},requests:{},skills:{},config:{}},jobs=[];
+    Object.keys(FILES).forEach(k=>{const sha=nt[FILES[k]];jobs.push(sha?blob(sha).then(j=>{next[k]=j;}):Promise.resolve());});
+    Object.keys(nt).forEach(p=>{const m=/^inbox\/(decisions|requests|skills)\/([^\/]+)\.json$/.exec(p);if(m)jobs.push(blob(nt[p]).then(j=>{if(j&&typeof j==="object")inbox[m[1]][m[2]]=j;}));});
+    await Promise.all(jobs);
+    Object.keys(FILES).forEach(k=>{const v=next[k];state[k]=LISTS.includes(k)?(Array.isArray(v)?v:[]):((v&&typeof v==="object")?v:null);});
+    inbox.config=ocfg;state.inbox=inbox;tree=nt;head=h;return true;
+  }
+  const view={
+    reviews:()=>state.reviews,analytics:()=>state.analytics,edits:()=>state.edits,
+    decisions:()=>Object.entries(state.inbox.decisions).map(([id,d])=>Object.assign({},d,{id})),
+    requests:()=>Object.entries(state.inbox.requests).map(([id,d])=>Object.assign({},d,{id})),
+    skills:()=>{const m=new Map(state.skills.map(s=>[String(s.id),s]));Object.entries(state.inbox.skills).forEach(([k,s])=>{const id=String(s.id||k);if(s.deleted)m.delete(id);else m.set(id,Object.assign({},s,{id}));});return [...m.values()];}
+  };
+  const docView={
+    "config/main":()=>{let c=state.config?Object.assign({},state.config):null;
+      Object.keys(state.inbox.config).sort().forEach(k=>{const p=(state.inbox.config[k]||{}).patch||{};c=c||{};const rules=Object.assign({},c.rules);
+        Object.entries(p.rules||{}).forEach(([s,v])=>{rules[s]=Object.assign({},rules[s],v);});Object.assign(c,p);if(Object.keys(rules).length)c.rules=rules;});
+      return c;},
+    "status/worker":()=>state.status
+  };
+  const snapCol=name=>{const docs=(view[name]?view[name]():[]).map(d=>({id:String(d.id),exists:true,data:()=>d}));return {docs,size:docs.length,empty:!docs.length};};
+  const snapDoc=path=>{const d=docView[path]?docView[path]():null;return {id:path.split("/")[1],exists:!!d,data:()=>d};};
+  function fire(){subs.forEach(s=>{try{s.cb(s.kind==="col"?snapCol(s.name):snapDoc(s.name));}catch(e){console.warn("sub",e&&e.message);}});}
+  async function tick(force){
+    if(busy)return;busy=true;
+    try{const ch=await load();if(ch||force)fire();if(opts.onOk)opts.onOk();}
+    catch(e){subs.forEach(s=>{if(s.err){try{s.err(e);}catch(x){}}});}
+    busy=false;
+  }
+  const b64=s=>{const b=new TextEncoder().encode(s);let o="";for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(o);};
+  const safe=id=>String(id).replace(/[^A-Za-z0-9_\-]/g,"_").slice(0,80);
+  const urlOf=path=>"/contents/"+path.split("/").map(encodeURIComponent).join("/");
+  async function put(path,obj,msg,b,tr){
+    tr=tr||tree;
+    for(let i=0;i<3;i++){
+      const body={message:msg,content:b64(JSON.stringify(obj)),branch:GHCFG.branch};if(tr[path])body.sha=tr[path];
+      try{const j=await (await req("PUT",urlOf(path),{body,base:b})).json(),sha=j&&j.content&&j.content.sha;if(sha){tr[path]=sha;blobs.set(sha,obj);}return;}
+      catch(e){
+        if(e.code!=="gh_conflict"||i===2)throw e;
+        try{tr[path]=(await (await req("GET",urlOf(path)+"?ref="+encodeURIComponent(GHCFG.branch),{base:b})).json()).sha;}catch(e2){if(e2.code==="gh_notfound")delete tr[path];else throw e2;}
+        await new Promise(r=>setTimeout(r,300*(i+1)));
+      }
+    }
+  }
+  const who=()=>(opts.who?opts.who():"")||"",nowIso=()=>new Date().toISOString();
+  async function write(col,id,data){
+    if(col==="decisions"||col==="requests"||col==="skills"){
+      const key=safe(id),o=Object.assign({},data,{id:String(id)});
+      await put(`inbox/${col}/${key}.json`,o,"сайт: "+({decisions:"решение",requests:"заявка «переписать»",skills:"знание"})[col]+" · "+who());
+      state.inbox[col][key]=o;fire();return;
+    }
+    if(col==="config"&&id==="main"){
+      const name=nowIso().replace(/[-:]/g,"").slice(0,15)+"-"+Math.random().toString(36).slice(2,6),o={patch:data,by:who(),ts:nowIso()};
+      if(!ownerKey)throw {code:"gh_notowner"};          // настройки пишутся в хранилище владельца: ключ менеджера туда не пускают
+      await put(`inbox/config/${name}.json`,o,"сайт: настройки · "+who(),obase,otree);ocfg[name]=o;state.inbox.config=ocfg;fire();return;
+    }
+    if(col==="config")return;          // config/skills_rev здесь не нужен: воркер сам видит правки знаний в inbox
+    throw {code:"gh_unsupported"};
+  }
+  function doc(path){const i=path.indexOf("/"),col=path.slice(0,i),id=path.slice(i+1);return {id,path,
+    onSnapshot:(cb,err)=>{subs.push({kind:"doc",name:path,cb,err});if(head){try{cb(snapDoc(path));}catch(e){}}return ()=>{};},
+    set:data=>write(col,id,data),update:data=>write(col,id,data),
+    delete:async()=>{if(col!=="skills")throw {code:"gh_unsupported"};const key=safe(id),o={id:String(id),deleted:true,by:who(),ts:nowIso()};
+      await put(`inbox/skills/${key}.json`,o,"сайт: знание удалено · "+who());state.inbox.skills[key]=o;fire();}};}
+  function collection(name){return {path:name,doc:id=>doc(name+"/"+id),onSnapshot:(cb,err)=>{subs.push({kind:"col",name,cb,err});if(head){try{cb(snapCol(name));}catch(e){}}return ()=>{};}};}
+  setTimeout(()=>tick(true),0);
+  setInterval(()=>{if(document.visibilityState!=="hidden")tick(false);},GHCFG.poll);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")tick(false);});
+  return {doc,collection,refresh:()=>tick(false)};
+}
+function showLogin(msg){
+  $("login").hidden=false;$("lgErr").hidden=!msg;$("lgErr").textContent=msg||"";
+  if(GHINVITE&&!$("lgToken").value){$("lgToken").value=GHINVITE;$("lgHint").textContent="Ключ доступа уже вставлен. Впишите своё имя и нажмите «Войти».";}
+  const a=ghAuth();if(a&&a.name&&!$("lgName").value)$("lgName").value=a.name;
+}
+$("lgDemo").addEventListener("click",()=>{$("login").hidden=true;});
+$("lgGo").addEventListener("click",async()=>{
+  const token=$("lgToken").value.trim(),name=$("lgName").value.trim(),btn=$("lgGo"),err=m=>{$("lgErr").hidden=false;$("lgErr").textContent=m;btn.disabled=false;};
+  if(name.length<2){err("Напишите ваше имя: оно будет видно рядом с вашими ответами.");return;}
+  if(token.length<20){err("Вставьте ключ доступа целиком.");return;}
+  btn.disabled=true;let r;
+  try{r=await fetch(`${GHCFG.api}/repos/${GHCFG.owner}/${GHCFG.repo}`,{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},cache:"no-store"});}
+  catch(e){err("Нет связи с интернетом. Попробуйте ещё раз.");return;}
+  if(!r.ok){err(r.status===401?"Ключ не подошёл. Проверьте, что он скопирован целиком.":r.status===404?"Этот ключ не открывает данные магазина. Попросите у владельца новый.":"GitHub не ответил, попробуйте ещё раз через минуту.");return;}
+  try{localStorage.setItem(GHKEY,JSON.stringify({token,name}));}catch(e){err("Браузер запретил сохранять ключ. Отключите режим инкогнито.");return;}
+  $("lgToken").value="";GHINVITE="";btn.disabled=false;
+  if(dbase){location.reload();return;}          // повторный вход после отозванного ключа: начинаем с чистого листа
+  $("login").hidden=true;connect();
+});
+
+async function connect(){
+  try{if(window.claude&&window.claude.use){dbase=await window.claude.use("db");}}catch(e){dbase=null;}
+  try{if(window.claude&&window.claude.use){sample=await window.claude.use("sample");}}catch(e){sample=null;}
+  if(!dbase&&GH_MODE){const a=ghAuth();if(!a||!a.token){showLogin("");renderTop();return;}GHUSER=a;dbase=ghDb(a.token,{onRole:v=>{GHOWNER=!!v;needRender=false;render();},who:()=>by(),onOk:()=>{if(dbError){dbError="";renderTop();}}});}
+  if(!dbase){renderTop();return;}
+  const onErr=e=>{console.warn("db",e&&e.code);if(e&&e.code==="gh_auth"){showLogin("Ключ доступа не подошёл или был отозван. Введите новый.");return;}dbError=errText(e);renderTop();};
+  const col=(name,key)=>{try{dbase.collection(name).onSnapshot(s=>{L[key]=s.docs.filter(d=>d.exists).map(d=>Object.assign({},d.data(),{id:d.id}));goLive();refresh();},onErr);}catch(e){onErr(e);}};
+  const doc=(path,key)=>{try{dbase.doc(path).onSnapshot(s=>{L[key]=s.exists?Object.assign({},s.data()):null;if(key==="config"){cfgReady=true;cfgExists=s.exists;}goLive();refresh();},onErr);}catch(e){onErr(e);}};
+  col("reviews","reviews");col("decisions","decisions");col("analytics","analytics");col("skills","skills");col("edits","edits");doc("config/main","config");doc("status/worker","status");
+  if(GH_MODE)col("requests","requests");
+}
+function goLive(){if(!LIVE&&(L.reviews.length||L.status||L.skills.length||L.config)){LIVE=true;}}
+
+async function writeDoc(path,data,merge){
+  if(!dbase)throw {code:"no_db"};
+  const ref=dbase.doc(path);
+  if(merge)return ref.update(data);
+  return ref.set(data);
+}
+
+/* ================= НАВИГАЦИЯ ================= */
+const PAGES=["reviews","questions","rules","know","stats","todo","settings"];
+function showPage(p){
+  if(!PAGES.includes(p))p="reviews";
+  S.page=p;save();
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
+  $("btnSettings").classList.toggle("active",p==="settings");
+  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("active",s.id==="page-"+p));
+  needRender=false;render();window.scrollTo({top:0});
+}
+function render(){
+  renderTop();
+  ({reviews:()=>renderList("reviews"),questions:()=>renderList("questions"),rules:renderRules,know:renderKnow,stats:renderStats,todo:renderTodo,settings:renderSettings})[S.page]();
+}
+const WAIT_ST=["new","draft","manual","auto"];
+function waitingOf(kind){return D.reviews().filter(r=>r.kind===kind&&WAIT_ST.includes(r.status));}
+function renderTop(){
+  const nr=waitingOf("review").length,nq=waitingOf("question").length;
+  const br=$("badgeR"),bq=$("badgeQ");br.hidden=!nr;br.textContent=nr;bq.hidden=!nq;bq.textContent=nq;
+  {const s0=D.status(),tk=s0&&s0.todo_kab1&&s0.todo_kab1.rows,bt=$("badgeT"),nt=tk?tk.filter(r=>r.todo==="first"||r.todo==="ready"||(r.todo==="wait"&&r.need>0)).length:0;bt.hidden=!nt;bt.textContent=nt;}
+  const st=D.status(),dot=$("runDot"),tx=$("runText"),mb=$("modeBar");
+  mb.hidden=true;
+  if(dbError){dot.className="dot";tx.textContent="Нет связи с базой: "+dbError;return;}
+  if(!LIVE){dot.className="dot";tx.textContent=dbase?(GH_MODE?"Загружаю данные…":"Демо: база пока пуста"):"Демо-режим";return;}
+  if(!st){dot.className="dot";tx.textContent="Данные живые";return;}
+  const h=runHealth(st);
+  dot.className="dot"+(h.bad?" bad":st.mode==="live"?" on":"");
+  tx.textContent=(h.bad?h.text:(st.mode==="live"?"Боевой режим":"Тренировочный режим")+" · прогон "+fmtDate(st.last_run))+(st.left_new?" · ещё пишутся: "+st.left_new:"");
+  // то, из-за чего «ничего не доходит», видно сразу, а не только в настройках
+  const warn=[];
+  if(st.mode!=="live")warn.push("Тренировочный режим: на WB, Ozon и Маркет сейчас ничего не уходит, даже после кнопки «Отправить». Боевой режим включает владелец на компьютере с воркером.");
+  if(st.ai&&st.ai.err)warn.push("ИИ не пишет черновики: "+st.ai.err);
+  if(st.owner_err)warn.push("Настройки владельца не доходят до воркера: нет доступа к хранилищу настроек.");
+  mb.hidden=!warn.length;mb.textContent=warn.join(" ");
+}
+const lowBlocked=r=>r.kind==="review"&&r.stars>=1&&r.stars<=4&&!D.config().send_low&&!r.can_send;          // владелец закрыл отправку ответов на 1–4★ (кроме 1–3★ Каб 1, у которых вышел срок исправления)
+const dryNow=()=>{const st=D.status();return !!(LIVE&&st&&st.mode!=="live");};
+
+/* ================= ОТЗЫВЫ / ВОПРОСЫ ================= */
+const byDate=(a,b)=>String(a.created).localeCompare(String(b.created));
+const SORT_LABEL={urgent:"Сначала срочные",newest:"Сначала новые",oldest:"Сначала старые",stars_low:"Сначала низкие оценки",stars_high:"Сначала высокие оценки",product:"По товару"};
+const SORTS={urgent:(a,b)=>urgency(a,b),newest:(a,b)=>byDate(b,a),oldest:byDate,stars_low:(a,b)=>(a.stars||9)-(b.stars||9)||byDate(a,b),stars_high:(a,b)=>(b.stars||0)-(a.stars||0)||byDate(a,b),product:(a,b)=>normArt(a.art||a.product).localeCompare(normArt(b.art||b.product))||byDate(a,b)};
+function urgency(a,b){return (b.top3?1:0)-(a.top3?1:0)||(a.stars||9)-(b.stars||9)||String(a.created).localeCompare(String(b.created));}
+function renderList(page){
+  const kind=page==="reviews"?"review":"question",isQ=kind==="question";
+  let tab=S.tab[page]||"wait";const cab=CABS.some(c=>c.id===S.cab[page])?S.cab[page]:"all";
+  const ozQuar=D.reviews().filter(r=>r.kind==="review"&&r.kab==="oz"&&r.status==="quarantine").length;          // 01.12: личка Озона — плохой отзыв первые 4 дня
+  const noQuar=isQ||!(SHOW_QUAR||ozQuar);
+  if(noQuar&&tab==="quar")tab="wait";
+  const all=D.reviews().filter(r=>r.kind===kind&&(cab==="all"||r.kab===cab));
+  const sortKey=(S.sort&&S.sort[page])||"urgent";
+  const wait=all.filter(r=>WAIT_ST.includes(r.status)&&!(r.kind==="review"&&r.stars===5&&r.status==="new")).sort(SORTS[sortKey]||urgency);          // 5★ пишет и отправляет сервис сам (Андрей 25.10)
+  const doneDef=(a,b)=>String(b.sent||b.created).localeCompare(String(a.sent||a.created));
+  const done=all.filter(r=>r.status==="approved"||r.status==="sent").sort(sortKey==="urgent"?doneDef:(SORTS[sortKey]||doneDef));
+  const quar=all.filter(r=>r.status==="quarantine").sort((a,b)=>byDate(b,a));
+  const ready=wait.filter(r=>r.reply&&!r.no_facts&&r.status!=="manual"),fresh=wait.filter(r=>r.status==="new"&&!r.reply),need=wait.filter(r=>!(r.reply&&!r.no_facts&&r.status!=="manual")&&!(r.status==="new"&&!r.reply));
+  // Андрей 27.10: на кнопках магазинов — сколько в открытой вкладке у каждого
+  const inTab=tab==="done"?(r=>r.status==="approved"||r.status==="sent"):tab==="quar"?(r=>r.status==="quarantine"):(r=>WAIT_ST.includes(r.status)&&!(r.kind==="review"&&r.stars===5&&r.status==="new"));
+  const kAll=D.reviews().filter(r=>r.kind===kind&&inTab(r)),cnt=id=>kAll.filter(r=>id==="all"||r.kab===id).length;
+  const box=$("page-"+page);
+  let html=`<div class="stack">
+    <div><h1>${isQ?"Вопросы покупателей":"Отзывы"}</h1><p class="muted small">${isQ?"Ответ строится только по карточке товара и разделу «Знания». Если данных нет, сервис не выдумывает, а ждёт вашего ответа и запоминает его.":"Сверху самое срочное: негатив в топ-3 ленты, затем низкие оценки. Ответ уходит на площадку только после вашей кнопки «Отправить»."}</p></div>
+    <div class="seg wide" data-seg="tab"><button data-v="wait" class="${tab==="wait"?"active":""}">${isQ?"Ждут ответа":"Ждут проверки"} · ${wait.length}</button><button data-v="done" class="${tab==="done"?"active":""}">${isQ?"Отвечено":"Отправлено"} · ${done.length}</button>${noQuar?"":`<button data-v="quar" class="${tab==="quar"?"active":""}">${SHOW_QUAR?"Карантин":"Личка Озона"} · ${quar.length}</button>`}</div>
+    <label class="f sortbox">Сортировка<select data-sort="${page}">${Object.entries(SORT_LABEL).filter(([k])=>!(isQ&&k.startsWith("stars"))).map(([k,l])=>`<option value="${k}" ${sortKey===k?"selected":""}>${l}</option>`).join("")}</select></label>
+    <div class="filters" data-seg="cab"><button data-v="all" class="${cab==="all"?"active":""}">Все магазины · ${cnt("all")}</button>${CABS.map(c=>`<button data-v="${c.id}" class="${cab===c.id?"active":""}">${c.label} · ${cnt(c.id)}</button>`).join("")}</div>`;
+  {const st=D.status();          // 01.12 (Андрей): вопросы Озона закрыты без Premium Plus — менеджеру отвечать в кабинете Озона
+   if(isQ&&st&&st.oz_q_zakryt&&(cab==="all"||cab==="oz"))html+=`<div class="note" id="ozQzakryt" style="border-left:4px solid var(--warn)">⚠️ <b>Вопросы 🔵 Озона о товарах сейчас сюда не приходят</b> — с ${fmtDate(st.oz_q_zakryt)} Озон отдаёт их только с подпиской Премиум Плюс. Пока отвечайте на них в кабинете Озона: «Отзывы» → «Вопросы и ответы», вкладка «Новое», или в приложении продавца Озона. Чаты покупателей Озона приходят сюда, как раньше.</div>`;}
+  if(FOCUS){          // открыт по ссылке из Telegram
+    const fr=D.reviews().find(r=>r.id===FOCUS);
+    if(fr&&fr.kind!==kind&&!FOCUS_DONE){FOCUS_DONE=true;setTimeout(()=>showPage(fr.kind==="question"?"questions":"reviews"),0);}
+    if(!fr||fr.kind===kind)html+=`<div class="sect"><h2>Открыто по ссылке</h2><button class="btn sm ghost" id="focusClose">Показать все</button></div>`+(fr?card(fr):`<div class="empty">${LIVE?"Этого отзыва пока нет в «Отклике»: плохие отзывы Каб 1 появляются здесь после ответа покупателя на промокод или когда выйдет срок исправления отзыва.":"Загружаю отзыв…"}</div>`);
+  }
+  if(tab==="wait"){
+    if(!wait.length)html+=`<div class="empty">Здесь пусто. Новое появится после следующего прогона.</div>`;
+    if(ready.length)html+=`<div class="sect"><h2>Черновик готов</h2><span class="small muted">проверьте и отправьте</span></div>`+ready.map(r=>card(r)).join("");
+    if(fresh.length)html+=`<div class="sect"><h2>Черновик ещё не написан</h2><span class="small muted">сервис напишет при ближайшем прогоне; можно ответить самому или нажать «Переписать ИИ»</span></div>`+fresh.map(r=>card(r)).join("");
+    if(need.length)html+=`<div class="sect"><h2>Нужен ваш ответ</h2><span class="small muted">${isQ?"нет данных в карточке или сложный случай":"правило «вручную» или сложный случай"}</span></div>`+need.map(r=>card(r)).join("");
+  }else if(tab==="quar"){
+    if(!SHOW_QUAR)html+=`<div class="note"><b>Личка Озона</b> — плохие отзывы 🔵 Озона (1–3★), которые первые 4 дня видим только мы. Сервис сам пишет покупателю в чат: извинение, возврат, промокод 20%. Публично не отвечаем. Переписка видна в карточке, писать покупателю можно прямо здесь: поле «Написать покупателю в личку» → «Написать в личку», сообщение уйдёт в его чат за несколько минут. Ответ покупателя появится в карточке (обновляется раз в час) и во «Вопросах» → чаты Озона. Через 4 дня отзыв сам перейдёт во «Ждут проверки» — тогда отвечаем публично, как на все.</div>`;
+    else html+=`<div class="note">Карантин — только Каб 1, отзывы 1–4★, только посмотреть. Пока покупатель может исправить отзыв (3 дня после его ответа в чате), не отвечаем; срок вышел — отзыв сам переходит во «Ждут проверки». Покупатель молчит — отзыв скрыт с сайта, отвечать не нужно. Четыре звезды — ничего не делаем.</div>`;
+    html+=quar.length?quar.map(r=>card(r)).join(""):`<div class="empty">В карантине пусто.</div>`;
+  }else{
+    html+=done.length?done.map(r=>card(r)).join(""):`<div class="empty">Пока ничего не отправлено.</div>`;
+  }
+  box.innerHTML=html+"</div>";
+  {const fc=$("focusClose");if(fc)fc.addEventListener("click",()=>{FOCUS="";try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}renderList(page);});}
+  box.querySelectorAll("[data-seg] button").forEach(b=>b.addEventListener("click",()=>{S[b.parentNode.dataset.seg][page]=b.dataset.v;save();renderList(page);}));
+  box.querySelectorAll("[data-sort]").forEach(s=>s.addEventListener("change",()=>{S.sort=S.sort||{};S.sort[page]=s.value;save();renderList(page);}));
+  box.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",()=>act(b.dataset.act,b.dataset.id,b)));
+  box.querySelectorAll("textarea[id^='ls-']").forEach(t=>t.addEventListener("input",()=>{LS_DRAFTS[t.id.slice(3)]=t.value;}));
+  box.querySelectorAll("textarea[data-id]").forEach(t=>t.addEventListener("input",()=>{DRAFTS[t.dataset.id]=t.value;paintChecks(t.dataset.id,t.value);}));
+}
+const ALT={};               // какой из вариантов ответа сейчас показан: id → номер
+function variantsOf(r){const out=[];[r.reply].concat(Array.isArray(r.alts)?r.alts:[]).forEach(t=>{t=String(t||"").trim();if(t&&!out.includes(t))out.push(t);});return out;}
+function factsHtml(r){
+  const chars=String(r.facts||"").split(/;\s*Описание:/)[0].trim();          // описание с карточки не показываем: длинное и рекламное
+  const know=D.skills().filter(s=>s.enabled!==false&&s.kind==="product"&&normArt(s.art)&&normArt(s.art)===normArt(r.art)).map(s=>String(s.text||"").trim()).filter(Boolean).join("\n");
+  if(!chars&&!know)return "";
+  return `<details class="facts"><summary>Что известно о товаре</summary>${chars?`<div class="small"><b>Характеристики:</b> ${esc(chars)}</div>`:""}${know?`<div class="small" style="white-space:pre-line"><b>Знания магазина:</b>\n${esc(know)}</div>`:""}</details>`;
+}
+function pubChip(r){
+  if(r.kab!=="kab1"||r.kind==="question"||!(r.stars>=1&&r.stars<=4))return "";
+  if(r.published===1||r.published===true)return '<span class="chip auto" title="Отзыв уже виден покупателям на карточке">опубликован</span>';
+  if(r.published===0||r.published===false)return '<span class="chip bad" title="На карточке товара этого отзыва ещё нет">не опубликован</span>';
+  return '<span class="chip manual">публикация ещё не проверена</span>';
+}
+function chatLines(r){
+  const src=Array.isArray(r.chat)&&r.chat.length?r.chat:(Array.isArray(r.chat_out)?r.chat_out.map(m=>({at:m.at,who:m.wb?"wb":"мы",text:m.text||""})) : []);
+  if(!src.length)return '<div class="small muted">Сообщений в чате пока нет.</div>';
+  return src.map(m=>`<div class="small"><b>${m.who==="покупатель"?"Покупатель":m.who==="wb"?"Сообщение WB":"Магазин"}</b> · ${fmtDate(m.at)}<div>${esc(m.text||"")}</div></div>`).join("");
+}
+// 28.10 Андрей: фото и видео отзыва смотреть прямо в «Отклике» — миниатюры под текстом, по нажатию во весь экран
+const okUrl=u=>/^https:\/\//.test(u||"");
+function mediaOf(r){return (Array.isArray(r.media)?r.media:[]).filter(m=>okUrl(m.v)||okUrl(m.f));}
+function mediaHtml(r){
+  const ms=mediaOf(r);if(!ms.length)return "";
+  return `<div class="rph">${ms.map((m,i)=>`<a href="${esc(m.v||m.f)}" target="_blank" rel="noopener noreferrer" data-rph="${esc(r.id)}" data-i="${i}" data-s="${okUrl(m.s)?esc(m.s):""}" data-f="${okUrl(m.f)?esc(m.f):""}" data-v="${okUrl(m.v)?esc(m.v):""}" title="${m.v?"Видео":"Фото"} покупателя">${okUrl(m.s)?`<img src="${esc(m.s)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}${m.v?'<span class="play">▶</span>':""}</a>`).join("")}</div>`;
+}
+function openMedia(ms,i){
+  let box=document.createElement("div");box.className="lbox";
+  const show=()=>{const m=ms[i],v=m.v&&/\.mp4(\?|$)/i.test(m.v);
+    box.innerHTML=(v?`<video src="${esc(m.v)}" controls autoplay playsinline></video>`:m.v?`<a href="${esc(m.v)}" target="_blank" rel="noopener noreferrer"><img src="${esc(m.f||m.s)}" alt="" referrerpolicy="no-referrer"></a>`:`<img src="${esc(m.f)}" alt="" referrerpolicy="no-referrer">`)
+      +`<button class="x" aria-label="Закрыть">✕</button>${ms.length>1?'<button class="pv" aria-label="Назад">‹</button><button class="nx" aria-label="Дальше">›</button>':""}<div class="cnt">${ms.length>1?(i+1)+" из "+ms.length:""}${m.v&&!v?" · нажмите, чтобы открыть видео":""}</div>`;};
+  const close=()=>{box.remove();document.removeEventListener("keydown",key);};
+  const go=d=>{i=(i+d+ms.length)%ms.length;show();};
+  const key=e=>{if(e.key==="Escape")close();else if(e.key==="ArrowLeft")go(-1);else if(e.key==="ArrowRight")go(1);};
+  box.addEventListener("click",e=>{const b=e.target.closest("button");if(b){e.stopPropagation();b.classList.contains("x")?close():go(b.classList.contains("pv")?-1:1);}else if(e.target===box)close();});
+  let x0=null;box.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;},{passive:true});
+  box.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50&&ms.length>1)go(dx<0?1:-1);});
+  document.addEventListener("keydown",key);show();document.body.appendChild(box);
+}
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-rph]");if(!a||a.closest(".lbox"))return;
+  const ms=[...a.parentNode.querySelectorAll("a[data-rph]")].map(x=>({s:x.dataset.s||"",f:x.dataset.f||"",v:x.dataset.v||""}));
+  e.preventDefault();openMedia(ms,+a.dataset.i||0);});
+function card(r){
+  const cab=cabOf(r.kab),isQ=r.kind==="question",waitSt=WAIT_ST.includes(r.status);
+  const draft=DRAFTS[r.id]!=null?DRAFTS[r.id]:(r.reply||"");
+  const head=`<div class="head"><span class="chip ${cab.platform}">${esc(cab.label)}</span>${isQ?'<b>Вопрос</b>':starsHtml(r.stars)}<span class="who">${esc(r.user||"")}</span><span class="small muted">${fmtDate(r.created)}</span>${pubChip(r)}${r.photo?'<span class="chip manual">с фото</span>':""}${r.top3?'<span class="chip bad" title="Отзыв виден в первой тройке ленты карточки">топ-3 ленты</span>':""}${r.no_facts&&waitSt?'<span class="chip bad">нет данных в карточке</span>':""}${waitSt&&(r.rewrite||L.requests.some(x=>x.id===r.id))?'<span class="chip manual">ИИ переписывает</span>':""}${(waitSt||r.status==="quarantine")?deadlineChip(r):""}</div>
+    <div class="prod">${/^https:\/\//.test(r.img||"")?`<img class="pimg" src="${esc(r.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:""}<div class="ptx"><b>${esc(r.art||"")}</b>${r.art?" · ":""}${esc(r.product||"")}${r.category?" · "+esc(r.category):""}</div></div>
+    ${r.text?`<div class="txt">${esc(r.text)}</div>`:'<div class="txt muted">Без текста</div>'}
+    ${(r.pros||r.cons)?`<div class="pc">${r.pros?`<span class="plus"><b>Плюсы:</b> ${esc(r.pros)}</span>`:""}${r.cons?`<span class="minus"><b>Минусы:</b> ${esc(r.cons)}</span>`:""}</div>`:""}
+    ${mediaHtml(r)}${isQ?factsHtml(r):""}`;
+  const hasChat=(Array.isArray(r.chat)&&r.chat.length)||(Array.isArray(r.chat_out)&&r.chat_out.length);
+  const replyBox=!hasChat&&r.chat_reply?`<div class="chat"><b>Покупатель ответил в чате</b>${r.chat_reply_at?" · "+fmtDate(r.chat_reply_at):""}\n${esc(r.chat_reply)}</div>`:"";
+  let body;
+  if(r.status==="quarantine"&&r.kab==="oz"){          // 01.12: личка Озона — что сделал сервис и что делать менеджеру
+    body=`<div class="reply"><div class="lbl">${esc(String(r.reason||"").replace(/^🔒\s*/,""))}</div>`
+      +(hasChat?`<details class="chatopen" open><summary>Переписка с покупателем</summary><div class="chat">${chatLines(r)}</div></details>`:"")
+      +((r.oz_chat||hasChat)?`<div class="lbl">Написать покупателю в личку</div>
+      <textarea id="ls-${esc(r.id)}" placeholder="Сообщение покупателю в чат Озона…">${esc(LS_DRAFTS[r.id]||"")}</textarea>
+      ${r.oz_ls_q?`<div class="small muted">Ваше сообщение отправляется: уйдёт в течение нескольких минут.</div>`:""}
+      ${r.oz_ls_err?`<div class="small"><span class="chip bad">${esc(r.oz_ls_err)}</span></div>`:""}
+      <div class="actions"><button class="btn primary" data-act="ozls" data-id="${esc(r.id)}">Написать в личку</button>${r.oz_chat?`<a class="btn ghost" href="${esc(r.oz_chat)}" target="_blank" rel="noopener">Открыть чат в кабинете Озона</a>`:""}</div>`:"")+`</div>`;
+    return `<article class="rev s-quar">${head}${body}</article>`;
+  }
+  if(r.status==="quarantine"){          // 25.10 Андрей: в карантине черновиков нет — только посмотреть, что в чате
+    const why=r.stars===4?"Четыре звезды — ничего не делаем":r.deadline?(new Date(r.deadline)>Date.now()?"Покупатель может исправить отзыв до "+fmtDate(r.deadline)+" — до этого не отвечаем":"Срок исправления вышел — отзыв скоро перейдёт в работу"):"Покупатель не ответил в чате — отзыв скрыт с сайта, отвечать не нужно";
+    body=`<div class="reply"><div class="lbl">Только посмотреть · ${esc(why)}</div></div>`
+      +(hasChat?`<details class="chatopen" open><summary>Переписка с покупателем</summary><div class="chat">${chatLines(r)}</div><p class="small muted">В личный чат отсюда ответить нельзя.</p></details>`:replyBox);
+    return `<article class="rev s-quar">${head}${body}</article>`;
+  }
+  const chatBox=hasChat?`<details class="chatopen"><summary>Переписка с покупателем</summary><div class="chat">${chatLines(r)}</div></details>`:replyBox;
+  if(waitSt){
+    const chk=checkRules(draft),low=lowBlocked(r);
+    body=`<div class="reply"><div class="lbl">${r.reply?"Черновик"+(r.reply_src?" · "+esc(r.reply_src):""):"Напишите ответ"}${r.reason?" · "+esc(r.reason):""}</div>
+      <textarea data-id="${esc(r.id)}" id="ta-${esc(r.id)}" placeholder="Ответ покупателю…">${esc(draft)}</textarea>
+      <div class="checks" id="chk-${esc(r.id)}">${checksHtml(chk)}</div>
+      ${low?'<div class="small muted">Ответы на отзывы 1–4★ сейчас на площадку не уходят — так настроил владелец (Правила → «Отправлять ответы на 1–4★»).</div>':""}
+      <div class="actions"><button class="btn primary" data-act="send" data-id="${esc(r.id)}" ${low?'data-low="1" ':""}${chk.length||low?"disabled":""}>Отправить</button>${variantsOf(r).length>1?`<button class="btn" data-act="alt" data-id="${esc(r.id)}">Другой вариант · ${((ALT[r.id]||0)%variantsOf(r).length)+1}/${variantsOf(r).length}</button>`:""}<button class="btn" data-act="regen" data-id="${esc(r.id)}">Переписать ИИ</button></div>
+      ${wbQ(r)?`<div class="actions"><button class="btn" data-act="author" data-id="${esc(r.id)}" title="Вопрос уйдёт с сайта WB, ответ получит только автор" ${chk.length?"disabled":""}>Только автору</button><button class="btn ghost" data-act="decline" data-id="${esc(r.id)}" title="Без ответа: вопрос не будет виден на WB">Отклонить вопрос</button></div>`:""}</div>`;
+  }else{
+    const lbl=r.status==="approved"?(dryNow()?"Одобрено, но не уйдёт: сервис в тренировочном режиме":"Одобрено. Уйдёт на площадку при следующем прогоне"):(r.sent_by==="auto"?"Ответил сам":"Отправлено")+(r.sent?" · "+fmtDate(r.sent):"");
+    body=`<div class="reply"><div class="lbl">${esc(lbl)}${r.err?' · <span class="chip bad">ошибка отправки</span>':""}${visChip(r)?" · "+visChip(r):""}</div><div class="body">${esc(r.reply||"")}</div>
+      ${r.status==="approved"?`<div class="actions"><button class="btn sm ghost" data-act="back" data-id="${esc(r.id)}">Вернуть на проверку</button></div>`:""}</div>`;
+  }
+  return `<article class="rev s-${waitSt?(r.no_facts||r.status==="manual"?"manual":"review"):"sent"}">${head}${chatBox}${body}</article>`;
+}
+function checksHtml(chk){return chk.length?chk.map(c=>`<span class="chip bad">✕ ${esc(c)}</span>`).join(""):'<span class="chip auto">✓ правила площадки соблюдены</span>';}
+function paintChecks(id,text){const chk=checkRules(text);const el=$("chk-"+id);if(el)el.innerHTML=checksHtml(chk);const b=document.querySelector(`[data-act="send"][data-id="${CSS.escape(id)}"]`);if(b)b.disabled=!!chk.length||b.dataset.low==="1";const ba=document.querySelector(`[data-act="author"][data-id="${CSS.escape(id)}"]`);if(ba)ba.disabled=!!chk.length;}
+const by=()=>(GHUSER&&GHUSER.name)?String(GHUSER.name).slice(0,30):(isOwner()?"владелец":"менеджер");
+
+async function decide(r,action,text,to){
+  const extra=to?{to}:{};          // to:"author" — ответ только автору вопроса WB
+  if(LIVE){
+    await writeDoc("decisions/"+r.id,Object.assign({action,text:text||"",by:by(),ts:new Date().toISOString(),stars:r.stars||0,product:r.product||"",kind:r.kind},extra));
+    const i=L.decisions.findIndex(d=>d.id===r.id),dd=Object.assign({id:r.id,action,text:text||"",by:by()},extra);if(i>=0)L.decisions[i]=dd;else L.decisions.push(dd);
+  }else{
+    const x=S.demo.reviews.find(o=>o.id===r.id);if(!x)return;
+    if(action==="send"){
+      if((x.reply||"").trim()!==text.trim()||x.no_facts)S.demo.edits.unshift({id:newId("e"),review_id:x.id,kind:x.kind,stars:x.stars,product:x.product,art:x.art,review_text:x.text,was:x.reply||"",final:text,ts:new Date().toISOString(),learned:0});
+      x.status="sent";x.reply=text;x.no_facts=0;x.sent=new Date().toISOString();x.sent_by="manual";x.vis=to==="author"?"author":"";
+    }else if(action==="decline"){x.status="sent";x.reply=WB_DECLINE_TEXT;x.no_facts=0;x.sent=new Date().toISOString();x.sent_by="manual";x.vis="decline";
+    }else{x.status="manual";x.vis="";}
+    save();
+  }
+}
+async function act(a,id,btn){
+  const r=D.reviews().find(x=>x.id===id);if(!r)return;
+  if(r.status==="quarantine"&&(a==="send"||a==="chatsend")){toast("Из карантина отправка закрыта. Чат можно только смотреть.");return;}
+  const ta=$("ta-"+id),text=ta?ta.value.trim():(r.reply||"");
+  try{
+    if(a==="send"){
+      if(lowBlocked(r)){toast("Ответы на 1–4★ сейчас на площадку не уходят — так настроил владелец.");return;}
+      const chk=checkRules(text);if(chk.length){toast("Исправьте: "+chk.join(", "));return;}
+      btn.disabled=true;await decide(r,"send",text);delete DRAFTS[id];
+      toast(!LIVE?"Отправлено (демо).":dryNow()?"Одобрено, но сервис в тренировочном режиме: на площадку не уйдёт, пока владелец не включит боевой.":"Одобрено. Уйдёт на площадку при следующем прогоне.");
+    }
+    else if(a==="author"){
+      if(!wbQ(r))return;
+      const chk=checkRules(text);if(chk.length){toast("Исправьте: "+chk.join(", "));return;}
+      if(text.length<2){toast("Напишите ответ автору.");return;}
+      btn.disabled=true;await decide(r,"send",text,"author");delete DRAFTS[id];
+      toast(!LIVE?"Отправлено автору (демо).":dryNow()?"Одобрено, но сервис в тренировочном режиме: на площадку не уйдёт.":"Одобрено. Ответ увидит только автор, вопрос уйдёт с сайта WB — при следующем прогоне.");
+    }
+    else if(a==="decline"){
+      if(!wbQ(r))return;
+      if(!confirm("Отклонить вопрос? На WB его не будет видно, автор получит «"+WB_DECLINE_TEXT+"»."))return;
+      btn.disabled=true;await decide(r,"decline","");delete DRAFTS[id];
+      toast(!LIVE?"Вопрос отклонён (демо).":dryNow()?"Одобрено, но сервис в тренировочном режиме: на площадку не уйдёт.":"Вопрос будет отклонён при следующем прогоне.");
+    }
+    else if(a==="back"){btn.disabled=true;await decide(r,"manual","");toast("Возвращено на проверку.");}
+    else if(a==="alt"){          // запасные варианты написаны заранее — переключение мгновенное, без ожидания ИИ
+      const v=variantsOf(r);if(v.length<2)return;ALT[id]=((ALT[id]||0)+1)%v.length;const t=v[ALT[id]];
+      if(ta){ta.value=t;DRAFTS[id]=t;paintChecks(id,t);}btn.textContent="Другой вариант · "+(ALT[id]+1)+"/"+v.length;return;
+    }
+    else if(a==="ozls"){          // 01.12 Андрей: менеджер пишет покупателю в личку Озона прямо отсюда
+      const box=$("ls-"+id),text=box?box.value.trim():"";
+      if(text.length<2){toast("Напишите сообщение покупателю.");return;}
+      if(text.length>1000){toast("Слишком длинно: не больше 1000 знаков.");return;}
+      if(/https?:\/\/|www\./i.test(text)){toast("Ссылки в чат Озона писать нельзя.");return;}
+      if(!confirm("Отправить покупателю в личку Озона?\n\n"+text))return;
+      btn.disabled=true;await decide(r,"ozls",text);delete LS_DRAFTS[id];if(box)box.value="";
+      toast(LIVE?(dryNow()?"Принято, но сервис в тренировочном режиме: в чат не уйдёт.":"Сообщение уйдёт покупателю в течение нескольких минут."):"В демо чат не отправляется.");
+    }
+    else if(a==="chatsend"){
+      const box=$("chat-"+id), raw=box?box.value:"";
+      const spaceOnly=raw.length>0&&raw.trim()==="";
+      const text=spaceOnly?" ":raw.trim();
+      if(!spaceOnly){
+        const chk=checkRules(text);
+        if(text.length<2){toast("Напишите сообщение для чата или один пробел.");return;}
+        if(chk.length){toast("В чат так нельзя: "+chk.join(", "));return;}
+      }
+      btn.disabled=true;await decide(r,"chatsend",text);
+      toast(LIVE?(spaceOnly?"Пробел уйдёт в чат при следующем прогоне.":"Сообщение уйдёт в чат при следующем прогоне."):"В демо чат не отправляется.");
+    }
+    else if(a==="regen"){await regen(r,ta,btn);return;}
+  }catch(e){toast("Не получилось сохранить: "+errText(e)+". Попробуйте ещё раз.");if(btn)btn.disabled=false;return;}
+  needRender=false;render();
+}
+
+/* ================= ИИ на странице ================= */
+function aiPrompt(r){
+  const c=D.config(),isQ=r.kind==="question",scope=isQ?"questions":"reviews";
+  const sk=D.skills().filter(s=>s.enabled!==false&&(s.text||"").trim());
+  const style=sk.filter(s=>(s.kind==="style"||s.kind==="rule")&&(s.scope==="all"||s.scope===scope)).map(s=>"— "+s.text).join("\n");
+  const prod=sk.filter(s=>s.kind==="product"&&normArt(s.art)&&normArt(s.art)===normArt(r.art)).map(s=>s.text).join("\n");
+  const ex=D.edits().slice(0,4).map(e=>`Отзыв/вопрос: ${e.review_text}\nОтвет менеджера: ${e.final}`).join("\n\n");
+  return `Ты пишешь ответ от имени магазина «${c.brand}» на ${r.kab==="oz"?"Ozon":r.kab==="ym"?"Яндекс Маркет":"Wildberries"}. Обращение на «${c.address}». Подпись в конце с новой строки: ${c.signer}.
+Никогда не обещай: ${c.never_promise}.
+Правила площадки: без ссылок, телефонов, почты, мессенджеров, слов КАПСОМ, смайлов, двойных восклицательных и вопросительных знаков; не проси связаться вне площадки; не проси изменить оценку; не жалуйся на доставку и склад площадки; не обвиняй покупателя; без штампов вроде «ждём вас снова».
+${style?"Правила и стиль магазина:\n"+style+"\n":""}${ex?"Примеры ответов менеджера, держись этого стиля:\n"+ex+"\n":""}
+${isQ?`Это ВОПРОС покупателя о товаре. Отвечай ТОЛЬКО по фактам ниже. Сначала прямой ответ, 1–3 предложения. Если фактов для ответа нет, ничего не выдумывай и верни ровно два слова: НЕТ ДАННЫХ.
+Факты из карточки: ${r.facts||"нет"}
+Знания магазина об этом товаре: ${prod||"нет"}
+Товар: ${r.product} (артикул ${r.art}). Вопрос${r.user?" от "+r.user:""}: «${r.text}»`
+:`Это ОТЗЫВ ${r.stars}★ на «${r.product}» от покупателя ${r.user||"без имени"}. Текст: «${r.text||"(без текста)"}»${r.pros?"\nДостоинства: "+r.pros:""}${r.cons?"\nНедостатки: "+r.cons:""}${r.photo?"\nК отзыву приложено фото.":""}
+${prod?"Знания магазина об этом товаре: "+prod+"\n":""}Напиши 2–4 предложения по содержанию отзыва. ${c.no_returns?"Возврат, замену и оформление брака НЕ предлагай.":"При проблеме предлагай только штатный путь: возврат или обращение через личный кабинет площадки."}`}
+Верни только текст ответа.`;
+}
+const ORKEY="otklik.or",OR_MODELS=["google/gemma-4-31b-it:free","nvidia/nemotron-3.5-super-vl:free","google/gemma-4-26b-a4b-it:free","nvidia/nemotron-3-super-120b-a12b:free"];
+let OR_FREE=null;          // бесплатные модели OpenRouter то появляются, то исчезают: список берём у самого OpenRouter, раз за сессию
+async function orFree(){if(OR_FREE)return OR_FREE;try{const j=await (await fetch("https://openrouter.ai/api/v1/models",{cache:"no-store"})).json();OR_FREE=(j.data||[]).map(m=>m.id).filter(id=>/:free$/.test(id));}catch(e){OR_FREE=[];}return OR_FREE;}
+function orCfg(){let o={};try{o=JSON.parse(localStorage.getItem(ORKEY))||{};}catch(e){}const c=D.config();          // общий ключ из настроек магазина: менеджерам ничего вставлять не нужно
+  return {key:o.key||c.or_key||"",model:o.model||c.or_model||""};}
+async function orRewrite(r,ta,btn){          // мгновенная перегенерация: запрос идёт из браузера прямо в OpenRouter, с теми же правилами, знаниями и фактами
+  const o=orCfg(),old=btn.textContent;btn.disabled=true;btn.innerHTML='<span class="spin"></span> Пишу…';
+  try{
+    const cur=(ta&&ta.value.trim())||r.reply||"";
+    // выбранная модель первой, затем остальные: бесплатные модели бывают заняты, тогда сразу пробуем следующую
+    const free=await orFree(),pref=[...new Set([o.model].concat(OR_MODELS).filter(Boolean))];
+    const order=free.length?pref.filter(m=>free.includes(m)).concat(free.filter(m=>!pref.includes(m)).slice(0,2)):pref;let resp=null,why="";
+    for(const model of order){
+      const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);          // модель молчит дольше 8 секунд — пробуем следующую
+      try{resp=await fetch("https://openrouter.ai/api/v1/chat/completions",{signal:ac.signal,method:"POST",headers:{Authorization:"Bearer "+o.key,"Content-Type":"application/json"},
+        body:JSON.stringify({model,temperature:0.8,max_tokens:500,reasoning:{enabled:false},messages:[{role:"user",content:aiPrompt(r)+(cur?"\nПрежний вариант ответа (напиши по-другому, другими словами):\n"+cur:"")}]})});}
+      catch(e){clearTimeout(tm);resp={ok:false,status:0};why="модель не ответила за 8 секунд";continue;}
+      clearTimeout(tm);
+      if(resp.ok)break;
+      try{why=String(((await resp.json()).error||{}).message||"");}catch(e){why="";}
+      if(resp.status===401||/data policy|privacy/i.test(why))break;
+    }
+    if(!resp.ok){
+      toast(resp.status===401?"Ключ OpenRouter не подошёл. Вставьте его заново под шестерёнкой.":/data policy|privacy/i.test(why)?"OpenRouter не пускает к бесплатным моделям: на openrouter.ai откройте Settings → Privacy и включите бесплатные модели (Enable free endpoints).":resp.status===429?"Бесплатный лимит на сегодня исчерпан (50 запросов в день).":"Нейросеть не ответила ("+resp.status+(why?": "+why.slice(0,90):"")+").");
+      return;}
+    const j=await resp.json(),t=String((((j.choices||[])[0]||{}).message||{}).content||"").replace(/<think>[\s\S]*?<\/think>/g,"").trim();
+    if(!t){toast("Нейросеть вернула пустой ответ. Попробуйте ещё раз или другую модель.");return;}
+    if(/^НЕТ ДАННЫХ/i.test(t)){toast("В карточке и знаниях нет ответа. Напишите сами: ответ сохранится как знание о товаре.");return;}
+    if(D.config().no_returns&&/возврат/i.test(t))toast("Внимание: в новом тексте есть слово «возврат», а у вас включено «Не предлагать возврат».");
+    if(ta){ta.value=t;DRAFTS[r.id]=t;paintChecks(r.id,t);}
+  }catch(e){toast("Нет связи с нейросетью. Проверьте интернет и попробуйте ещё раз.");}
+  finally{btn.disabled=false;btn.textContent=old;}
+}
+async function regen(r,ta,btn){
+  if(!sample&&GH_MODE&&orCfg().key){await orRewrite(r,ta,btn);return;}
+  if(!sample&&GH_MODE&&dbase){          // вне Claude тексты пишет воркер: одно нажатие — заявка ему, без дополнительных вопросов
+    if(r.rewrite||L.requests.some(x=>x.id===r.id)){toast("Заявка уже принята: новый ответ появится после ближайшего прогона.");return;}
+    btn.disabled=true;await writeDoc("requests/"+r.id,{hint:"",by:by(),ts:new Date().toISOString()});L.requests.push({id:r.id,hint:""});
+    toast("Принято: ИИ перепишет ответ при ближайшем прогоне."+(variantsOf(r).length>1?" Быстрее — кнопка «Другой вариант».":""));needRender=false;render();return;
+  }
+  if(!sample){toast("ИИ на этой странице недоступен. Напишите ответ вручную или дождитесь нового черновика.");return;}
+  const old=btn.textContent;btn.disabled=true;btn.innerHTML='<span class="spin"></span> Пишу…';
+  try{
+    const res=await sample(aiPrompt(r),{cache:false,onText:({text})=>{if(!/^НЕТ ДАННЫХ/i.test(text.trim()))ta.value=text;}});
+    const t=(res.text||"").trim();
+    if(/^НЕТ ДАННЫХ/i.test(t)){toast("В карточке и знаниях нет ответа. Напишите сами — ответ сохранится как знание о товаре.");}
+    else{ta.value=t;DRAFTS[r.id]=t;paintChecks(r.id,t);}
+  }catch(e){toast(e&&e.code==="not_granted"?"Доступ к ИИ не выдан на этой странице.":e&&e.code==="rate_limited"?"ИИ перегружен, попробуйте чуть позже.":"ИИ не ответил, попробуйте ещё раз.");}
+  btn.disabled=false;btn.textContent=old;
+}
+
+/* ================= ПРАВИЛА ================= */
+async function saveConfig(patch){
+  if(!isOwner()){toast("Правила меняет только владелец. Переключить роль можно под шестерёнкой.");return false;}
+  const p=Object.assign({},patch,{updated:new Date().toISOString(),updated_by:by()});
+  if(!dbase){S.demo.config=Object.assign(D.config(),p);save();return true;}
+  if(!cfgReady){toast("Правила ещё загружаются, попробуйте через пару секунд.");return false;}
+  if(cfgBusy){toast("Идёт сохранение, подождите.");return false;}
+  cfgBusy=true;const prev=L.config;L.config=Object.assign(D.config(),p);LIVE=true;
+  try{if(cfgExists){await writeDoc("config/main",p,true);}else{await writeDoc("config/main",L.config);cfgExists=true;}}
+  catch(e){L.config=prev;cfgBusy=false;toast("Не удалось сохранить правила: "+errText(e));return false;}
+  cfgBusy=false;return true;
+}
+function renderRules(){
+  const c=D.config(),ro=!isOwner();
+  $("rulesNote").innerHTML=ro?((GH_MODE&&dbase)?'Вы вошли с ключом менеджера: правила только для просмотра. Менять их может владелец, войдя со своим ключом.':'Вы вошли как менеджер: правила только для просмотра. <button class="btn sm" id="btnBeOwner">Я владелец</button>'):((LIVE||dbase)?"Изменения сохраняются сразу и применяются при следующем прогоне воркера, в течение получаса.":"Демо-режим: правила хранятся в этом браузере.");
+  const bo=$("btnBeOwner");if(bo)bo.addEventListener("click",()=>{S.role="owner";save();toast("Вы вошли как владелец");renderRules();});
+  $("cAuto5").classList.toggle("on",autoOn(c,5));$("cLow").classList.toggle("on",!!c.send_low);$("cNoRet").classList.toggle("on",!!c.no_returns);$("cTg").classList.toggle("on",c.tg_mode==="summary");$("cPhoto").classList.toggle("on",!!c.photo_to_review);
+  $("rulesList").innerHTML=[5,4,3,2,1,0].map(k=>{const r=c.rules[k]||DEFAULT_CONFIG.rules[k];return `<div class="rule">
+    <div class="rh"><div>${k?starsHtml(k):"<b>Без текста</b>"} <span class="small muted">${STAR_HINT[k]}</span></div></div>
+    <div class="seg wide" data-k="${k}">${Object.entries(MODES).filter(([m])=>!(m==="auto"&&k!==5)).map(([m,l])=>`<button data-v="${m}" class="${shownMode(c,k,r)===m?"active":""}">${l}</button>`).join("")}</div>
+    <div class="opts"><label class="f">Тип ответа<select data-k="${k}" data-f="type">${Object.entries(TYPES).map(([v,l])=>`<option value="${v}" ${r.type===v?"selected":""}>${l}</option>`).join("")}</select></label>
+    <label class="f">Тон<select data-k="${k}" data-f="tone">${Object.entries(TONES).map(([v,l])=>`<option value="${v}" ${r.tone===v?"selected":""}>${l}</option>`).join("")}</select></label></div></div>`;}).join("");
+  const setRule=async(k,f,v)=>{
+    if(f==="mode"&&v==="auto"&&(k==="4"||k==="5")){await setStarAuto(+k,true);return;}
+    const c0=D.config(),rules=clone(c0.rules);rules[k]=Object.assign({},rules[k],{[f]:v});const p={rules};
+    if(f==="mode"&&(k==="4"||k==="5"))p.autopilot=!!c0.autopilot&&["4","5"].some(s=>rules[s].mode==="auto");
+    if(await saveConfig(p)){toast("Сохранено");}renderRules();};
+  $("rulesList").querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>setRule(b.parentNode.dataset.k,"mode",b.dataset.v)));
+  $("rulesList").querySelectorAll("select").forEach(s=>s.addEventListener("change",()=>setRule(s.dataset.k,s.dataset.f,s.value)));
+  if(!voiceDirty){$("cBrand").value=c.brand||"";$("cSigner").value=c.signer||"";$("cAddress").value=c.address||"вы";$("cStop").value=(c.stop_words||[]).join(", ");$("cNever").value=c.never_promise||"";}
+  document.querySelectorAll("#page-rules select,#page-rules input,#page-rules textarea").forEach(el=>el.disabled=ro);
+  document.querySelectorAll("#page-rules .seg button,#page-rules .sw,#btnSaveVoice").forEach(el=>{el.disabled=false;el.style.opacity=ro?".55":"";});
+}
+async function setStarAuto(k,on){          // автоответ отдельно для 5★ и для 4★
+  if(!isOwner()){toast("Правила меняет только владелец. Переключить роль можно под шестерёнкой.");return;}
+  const c=D.config(),rules=clone(c.rules),other=k===5?4:5,otherOn=autoOn(c,other);
+  if(on&&!ask("auto"+k,"Автоответ на "+k+"★: ответы на такие отзывы будут уходить без вашей проверки."))return;
+  rules[k]=Object.assign({},rules[k],{mode:on?"auto":"draft"});
+  if(!otherOn&&rules[other].mode==="auto")rules[other]=Object.assign({},rules[other],{mode:"draft"});   // вторая оценка не должна включиться заодно
+  if(await saveConfig({rules,autopilot:on||otherOn}))toast("Автоответ на "+k+"★ "+(on?"включён":"выключен"));
+  renderRules();
+}
+$("cAuto5").addEventListener("click",()=>setStarAuto(5,!autoOn(D.config(),5)));
+$("cLow").addEventListener("click",async()=>{const v=!D.config().send_low;
+  if(v&&!ask("low","Ответы на отзывы 1–4★ начнут уходить на площадку после кнопки «Отправить»."))return;
+  if(await saveConfig({send_low:v}))toast(v?"Ответы на 1–4★ будут уходить после проверки":"Ответы на 1–4★ на площадку больше не уходят");renderRules();});
+$("cNoRet").addEventListener("click",async()=>{const v=!D.config().no_returns;if(await saveConfig({no_returns:v}))toast(v?"Возврат больше не предлагаем. Новые ответы будут без него.":"Возврат снова можно предлагать");renderRules();});
+$("cTg").addEventListener("click",async()=>{const v=D.config().tg_mode==="summary"?"off":"summary";if(await saveConfig({tg_mode:v}))toast(v==="off"?"Сводка в Telegram выключена":"Сводка в Telegram включена");renderRules();});
+$("cPhoto").addEventListener("click",async()=>{if(await saveConfig({photo_to_review:!D.config().photo_to_review}))toast("Сохранено");renderRules();});
+$("btnSaveVoice").addEventListener("click",async()=>{
+  const ok=await saveConfig({brand:$("cBrand").value.trim(),signer:$("cSigner").value.trim(),address:$("cAddress").value,never_promise:$("cNever").value.trim(),stop_words:$("cStop").value.split(",").map(s=>s.trim()).filter(Boolean)});
+  if(ok)voiceDirty=false;
+  $("voiceSaved").textContent=ok?"Сохранено "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}):"";
+});
+
+["cBrand","cSigner","cStop","cNever"].forEach(id=>$(id).addEventListener("input",()=>{voiceDirty=true;}));
+$("cAddress").addEventListener("change",()=>{voiceDirty=true;});
+
+/* ================= ЗНАНИЯ ================= */
+let editingSkill=null;
+const KIND_LABEL={style:"Стиль",rule:"Правило",product:"Товар"},SCOPE_LABEL={all:"везде",reviews:"отзывы",questions:"вопросы"},SRC_LABEL={manual:"добавлено вручную",learning:"выучено из правок",edit:"из правки",history:"из истории ответов"};
+async function touchSkills(){try{if(LIVE||dbase)await writeDoc("config/skills_rev",{rev:new Date().toISOString()});}catch(e){}}
+async function saveSkill(s){
+  if(LIVE||dbase){await writeDoc("skills/"+s.id,s);LIVE=true;touchSkills();const i=L.skills.findIndex(x=>x.id===s.id);if(i>=0)L.skills[i]=s;else L.skills.push(s);}
+  else{const i=S.demo.skills.findIndex(x=>x.id===s.id);if(i>=0)S.demo.skills[i]=s;else S.demo.skills.push(s);save();}
+}
+async function deleteSkill(id){
+  if(LIVE||dbase){await dbase.doc("skills/"+id).delete();touchSkills();L.skills=L.skills.filter(x=>x.id!==id);}
+  else{S.demo.skills=S.demo.skills.filter(x=>x.id!==id);save();}
+}
+function skillCard(s){
+  return `<details class="skill-item ${s.enabled===false?"off":""}"><summary><span class="chip ${s.kind==="product"?"sent":"manual"}">${KIND_LABEL[s.kind]||"Правило"}</span> <b>${esc(s.kind==="product"&&s.art?s.art:s.title||"Без названия")}</b>${s.kind==="product"&&s.title?' <span class="small muted">'+esc(s.title)+"</span>":""}${s.enabled===false?' <span class="chip bad">выключено</span>':""}</summary>
+    <div class="body">${esc(s.text)}</div>
+    <div class="small muted">Применяется: ${SCOPE_LABEL[s.scope]||"везде"} · ${SRC_LABEL[s.source]||"добавлено вручную"}</div>
+    <div class="actions"><button class="btn sm" data-sk="edit" data-id="${esc(s.id)}">Изменить</button><button class="btn sm" data-sk="toggle" data-id="${esc(s.id)}">${s.enabled===false?"Включить":"Выключить"}</button><button class="btn sm danger" data-sk="del" data-id="${esc(s.id)}">Удалить</button></div></details>`;
+}
+function fillSkillForm(s){
+  editingSkill=s&&s.id&&D.skills().some(x=>x.id===s.id)?s.id:null;
+  $("sfTitle").textContent=editingSkill?"Изменить знание":"Добавить знание";$("btnSkillCancel").hidden=!s;
+  $("sfKind").value=(s&&s.kind)||"rule";$("sfScope").value=(s&&s.scope)||"all";$("sfArt").value=(s&&s.art)||"";$("sfName").value=(s&&s.title)||"";$("sfText").value=(s&&s.text)||"";
+  $("sfArtWrap").hidden=$("sfKind").value!=="product";
+}
+$("sfKind").addEventListener("change",()=>{$("sfArtWrap").hidden=$("sfKind").value!=="product";if($("sfKind").value==="product"&&$("sfScope").value==="all")$("sfScope").value="questions";});
+$("btnSkillCancel").addEventListener("click",()=>{fillSkillForm(null);});
+$("btnSkillSave").addEventListener("click",async()=>{
+  const kind=$("sfKind").value,text=$("sfText").value.trim(),art=$("sfArt").value.trim();
+  if(text.length<5){toast("Напишите текст знания.");return;}
+  if(kind==="product"&&!art){toast("Укажите артикул продавца, к которому относится знание.");return;}
+  const old=editingSkill?D.skills().find(x=>x.id===editingSkill):null,nowIso=new Date().toISOString();
+  const s={id:editingSkill||newId("s"),kind,title:$("sfName").value.trim(),text,scope:$("sfScope").value,art:kind==="product"?art:"",enabled:old?old.enabled!==false:true,source:old?old.source||"manual":"manual",created:(old&&old.created)||nowIso,updated:nowIso};
+  try{await saveSkill(s);toast("Знание сохранено. Воркер учтёт его со следующего прогона.");fillSkillForm(null);renderKnow();}catch(e){toast("Не удалось сохранить: "+errText(e));}
+});
+$("skillSearch").addEventListener("input",()=>renderSkillLists());
+$("btnLearn").addEventListener("click",async()=>{
+  const v=!D.config().learning;
+  if(!isOwner()){toast("Обучение останавливает и возобновляет владелец.");return;}
+  if(await saveConfig({learning:v}))toast(v?"Обучение возобновлено":"Обучение остановлено. Уже накопленные знания продолжают работать.");
+  renderKnow();
+});
+function renderSkillLists(){
+  const q=normArt($("skillSearch").value),all=D.skills();
+  const st=all.filter(s=>s.kind!=="product"),pr=all.filter(s=>s.kind==="product").filter(s=>!q||normArt(s.art+" "+s.title+" "+s.text).includes(q)).sort((a,b)=>normArt(a.art).localeCompare(normArt(b.art)));
+  $("cntStyle").textContent=st.length?st.length+" шт.":"";$("cntProd").textContent=pr.length?pr.length+" товаров":"";
+  $("skillsStyle").innerHTML=st.length?st.map(skillCard).join(""):'<div class="empty">Пока нет правил. Добавьте первое выше.</div>';
+  const shown=pr.slice(0,60);
+  $("skillsProd").innerHTML=shown.length?shown.map(skillCard).join("")+(pr.length>shown.length?`<div class="note">Показаны первые ${shown.length} из ${pr.length}. Уточните поиск.</div>`:""):'<div class="empty">'+(q?"Ничего не найдено.":"Знаний о товарах пока нет. Они появятся из ваших ответов на вопросы.")+"</div>";
+  document.querySelectorAll("#page-know [data-sk]").forEach(b=>b.addEventListener("click",async()=>{
+    const s=D.skills().find(x=>x.id===b.dataset.id);if(!s)return;
+    try{
+      if(b.dataset.sk==="edit"){fillSkillForm(s);$("skillForm").scrollIntoView({behavior:"smooth",block:"start"});return;}
+      if(b.dataset.sk==="toggle"){await saveSkill(Object.assign({},s,{enabled:s.enabled===false,updated:new Date().toISOString()}));}
+      if(b.dataset.sk==="del"){if(!ask("del:"+s.id,"Удалить это знание?"))return;await deleteSkill(s.id);}
+      renderKnow();
+    }catch(e){toast("Не получилось: "+errText(e));}
+  }));
+}
+function renderKnow(){
+  const on=!!D.config().learning;
+  $("learnTitle").textContent=on?"Обучение идёт":"Обучение остановлено";
+  $("learnNote").textContent=on?"Каждая ваша правка и каждый ответ на вопрос без данных превращаются в знание при следующем прогоне.":"Новые знания не создаются. Уже накопленные продолжают использоваться.";
+  $("btnLearn").textContent=on?"Стоп обучение":"Возобновить";$("btnLearn").className="btn"+(on?"":" primary");
+  if(!typing())fillSkillForm(editingSkill?D.skills().find(x=>x.id===editingSkill):null);
+  renderSkillLists();
+  const ed=D.edits().slice().sort((a,b)=>String(b.ts).localeCompare(String(a.ts))).slice(0,20);
+  $("editsList").innerHTML=ed.length?ed.map(e=>`<div class="ex"><div class="muted">${e.kind==="question"?"Вопрос":(e.stars||"")+"★"} · <b>${esc(e.art||e.product||"")}</b> · ${esc((e.review_text||"").slice(0,140))}</div>${e.was?`<div class="was">${esc(e.was.slice(0,200))}</div>`:""}<div>${esc(e.final)}</div><div class="row"><button class="btn sm" data-ed="${esc(e.id)}">Сделать правилом</button>${e.learned?'<span class="chip auto">уже выучено</span>':""}</div></div>`).join(""):'<div class="empty">Правок пока нет. Исправьте любой черновик перед отправкой — он появится здесь.</div>';
+  $("editsList").querySelectorAll("[data-ed]").forEach(b=>b.addEventListener("click",()=>{
+    const e=D.edits().find(x=>x.id===b.dataset.ed);if(!e)return;
+    fillSkillForm(e.kind==="question"?{kind:"product",scope:"questions",art:e.art||"",title:(e.review_text||"").slice(0,60),text:e.final.replace(/\n[^\n]*$/,"").trim()}:{kind:"rule",scope:"reviews",art:"",title:"",text:""});
+    $("skillForm").scrollIntoView({behavior:"smooth",block:"start"});toast(e.kind==="question"?"Проверьте формулировку факта и сохраните.":"Опишите правило своими словами и сохраните.");
+  }));
+}
+
+/* ================= АНАЛИТИКА ================= */
+const REASONS_RX={"Брак, поломка":/брак|слома|не работа|перестал|заглох|трещин|шов|царапин|потек|течёт|течет/i,"Не как в описании":/не соответств|фото|описани|цвет|тоньше|отличается/i,"Не помогает, нет эффекта":/не помога|не отпугива|бесполезн|не действует/i,"Запах":/запах|пахн|вонь|воня/i,"Размер":/размер|маленьк|велик/i,"Качество материала":/тонк|хлипк|материал|качеств|дешёв|дешев/i,"Комплектация":/не хватает|комплект|не доложили|отсутству|пустая/i};
+const REASON_NAMES=["Брак, поломка","Не как в описании","Не помогает, нет эффекта","Запах","Размер","Качество материала","Комплектация","Упаковка и вид при получении","Батарея, зарядка"];   // те же названия, что в воркере
+const TSORT={};   // сортировка таблиц аналитики: id таблицы → {k, dir}
+function sortTable(id,cols,rows,firstCell,rowCls){
+  const st=TSORT[id]||(TSORT[id]={k:"neg",dir:-1});
+  const data=rows.slice().sort((a,b)=>{const x=a[st.k],y=b[st.k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*st.dir;});
+  const fmt=v=>v==null?"—":String(v).replace(".",",");
+  $(id).innerHTML="<tr>"+cols.map(c=>`<th class="${c.num?"n ":""}sortable" data-k="${c.k}" title="Нажмите, чтобы отсортировать"><span class="lg">${c.t}</span><span class="sm">${c.ts||c.t}</span>${st.k===c.k?(st.dir<0?" ↓":" ↑"):""}</th>`).join("")+"</tr>"
+    +(data.length?data.map(r=>`<tr class="${rowCls?rowCls(r):""}">`+cols.map((c,i)=>i===0?`<td>${firstCell(r)}</td>`:`<td class="n ${c.cls?c.cls(r):""}">${fmt(r[c.k])}${c.suf&&r[c.k]!=null?c.suf:""}</td>`).join("")+"</tr>").join(""):`<tr><td colspan="${cols.length}" class="muted">Нет данных</td></tr>`);
+  $(id).querySelectorAll("th.sortable").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k;if(st.k===k)st.dir=-st.dir;else{st.k=k;st.dir=k==="name"?1:-1;}sortTable(id,cols,rows,firstCell,rowCls);}));
+}
+function localAgg(scope,days){   // запасной расчёт по записям на сайте (демо или пока воркер не прислал аналитику)
+  const cut=new Date(Date.now()-days*864e5).toISOString(),inScope=r=>scope==="all"||r.kab===scope;
+  const rev=D.reviews().filter(r=>r.kind==="review"&&r.status!=="gone"&&inScope(r)&&String(r.created)>=cut),neg=rev.filter(r=>r.stars>=1&&r.stars<=3);
+  const avg=l=>l.length?Math.round(l.reduce((a,r)=>a+(r.stars||0),0)/l.length*100)/100:null,isWait=r=>WAIT_ST.includes(r.status);
+  const n=Math.min(days,30),bk=[];for(let i=n-1;i>=0;i--){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10),l=rev.filter(r=>String(r.created).slice(0,10)===d);bk.push({d,t:l.length,n:l.filter(r=>r.stars<=3).length});}
+  const group=key=>{const g={};rev.forEach(r=>{const k=key(r)||"(не указано)";(g[k]=g[k]||[]).push(r);});return Object.entries(g).map(([k,l])=>{const ng=l.filter(r=>r.stars<=3).length;return {name:k,title:String(l[0].product||"").slice(0,70),n:l.length,avg:avg(l),neg:ng,neg_share:Math.round(ng*1000/l.length)/10,unanswered:l.filter(isWait).length};});};
+  const st={};[5,4,3,2,1].forEach(s=>st[s]=rev.filter(r=>r.stars===s).length);
+  return {local:true,period_days:days,total:rev.length,avg:avg(rev),neg:neg.length,neg_share:rev.length?Math.round(neg.length*1000/rev.length)/10:0,unanswered:rev.filter(isWait).length,prev_avg:null,stars:st,days:bk,
+    reasons:Object.entries(REASONS_RX).map(([k,re])=>[k,neg.filter(r=>re.test((r.text||"")+" "+(r.cons||""))).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),cats:group(r=>r.category),prods:group(r=>r.art||r.product)};
+}
+function statDoc(scope,days){const r=(L.analytics||[]).find(a=>a.id===scope+"_"+days);return ((LIVE||dbase)&&r)?r:localAgg(scope,days);}
+const TODO_G={first:["Ответить первым","после него на карточке нет пятёрок — отвечаем в первую очередь"],
+  ready:["Ответить — срок исправления вышел","покупатель уже не исправит и не удалит отзыв"],
+  wait:["Ждём — покупатель может исправить","до срока не отвечаем; если отмечено «нужно перекрытие» — отзыв скоро выйдет в первых трёх"],
+  hidden:["Не отвечать — скрыт, покупатель молчит","не выйдет на сайт, пока покупатель не ответит в чате"]};
+function todoDl(v){if(!v)return "";const d=new Date(v);return isNaN(d)?"":d.toLocaleDateString("ru-RU",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});}
+function renderTodo(){
+  const st=D.status(),t=st&&st.todo_kab1,body=$("todoBody");
+  if(!t||!t.rows){$("todoNote").textContent="";body.innerHTML='<div class="empty">'+(t&&t.err?"Список пока не собран — появится после утреннего подсчёта отзывов (9:00 МСК).":"Данных пока нет.")+'</div>';return;}
+  $("todoNote").textContent="Плохие отзывы без ответа, по каждому — что делать. Обновляется каждое утро"+(t.ts?", последний раз "+fmtDate(t.ts):"")+".";
+  const per=t.rows.filter(r=>r.todo==="wait"&&r.need>0);
+  let h="";
+  if(per.length)h+='<div class="note">🔔 Нужно перекрытие: '+per.length+' — эти отзывы скоро выйдут на сайт в первых трёх. Нужны свежие пятёрки по товару.</div>';
+  for(const k of ["first","ready","wait","hidden"]){
+    const rows=t.rows.filter(r=>r.todo===k);if(!rows.length)continue;
+    h+='<div class="card stack todo-g '+k+'"><div class="sect"><h3>'+esc(TODO_G[k][0])+'</h3><span class="chip">'+rows.length+'</span></div><p class="muted small">'+esc(TODO_G[k][1])+'</p><div>';
+    for(const r of rows.slice(0,k==="hidden"?40:150)){
+      const bits=[r.stars+"★","отзыв "+esc(r.date),r.days+" дн."];
+      if(r.pos)bits.push(r.pos+"-й на карточке");else if(!r.pub)bits.push("нет на сайте");
+      if(r.deadline)bits.push("исправить может до "+todoDl(r.deadline));
+      h+='<div class="todo-i"><div><b>'+esc(r.art)+'</b> · '+bits.join(" · ")+(r.need>0?' <span class="chip bad">нужно перекрытие: '+r.pos_pub+'-й, пятёрок '+r.need+'</span>':'')+'</div>'
+        +(r.text?'<div class="t">'+esc(r.text)+'</div>':'')+(r.chat_reply?'<div class="t">Покупатель в чате: «'+esc(r.chat_reply)+'»</div>':'')+'</div>';
+    }
+    if(k==="hidden"&&rows.length>40)h+='<div class="t muted small">и ещё '+(rows.length-40)+'</div>';
+    h+='</div></div>';
+  }
+  body.innerHTML=h||'<div class="empty">Сейчас делать нечего ✅</div>';
+}
+function renderStats(){
+  const vis=[...document.querySelectorAll("#statScope button:not([hidden])")].map(b=>b.dataset.v);
+  const scope=vis.includes(S.statScope)?S.statScope:vis[0],days=+S.statDays||90;
+  document.querySelectorAll("#statScope button").forEach(b=>b.classList.toggle("active",b.dataset.v===scope));
+  document.querySelectorAll("#statDays button").forEach(b=>b.classList.toggle("active",+b.dataset.v===days));
+  const a=statDoc(scope,days),fmt=v=>v==null?"—":String(v).replace(".",",");
+  $("statNote").textContent=a.local?((LIVE||dbase)?"Пока считаю только по записям в очереди. Полная аналитика появится после ближайшего прогона воркера.":"Демо-данные."):"Отзывы Wildberries, включая уже отвеченные. Обновлено "+fmtDate(a.updated)+". Отзывы Ozon в аналитику пока не входят.";
+  $("aRev").textContent=a.total;$("aAvg").textContent=fmt(a.avg);$("aNeg").textContent=a.neg;$("aNegSub").textContent=a.total?fmt(a.neg_share)+" % от всех":"—";
+  const perDay=a.total/days;$("aRevSub").textContent=a.total?"≈ "+fmt(perDay>=10?Math.round(perDay):Math.round(perDay*10)/10)+" в день":"—";
+  $("aAvgSub").textContent=a.prev_avg!=null?"было "+fmt(a.prev_avg):"—";$("aUn").textContent=a.unanswered||0;
+  const diff=(a.avg!=null&&a.prev_avg!=null)?Math.round((a.avg-a.prev_avg)*100)/100:null;
+  $("aTrend").textContent=diff==null?"—":(diff>=0?"+":"")+fmt(diff);$("aTrend").className="n "+(diff==null?"":diff<0?"warn":"good");
+  $("aTrendSub").textContent="к прошлым "+days+" дням";
+  const bk=a.days||[],max=Math.max(1,...bk.map(d=>d.t));
+  $("barsTitle").textContent=bk.length&&bk[0].week?"Отзывы по неделям":"Отзывы по дням";
+  $("bars").innerHTML=bk.map(d=>`<div style="height:${Math.max(2,d.t/max*100)}%" class="${d.n?"neg":""}" title="${d.week?"неделя с ":""}${d.d}: ${d.t} отзывов, негатив ${d.n}"></div>`).join("");
+  $("ax0").textContent=bk.length?new Date(bk[0].d).toLocaleDateString("ru-RU",{day:"numeric",month:"short"}):"";
+  const cnt=[5,4,3,2,1].map(s=>(a.stars||{})[s]||0),m=Math.max(1,...cnt);
+  $("dist").innerHTML=[5,4,3,2,1].map((s,i)=>`<span>${s}★</span><div class="b"><i style="width:${cnt[i]/m*100}%"></i></div><span>${cnt[i]}</span>`).join("");
+  const rs=(a.reasons||[]).slice(),seen=new Set(rs.map(x=>x[0]));REASON_NAMES.forEach(k=>{if(!seen.has(k))rs.push([k,0]);});   // список причин всегда полный: высота блока не меняется
+  $("reasons").innerHTML=rs.map(([k,n])=>`<div class="${n?"":"zero"}"><span title="${esc(k)}">${esc(k)}</span><b>${n}</b></div>`).join("");
+  const cols=f=>[{k:"name",t:f},{k:"n",t:"Отзывов",ts:"Отз.",num:1},{k:"avg",t:"Ср.",num:1,cls:r=>r.avg!=null&&r.avg<4?"bad":"good"},{k:"neg",t:"1–3★",num:1,cls:r=>r.neg?"bad":""},{k:"neg_share",t:"Доля",num:1,suf:"%"},{k:"unanswered",t:"Без ответа",ts:"Без отв.",num:1}];
+  sortTable("tblCat",cols("Категория"),a.cats||[],r=>esc(r.name));
+  sortTable("tblProd",cols("Товар"),a.prods||[],r=>`<b>${esc(r.name)}</b><br><span class="small muted">${esc(r.title||"")}</span>`);
+  // сравнение магазинов видно всегда (выбранный подсвечен): при переключении магазина вёрстка не прыгает
+  sortTable("tblCab",cols("Магазин"),CABS.filter(c=>c.id!=="oz"&&c.id!=="ym").map(c=>Object.assign({},statDoc(c.id,days),{name:cabFull(c),n:statDoc(c.id,days).total,cab:c.id})),r=>esc(r.name),r=>r.cab===scope?"cur":"");
+}
+// «Все вместе» в статистике — это WB Каб 1 + Каб 2: при скрытом кабинете прячем его и «все», остаётся один кабинет
+document.querySelectorAll("#statScope button").forEach(b=>{if(HIDE_STATS.includes(b.dataset.v)||(HIDE_STATS.length&&b.dataset.v==="all"))b.hidden=true;});
+document.querySelectorAll("#statScope button").forEach(b=>b.addEventListener("click",()=>{S.statScope=b.dataset.v;save();renderStats();}));
+document.querySelectorAll("#statDays button").forEach(b=>b.addEventListener("click",()=>{S.statDays=+b.dataset.v;save();renderStats();}));
+
+/* ================= НАСТРОЙКИ ================= */
+function renderSettings(){
+  document.querySelectorAll("#roleSeg button").forEach(b=>b.classList.toggle("active",b.dataset.v===S.role));
+  const st=D.status(),c=D.config(),row=(k,v)=>`<div><span>${k}</span><b>${esc(v)}</b></div>`,go=(k,v,pg)=>`<div><span>${k}</span><button class="btn sm" data-go="${pg}">${esc(v)} · изменить</button></div>`;
+  $("statusBox").innerHTML=!LIVE?row("Данные","демо-примеры в этом браузере"):[row("Данные","живые, из базы сервиса"),st?row("Последний прогон",fmtDate(st.last_run)):"",st?row("Режим воркера",st.mode==="live"?"боевой: одобренное уходит на площадки":"тренировочный: на площадки ничего не уходит"):"",go("Автоответ на 5★",autoOn(c,5)?"включён":"выключен","rules"),go("Ответы на 1–4★",c.send_low?"уходят после проверки":"на площадку не уходят","rules"),
+    st&&st.ai&&st.ai.at?row("ИИ-черновики",(st.ai.err?"ошибка: "+st.ai.err:"написано "+(st.ai.written||0)+" из "+(st.ai.asked||0)+(st.ai.model?", "+st.ai.model.replace(":free",""):""))+" · "+fmtDate(st.ai.at)):"",
+    st&&st.code&&st.code.sha?row("Версия кода воркера",st.code.sha+(st.code.update&&st.code.update.ok===false?" · автообновление не прошло: "+String(st.code.update.err||"").slice(0,120):"")):"",go("Сводка в Telegram",c.tg_mode==="summary"?"включена"+(st&&st.tg_group?", группа «"+st.tg_group+"»":""):"выключена","rules"),go("Обучение",c.learning?"идёт":"остановлено","know"),st?row("Ждут проверки",`отзывов ${st.waiting_reviews}, вопросов ${st.waiting_questions}`):"",st&&st.left_new?row("Ещё не написано черновиков",String(st.left_new)):"",st&&st.errors&&st.errors.length?row("Ошибки отправки",st.errors.join("; ")):""].join("");
+  $("runsCard").hidden=!(LIVE&&st);if(LIVE&&st)$("runsBox").innerHTML=runsHtml(st);
+  $("statusBox").querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+  $("demoCard").hidden=LIVE||(GH_MODE&&!!dbase);
+  if(GH_MODE&&dbase){$("roleSeg").hidden=true;$("roleText").hidden=false;$("roleText").innerHTML=GHOWNER?"Вы вошли с <b>ключом владельца</b>.":"Вы вошли с <b>ключом менеджера</b>.";}
+  $("mkeyWrap").hidden=!isOwner();$("mkeyHelp").hidden=!isOwner();try{if(!$("mKey").value)$("mKey").value=localStorage.getItem("otklik.mkey")||"";}catch(e){}
+  $("orCard").hidden=!GH_MODE;
+  if(GH_MODE&&isOwner()&&cfgReady&&!window.__orSynced){let lk="";try{lk=(JSON.parse(localStorage.getItem(ORKEY))||{}).key||"";}catch(e){}
+    if(lk&&!D.config().or_key){window.__orSynced=true;saveConfig({or_key:lk});toast("Ключ нейросети из этого устройства сохранён для всех устройств и сотрудников.");}}          // ключ, сохранённый раньше только в этом браузере, делаем общим
+  if(GH_MODE){const o0=orCfg();$("orKey").placeholder=o0.key?"ключ сохранён: "+o0.key.slice(0,9)+"…"+o0.key.slice(-4)+" (вставьте новый, чтобы заменить)":"sk-or-…";}
+  if(GH_MODE&&!$("orModel").options.length){const o=orCfg();$("orModel").innerHTML=OR_MODELS.map(m=>`<option value="${m}" ${o.model===m?"selected":""}>${m.replace(":free","")} (бесплатная)</option>`).join("");if(o.key)$("orSaved").textContent="Ключ сохранён в этом браузере";}
+  $("appCard").hidden=!GH_MODE;$("accessCard").hidden=!(GH_MODE&&GHUSER);$("btnInvite").hidden=!isOwner();$("inviteNote").hidden=!isOwner();if(GHUSER)$("accessText").textContent="Вы вошли как «"+GHUSER.name+"». Ключ доступа хранится только в этом браузере.";
+}
+$("btnOrSave").addEventListener("click",()=>{
+  const o=orCfg(),k=$("orKey").value.trim();if(k){if(!/^sk-or-/.test(k)){toast("Ключ OpenRouter начинается с sk-or-. Проверьте, что вставили именно его.");return;}o.key=k;}
+  o.model=$("orModel").value;try{localStorage.setItem(ORKEY,JSON.stringify(o));}catch(e){toast("Браузер запретил сохранять ключ.");return;}
+  if(isOwner()&&(LIVE||dbase)){saveConfig(o.key?{or_key:o.key,or_model:o.model}:{or_model:o.model});}          // владелец сохраняет ключ для всех сотрудников
+  $("orKey").value="";$("orSaved").textContent=o.key?"Сохранено. «Переписать ИИ» теперь отвечает сразу.":"Модель сохранена. Ключ ещё не вставлен.";
+  toast(o.key?"Ключ сохранён в этом браузере":"Ключ ещё не вставлен");renderSettings();
+});
+let installEvt=null;          // Chrome сообщает, что сайт можно установить как приложение
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;$("btnInstall").hidden=false;});
+$("btnInstall").addEventListener("click",async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice;}catch(e){}installEvt=null;$("btnInstall").hidden=true;});
+$("btnInvite").addEventListener("click",async()=>{
+  const a=ghAuth();if(!a||!a.token)return;
+  const mk=$("mKey").value.trim();
+  if(mk.length<20){toast("Сначала вставьте сюда ключ для сотрудников: он открывает отзывы и вопросы, но не правила.");$("mKey").focus();return;}
+  if(mk===a.token){toast("Это ваш ключ владельца. Сотрудникам нужен отдельный ключ менеджера.");return;}
+  try{localStorage.setItem("otklik.mkey",mk);}catch(e){}
+  const link=location.origin+location.pathname+"#k="+mk;
+  try{await navigator.clipboard.writeText(link);toast("Ссылка скопирована. Отправьте её сотруднику личным сообщением.");}
+  catch(e){const b=$("inviteBox");b.hidden=false;b.value=link;b.focus();b.select();toast("Скопируйте ссылку из поля и отправьте сотруднику личным сообщением.");}
+});
+$("btnLogout").addEventListener("click",()=>{if(!ask("logout","Выйти? Чтобы войти снова, понадобится ключ доступа."))return;try{localStorage.removeItem(GHKEY);}catch(e){}location.reload();});
+document.querySelectorAll("#roleSeg button").forEach(b=>b.addEventListener("click",()=>{S.role=b.dataset.v;save();renderSettings();}));
+$("btnReset").addEventListener("click",()=>{if(!ask("reset","Вернуть демо-примеры к начальному виду?"))return;S.demo=demoSeed();save();toast("Демо сброшено");render();});
+$("btnSettings").addEventListener("click",()=>showPage(S.page==="settings"?"reviews":"settings"));
+$("btnBack").addEventListener("click",()=>showPage("reviews"));
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+/* ================= ТЕМА ================= */
+/* кнопка в шапке открывает меню: как в системе, светлая, тёмная и весёлая «Angry Birds» (как в Юнитке); выбор — otklik.theme */
+const THEMES={
+  auto:["Как в системе",'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path class="fill" d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z"/></svg>',
+    '<svg class="tsw" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#fff"/><path d="M10 1.4a8.6 8.6 0 0 1 0 17.2Z" fill="#242D37"/><circle cx="10" cy="10" r="8.6" fill="none" stroke="#8a8a85" stroke-width="1.2"/></svg>'],
+  light:["Светлая",'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>',
+    '<svg class="tsw" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#F6F8FB" stroke="#8a8a85" stroke-width="1.2"/></svg>'],
+  dark:["Тёмная",'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c-4 1-8-3-9-9z"/></svg>',
+    '<svg class="tsw" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#242D37" stroke="#8a8a85" stroke-width="1.2"/></svg>'],
+  birds:["Angry Birds",'<svg viewBox="0 0 24 24"><path d="M4.5 13.5a7.5 7.5 0 0 1 15 0c0 3.6-3.4 6-7.5 6s-7.5-2.4-7.5-6Z"/><path d="M8 10.2l3 1.3M16 10.2l-3 1.3M11 14l2.6 1.1-2.6 1M9.5 6.5c.4-1.6 1.6-2.6 3-3"/></svg>',
+    '<svg class="tsw" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#e0241c" stroke="#3b220e" stroke-width="1.6"/><path d="M3.2 12.6c2 2.6 4.3 3.7 6.8 3.7s4.8-1.1 6.8-3.7c-2.2.9-4.4 1.3-6.8 1.3s-4.6-.4-6.8-1.3Z" fill="#f3dcb4"/><circle cx="7.6" cy="9.4" r="1.7" fill="#fff"/><circle cx="12.4" cy="9.4" r="1.7" fill="#fff"/><circle cx="8" cy="9.6" r=".7"/><circle cx="12" cy="9.6" r=".7"/><path d="M5.4 7.2l4 1.6M14.6 7.2l-4 1.6" stroke="#1d1007" stroke-width="1.5" stroke-linecap="round"/><path d="M8.6 11l2.8-.2 2 1.3-2.4.9Z" fill="#ffb31f" stroke="#7a3d06" stroke-width=".5"/></svg>'],
+  space:["Космос",'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.2"/><ellipse cx="12" cy="12" rx="10" ry="3.6" transform="rotate(-20 12 12)"/></svg>',
+    '<svg class="tsw" viewBox="0 0 20 20"><defs><radialGradient id="swSp" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="#cfc6ff"/><stop offset=".5" stop-color="#6a4fd6"/><stop offset="1" stop-color="#0b0a26"/></radialGradient></defs><circle cx="10" cy="10" r="8.6" fill="url(#swSp)" stroke="#8a8a85" stroke-width="1.2"/><circle cx="14" cy="6" r=".9" fill="#fff"/><circle cx="6" cy="13.5" r=".6" fill="#fff"/></svg>']
+};
+let themeMem="auto";          // если браузер не даёт хранить (инкогнито) — тема живёт до перезагрузки
+function curTheme(){let t=themeMem;try{t=localStorage.getItem("otklik.theme")||themeMem;}catch(e){}return THEMES[t]?t:"auto";}
+function applyTheme(){
+  const t=curTheme(),b=$("btnTheme");
+  if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);
+  themeFont(t);b.innerHTML=THEMES[t][1];b.title="Тема: "+THEMES[t][0].toLowerCase();
+  birdsDeco(t==="birds");
+  spaceDeco(t==="space");
+  if(SOUND[t])SOUND[t](soundOff());syncSound();
+}
+/* звук — кнопка в шапке у тем со звуком (Андрей 24.10: «в шапке для всех последующих тем»); одна настройка otklik.mute на все такие темы,
+   кнопка звука внутри игры — та же настройка. Новая тема со звуком: добавить в SOUND, как выключить звук в её игре или сцене. */
+const SOUND={
+  birds:off=>{try{localStorage.setItem("unitka.abMute",off?"1":"0");}catch(e){}if(window.BirdsGame)BirdsGame.mute(off);},   // ab-game.js читает unitka.abMute при загрузке
+  space:off=>spMusic(!off)
+};
+let muteMem=null;            // без localStorage — до перезагрузки
+function soundOff(){
+  let v=muteMem;
+  try{const s=localStorage.getItem("otklik.mute");if(s!==null)v=s==="1";else if(v===null)v=localStorage.getItem("unitka.abMute")==="1";}catch(e){}   // до 24.10 звук игры хранился только в unitka.abMute
+  return !!v;
+}
+function syncSound(){
+  const t=curTheme(),b=$("btnSound"),off=soundOff();
+  b.hidden=!SOUND[t];b.setAttribute("aria-pressed",off);b.title=off?"Звук выключен — включить":"Звук включён — выключить";
+  document.querySelectorAll('[data-ab="mute"],[data-sp="mute"]').forEach(x=>x.setAttribute("aria-pressed",off));
+}
+function setSound(off){
+  muteMem=off;try{localStorage.setItem("otklik.mute",off?"1":"0");}catch(e){}
+  const t=curTheme();if(SOUND[t])SOUND[t](off);syncSound();
+}
+$("btnSound").addEventListener("click",()=>{const off=!soundOff();if(!off&&curTheme()==="birds")abAudio();setSound(off);});
+function themeMenu(open){
+  let m=$("tmenu");if(!open){if(m)m.remove();return;}if(m)return;
+  const t=curTheme();m=document.createElement("div");m.id="tmenu";m.className="tmenu";m.setAttribute("role","menu");
+  m.innerHTML=Object.entries(THEMES).map(([k,v])=>(k==="birds"?'<div class="tgrp">Весёлые</div>':k==="space"?'<div class="tgrp">Спокойные</div>':"")+`<button role="menuitemradio" aria-checked="${k===t}" data-th="${k}">${v[2]}${v[0]}</button>`).join("");
+  document.body.appendChild(m);
+  const r=$("btnTheme").getBoundingClientRect();m.style.top=Math.round(r.bottom+8)+"px";m.style.right=Math.max(8,Math.round(innerWidth-r.right))+"px";
+  m.addEventListener("click",e=>{const b=e.target.closest("[data-th]");if(!b)return;themeMem=b.dataset.th;
+    try{themeMem==="auto"?localStorage.removeItem("otklik.theme"):localStorage.setItem("otklik.theme",themeMem);}catch(e){}themeMenu(false);applyTheme();});
+}
+$("btnTheme").addEventListener("click",e=>{e.stopPropagation();themeMenu(!$("tmenu"));});
+document.addEventListener("click",e=>{if($("tmenu")&&!e.target.closest("#tmenu"))themeMenu(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")themeMenu(false);});
+
+/* ================= ТЕМА «ANGRY BIRDS» ================= */
+/* Живой фон #abDeco (остров свиней с параллаксом, пролетающие птицы, перья) и карточка-баннер #abCard над разделами — объёмная
+   диорама с живой сценой (BirdsGame.face), «ОТКЛИК» — кнопка; нажал — карточка переворачивается, на обороте игра (BirdsGame.mount).
+   Всё как в Юнитке (Код\unitka\site\index.html, 23.10); ab-game.js — её копия, поэтому звёзды и звук хранятся под unitka.abStars /
+   unitka.abMute (сайты разные, браузер хранит их отдельно). Физика planck.js и ab-game.js грузятся только в этой теме.
+   Движение не глушим и при «меньше анимации» в Windows (Андрей 24.10, как в Юнитке). */
+const qs=s=>document.querySelector(s);
+const AB_ICO={
+  mute:'<svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path d="m17 9 5 6M22 9l-5 6"/></svg>',
+  big:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 0 10h-2"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+};
+let abP=null;
+function loadBirds(cb){
+  if(window.BirdsGame)return cb();
+  if(!abP)abP=new Promise((ok,no)=>{
+    const add=(id,src,next)=>{const s=document.createElement("script");s.id=id;s.src=src;s.onload=next;s.onerror=no;document.head.appendChild(s);};
+    add("abpl","planck.min.js?v=1",()=>add("abjs","ab-game.js?v=1",ok));
+  }).catch(()=>{abP=null;throw 0;});
+  abP.then(cb).catch(()=>{});
+}
+function abAudio(){                               // iPhone даёт звук только внутри нажатия — контекст создаём сразу, игра его подхватит
+  try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
+  try{if(!window.__ptAC)window.__ptAC=new (window.AudioContext||window.webkitAudioContext)();window.__ptAC.resume();}catch(e){}
+}
+// приманка на лице: сколько звёзд собрано (unitka.abStars пишет игра); длинная часть (.lg) на телефоне скрыта
+function abLure(el){
+  let got=0;try{got=(JSON.parse(localStorage.getItem("unitka.abStars")||"[]")||[]).reduce((a,b)=>a+(+b||0),0);}catch(e){}
+  const t=got===0?'⭐ <span class="lg">Сбей всех свиней — собери</span><span class="sm">Собери</span> 15 звёзд!':got<15?`⭐ ${got} из 15 звёзд<span class="lg"> — добей до трёх!</span>`:'🏆 Все 15 звёзд<span class="lg"> — Король свиней повержен!</span>';
+  const b=el.querySelector(".abprize");if(b)b.innerHTML=t;
+}
+function abBig(el,on){
+  el.classList.toggle("big",on);document.documentElement.classList.toggle("ab-big",on);
+  if(on&&el.requestFullscreen&&!document.fullscreenElement)       // Android: во весь экран и сразу лёжа
+    el.requestFullscreen({navigationUI:"hide"}).then(()=>{try{screen.orientation.lock("landscape").catch(()=>{});}catch(e){}}).catch(()=>{});
+  if(!on){try{screen.orientation.unlock();}catch(e){}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
+}
+function abFlip(el,on){
+  if(on===el.classList.contains("flip"))return;
+  el.classList.add("anim");void el.offsetWidth;el.classList.add("tr");void el.offsetWidth;          // 3D только на время переворота, потом карточка снова плоская (легче телефону)
+  el.classList.toggle("flip",on);
+  const inner=el.querySelector(".abin"),done=e=>{if(e&&e.target!==inner)return;clearTimeout(el._ft);inner.removeEventListener("transitionend",done);el.classList.remove("anim","tr");};
+  inner.addEventListener("transitionend",done);el._ft=setTimeout(done,1200);
+  if(on){
+    abAudio();
+    loadBirds(()=>{
+      if(!el.isConnected||!el.classList.contains("flip"))return;
+      if(!el._game)el._game=BirdsGame.mount(el.querySelector(".abgame"),{onStars:()=>abLure(el)});
+      el._game.resume();if(el._face)el._face.pause(true);document.documentElement.classList.add("ab-play");
+      if(el._game.playing)el._game.menu(true);          // вернулся к начатому уровню — сначала пауза
+      setTimeout(()=>{if(el.classList.contains("flip"))el.querySelector(".abgame").focus({preventScroll:true});},900);
+    });
+  }else{
+    if(el._game)el._game.pause();if(el._face)el._face.pause(false);abBig(el,false);document.documentElement.classList.remove("ab-play");abLure(el);
+    if(el._tilt)el._tilt();
+  }
+}
+/* наклон диорамы: мышь над баннером или наклон телефона; иначе — лёгкое покачивание. Только --tx/--ty → transform */
+function abTilt(el){
+  let tx=0,ty=0,x=0,y=0,raf=0,src="",t0=performance.now();
+  const frame=now=>{
+    raf=0;if(!el.isConnected)return;
+    if(!src){const t=(now-t0)/1000;tx=Math.sin(t*0.55)*0.45;ty=Math.sin(t*0.39+1)*0.3;}
+    x+=(tx-x)*0.07;y+=(ty-y)*0.07;
+    el.style.setProperty("--tx",x.toFixed(3));el.style.setProperty("--ty",y.toFixed(3));
+    if(!el.classList.contains("flip")&&el._vis!==false&&!document.hidden)raf=requestAnimationFrame(frame);
+  };
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(frame);};
+  el.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||el.classList.contains("flip"))return;const r=el.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-0.5)*2;ty=((e.clientY-r.top)/r.height-0.5)*2;src="m";kick();});
+  el.addEventListener("pointerleave",()=>{if(src==="m")src="";kick();});
+  const ori=e=>{if(e.gamma==null||src==="m"||!el.isConnected)return;tx=Math.max(-1,Math.min(1,e.gamma/22));ty=Math.max(-1,Math.min(1,(e.beta-40)/22));src="o";kick();};
+  window.addEventListener("deviceorientation",ori);
+  const onVis=()=>kick();document.addEventListener("visibilitychange",onVis);
+  el._unTilt=()=>{window.removeEventListener("deviceorientation",ori);document.removeEventListener("visibilitychange",onVis);};
+  new IntersectionObserver(es=>{el._vis=es[0].isIntersecting;kick();}).observe(el);
+  el._tilt=kick;kick();
+}
+// птица пролетает по небу дугой (на фоне); ближние — крупнее и быстрее
+function abFly(d){
+  if(!d.isConnected||document.hidden||document.documentElement.classList.contains("ab-play"))return;
+  const k=[["33.333% 0",1],["100% 0",1],["33.333% 50%",0.8],["66.667% 50%",0.6]][(Math.random()*4)|0];
+  const near=Math.random()<0.35,z=Math.round((near?84:46)*k[1]+Math.random()*18),W=innerWidth,H=innerHeight;
+  const el=document.createElement("i");el.className="abfly";el.style.cssText=`--z:${z}px;--c:${k[0]}`;d.appendChild(el);
+  const y0=H*(0.16+Math.random()*0.3),up=H*(0.1+Math.random()*0.16),fr=[];
+  for(let i=0;i<=12;i++){const t=i/12;fr.push({transform:`translate(${(-z+(W+2*z)*t).toFixed(1)}px,${(y0-up*4*t*(1-t)+(t>0.5?(t-0.5)*H*0.25:0)).toFixed(1)}px) rotate(${(-22+50*t).toFixed(1)}deg)`});}
+  const a=el.animate(fr,{duration:(near?4200:7200)+Math.random()*1800,easing:"linear"});
+  a.onfinish=()=>el.remove();
+}
+function birdsDeco(on){
+  const d=$("abDeco"),c=$("abCard");
+  if(!on){
+    if(d){clearInterval(d._iv);window.removeEventListener("pointermove",d._pm);d.remove();}
+    if(c){if(c._face)c._face.destroy();if(c._game)c._game.destroy();if(c._unTilt)c._unTilt();abBig(c,false);c.remove();}
+    document.documentElement.classList.remove("ab-play","ab-big");
+    return;
+  }
+  if(!d){
+    const el=document.createElement("div");el.id="abDeco";el.setAttribute("aria-hidden","true");
+    // перья: [слева, размер, цвет, длительность, задержка]
+    el.innerHTML='<div class="abscw"><i class="absc"></i></div>'+[["8%",26,"#ffffff",19,-3],["23%",18,"#e0241c",23,-14],["47%",22,"#ffffff",26,-8],
+      ["71%",16,"#ffd21f",21,-17],["88%",24,"#ffffff",24,-1],["60%",14,"#62b9ec",28,-22]]
+      .map(([x,z,col,t,dl])=>`<i class="abft" style="left:${x};--z:${z}px;--c:${col};--d:${t}s;--dl:${dl}s"></i>`).join("");
+    document.body.appendChild(el);
+    // фон едет от мыши (на телефоне — только прокрутка)
+    let raf=0,mx=0,my=0;
+    el._pm=e=>{if(e.pointerType!=="mouse")return;mx=e.clientX/innerWidth-0.5;my=e.clientY/innerHeight-0.5;
+      if(!raf)raf=requestAnimationFrame(()=>{raf=0;el.style.setProperty("--bx",(mx*2).toFixed(3));el.style.setProperty("--by",(my*2).toFixed(3));});};
+    window.addEventListener("pointermove",el._pm,{passive:true});setTimeout(()=>abFly(el),1500);el._iv=setInterval(()=>abFly(el),6500);
+  }
+  if(!c){
+    const el=document.createElement("div");el.id="abCard";
+    const L=[["О",-7,3],["Т",4,-4],["К",-3,1],["Л",6,-3],["И",-4,2],["К",7,-2]];
+    const muted=soundOff();
+    el.innerHTML='<div class="abin"><div class="abf abfr"><div class="ab3d"><i class="absky" aria-hidden="true"></i><canvas class="abrun" aria-hidden="true"></canvas></div>'+
+      '<button class="abtitle" type="button" aria-label="Играть в Angry Birds"><span class="abt">'+L.map(([l,r,y])=>`<b data-l="${l}" style="--r:${r}deg;--y:${y}px">${l}</b>`).join("")+
+      '</span><span class="abgo">▶ ИГРАТЬ</span></button><button class="abprize" type="button"></button></div>'+
+      '<div class="abf abbk"><canvas class="abgame" tabindex="0" aria-label="Игра Angry Birds: тяни птицу назад и отпусти; в полёте нажми — умение птицы"></canvas>'+
+      `<div class="abbtns"><button type="button" data-ab="pause" aria-label="Пауза: продолжить, заново, уровни">${AB_ICO.pause}</button>`+
+      `<button type="button" data-ab="mute" aria-label="Звук" aria-pressed="${muted}">${AB_ICO.mute}</button>`+
+      `<button type="button" data-ab="big" aria-label="Во весь экран">${AB_ICO.big}</button><button type="button" data-ab="back" aria-label="Перевернуть обратно">${AB_ICO.back}</button></div></div></div>`+
+      '<i class="abpop" aria-hidden="true"></i>';
+    qs("main").prepend(el);
+    abLure(el);
+    el.querySelector(".abtitle").onclick=()=>abFlip(el,true);
+    el.querySelector(".abprize").onclick=()=>abFlip(el,true);
+    el.querySelector(".abbtns").addEventListener("click",e=>{
+      const b=e.target.closest("[data-ab]");if(!b)return;
+      if(b.dataset.ab==="pause"){if(el._game)el._game.menu();}
+      else if(b.dataset.ab==="back")abFlip(el,false);
+      else if(b.dataset.ab==="big")abBig(el,!el.classList.contains("big"));
+      else if(b.dataset.ab==="mute")setSound(b.getAttribute("aria-pressed")!=="true");
+    });
+    // ушла карточка с экрана во время игры — пауза, вернулась — дальше
+    new IntersectionObserver(es=>{if(el.classList.contains("flip")&&el._game&&!el.classList.contains("big"))es[0].isIntersecting?el._game.resume():el._game.pause();}).observe(el);
+    abTilt(el);
+    // небо диорамы — тот же кадр поля, что рисует сцена (земля совпадает); сцена — живая: рогатка стреляет сама
+    const sky=el.querySelector(".absky");
+    loadBirds(()=>{if(soundOff())BirdsGame.mute(true);           // браузер без localStorage: игра сама не узнает, что звук выключен
+      if(el.isConnected&&!el._face)el._face=BirdsGame.face(el.querySelector(".abrun"),{
+      onMap:m=>{sky.style.backgroundImage=`url("${m.src}")`;sky.style.backgroundSize=`${m.w.toFixed(1)}px ${m.h.toFixed(1)}px`;sky.style.backgroundPosition=`${m.x.toFixed(1)}px ${m.y.toFixed(1)}px`;}});});
+  }
+}
+// во весь экран: Esc и выход из полноэкранного режима кнопкой браузера возвращают карточку на место
+document.addEventListener("keydown",e=>{const el=$("abCard");if(e.key==="Escape"&&el&&el.classList.contains("big"))abBig(el,false);});
+document.addEventListener("fullscreenchange",()=>{const el=$("abCard");if(!document.fullscreenElement&&el&&el.classList.contains("big")){el.classList.remove("big");document.documentElement.classList.remove("ab-big");}});
+
+/* ================= ТЕМА «КОСМОС» ================= */
+/* Как в Юнитке (25.10): аффирмации Андрея с его магнитов + 6 добавленных, слайд-шоу «как у Apple»; музыка — space-music.mp3 (Suno),
+   играет с первого нажатия, гасят кнопка звука в шапке и 🔊 в окошке (одна настройка otklik.mute). */
+const SP_AFF=[
+  "Всё складывается наилучшим образом для моего высшего блага.",
+  "Из этой ситуации выйдет только хорошее для меня.",
+  "Я в безопасности.",
+  "Вселенная любит меня.",
+  "Жизнь моя полна чудес.",
+  "Деньги сыплются с небес.",
+  "Я притягиваю изобилие легко и с радостью.",
+  "Всё, что мне нужно, приходит ко мне вовремя.",
+  "Каждый новый день приносит мне подарки.",
+  "Удача улыбается мне каждый день.",
+  "Мир полон возможностей, и они сами находят меня.",
+  "Я выбираю радость и спокойствие."
+].flatMap((s,i)=>i%3===2?[s,"Благодарю."]:[s]);   // Андрей 28.10: «через каждые 3 аффирмации — одну «Благодарю»»
+const SP_ICO={
+  prev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  play:'<svg class="pa" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 4.8v14.4a1 1 0 0 0 1.5.9l11.2-7.2a1 1 0 0 0 0-1.7L9 4a1 1 0 0 0-1.5.8Z"/></svg>'
+};
+const SP_CAM=[[0,0,1.04],[-2.6,1,1.1],[2.2,-1.4,1.08],[-1.6,-1.2,1.12],[2.6,1.3,1.09],[0,2,1.11]];   // камера по картинке на слайд: x %, y %, масштаб
+const spLS={get:(k,d)=>{try{const v=localStorage.getItem("otklik."+k);return v===null?d:v;}catch(e){return d;}},set:(k,v)=>{try{localStorage.setItem("otklik."+k,v);}catch(e){}}};
+/* Андрей 28.10: «музыка прерывается — сделать невидимый переход», «через 3 часа звук вкл, а не играет», «разная музыка для медитации,
+   кнопка сменить, везде плавный переход». Два плеера по очереди: за SP_XF с до конца трека второй начинает с начала и нарастает,
+   первый затихает — шва нет (loop у <audio> даёт паузу на стыке). Сторож раз в 2 с и при возврате во вкладку: должна играть, а стоит
+   или время не идёт — перезапуск. Новый трек — строка в SP_TRACKS; кнопка смены видна, когда треков больше одного. */
+const SP_TRACKS=[["space-music.mp3","Космос"]];
+const SP_VOL=0.4,SP_XF=5;
+let spAud=null;
+const spP={a:[],cur:0,want:false,t:+spLS.get("spTrack",0)||0,lastT:-1,stall:0};
+function spFade(el,to,ms,done){
+  clearInterval(el._fd);const from=el.volume,t0=performance.now();
+  el._fd=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);el.volume=Math.max(0,Math.min(1,from+(to-from)*k));
+    if(k>=1){clearInterval(el._fd);if(done)done();}},50);
+}
+function spEl(i){
+  if(!spP.a[i]){const el=new Audio();el.preload="auto";el.volume=0;
+    el.addEventListener("timeupdate",()=>{if(spP.want&&el===spP.a[spP.cur]&&el.duration&&!el._xf&&el.duration-el.currentTime<SP_XF)spCross(true);});
+    el.addEventListener("ended",()=>{if(spP.want&&el===spP.a[spP.cur])spCross(true);});
+    spP.a[i]=el;}
+  return spP.a[i];
+}
+function spCross(same,ms){                                      // плавно на начало того же трека (петля) или на spP.t (смена)
+  const old=spP.a[spP.cur];spP.cur=1-spP.cur;const nw=spEl(spP.cur),f=SP_TRACKS[spP.t%SP_TRACKS.length][0];
+  if(old){old._xf=true;spFade(old,0,ms||SP_XF*1000,()=>{old.pause();old._xf=false;});}
+  if(!nw.src.endsWith(f))nw.src=f;
+  try{nw.currentTime=0;}catch(e){}
+  nw._xf=false;nw.volume=0;spP.lastT=-1;spP.stall=0;
+  nw.play().then(()=>spFade(nw,SP_VOL,ms||SP_XF*1000)).catch(()=>{});
+  spAud=nw;
+}
+function spMusic(on){
+  spP.want=!!on&&curTheme()==="space";
+  if(!spP.want){spP.a.forEach(el=>{if(el){clearInterval(el._fd);el.pause();el._xf=false;}});return;}
+  const el=spP.a[spP.cur];
+  if(el&&el.src&&!el.paused&&!el._xf)return;
+  if(el&&el.src&&el.currentTime>0&&el.duration-el.currentTime>SP_XF){ // пауза → продолжить с того же места, мягко
+    el.volume=0;el.play().then(()=>spFade(el,SP_VOL,1500)).catch(()=>{});spAud=el;return;}
+  spCross(true,1500);
+}
+function spNext(){                                              // кнопка «сменить музыку»: следующий трек, переход 3 с
+  if(SP_TRACKS.length<2)return;
+  spP.t=(spP.t+1)%SP_TRACKS.length;spLS.set("spTrack",spP.t);
+  document.querySelectorAll('[data-sp="next"]').forEach(b=>b.title="Музыка: "+SP_TRACKS[spP.t][1]+" — сменить");
+  if(spP.want)spCross(false,3000);
+}
+function spWatch(){                                             // сторож: стоит или не идёт время — перезапуск (после сна вкладки)
+  if(!spP.want||document.hidden)return;
+  const el=spP.a[spP.cur];if(!el||!el.src){spMusic(true);return;}
+  if(el.paused){el.play().catch(()=>{});return;}
+  if(el.currentTime===spP.lastT){if(++spP.stall>=2){spP.stall=0;el.pause();el.play().catch(()=>{});}}
+  else spP.stall=0;
+  spP.lastT=el.currentTime;
+}
+setInterval(spWatch,2000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){spP.lastT=-1;spWatch();}});
+window.addEventListener("focus",spWatch);window.addEventListener("pageshow",spWatch);
+/* Андрей 28.10: «звук чтобы включён был ещё в тот момент» — и в само нажатие, которым выбрали «Космос» в меню (click после смены темы),
+   и с клавиатуры; без нажатия браузер звук не даёт никому */
+const spKick=()=>{if(curTheme()==="space"&&!soundOff()&&(!spAud||spAud.paused))spMusic(true);};
+document.addEventListener("pointerdown",spKick,true);
+document.addEventListener("click",spKick);
+document.addEventListener("keydown",spKick,true);
+function spShow(el,i,dir){
+  const n=SP_AFF.length;i=((i%n)+n)%n;dir=dir||1;
+  const st=el.querySelector(".spstage"),old=st.querySelector(".spq:not(.out)"),q=document.createElement("p");
+  q.className="spq";q.innerHTML=SP_AFF[i].split(" ").map(w=>`<span>${w}</span>`).join(" ");
+  st.appendChild(q);
+  if(old){                                                      // старая фраза тает в размытие, новая проявляется по слову
+    old.classList.add("out");old.setAttribute("aria-hidden","true");
+    const ws=[...old.children];
+    ws.forEach((w,k)=>w.animate([{opacity:1,filter:"blur(0px)",transform:"none"},
+      {opacity:0,filter:"blur(12px)",transform:`translate(${-dir*26}px,-12px) scale(.94)`}],
+      {duration:460,delay:k*24,easing:"cubic-bezier(.4,0,.7,.2)",fill:"forwards"}));
+    setTimeout(()=>old.remove(),520+ws.length*24);
+  }
+  [...q.children].forEach((w,k)=>w.animate([{opacity:0,filter:"blur(16px)",transform:`translate(${dir*36}px,26px) scale(1.06)`},
+    {opacity:1,filter:"blur(0px)",transform:"none"}],
+    {duration:1100,delay:(old?280:120)+k*75,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}));
+  const c=SP_CAM[i%SP_CAM.length];
+  el.querySelector(".spimg").style.transform=`translate(${c[0]}%,${c[1]}%) scale(${c[2]})`;
+  if(old)el.querySelector(".spfl").animate([{opacity:0,transform:`translateX(${-dir*60}%)`},{opacity:1,offset:0.45},
+    {opacity:0,transform:`translateX(${dir*60}%)`}],{duration:1300,easing:"cubic-bezier(.3,.6,.3,1)"});
+  el._i=i;spLS.set("spIdx",i);
+  el.querySelector(".spnum").textContent=String(i+1).padStart(2,"0")+" / "+String(n).padStart(2,"0");
+  const segs=el.querySelectorAll(".spbar button");
+  segs.forEach((b,k)=>{b.classList.toggle("done",k<i);b.classList.remove("cur");b.setAttribute("aria-current",k===i);});
+  void el.offsetWidth;segs[i].classList.add("cur");             // полоска текущего слайда заполняется заново; дошла — следующий
+}
+function spBig(el,on){
+  el.classList.toggle("big",on);document.documentElement.classList.toggle("sp-big",on);
+  if(on&&el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen({navigationUI:"hide"}).catch(()=>{});
+  if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+}
+/* живые звёзды поверх картинки окошка: мерцают, плывут за мышью / наклоном, изредка падает звезда; ~30 кадров/с, только пока окошко видно */
+function spStars(el){
+  const c=el.querySelector(".spst"),g=c.getContext("2d");
+  let W=0,H=0,S=[],raf=0,last=0,mx=0,my=0,tx=0,ty=0,met=null;
+  const size=()=>{
+    const dpr=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;if(!W||!H)return;
+    c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);
+    S=Array.from({length:Math.round(W*H/2400)},()=>({x:Math.random()*W,y:Math.random()*H*0.78,r:0.35+Math.random()*Math.random()*1.5,
+      p:Math.random()*6.3,s:0.5+Math.random()*2,z:Math.random(),h:Math.random()<0.2?"#cfd8ff":Math.random()<0.1?"#ffe2b8":"#fff"}));
+  };
+  const frame=t=>{
+    raf=0;if(!el.isConnected)return;
+    if(t-last>32){
+      last=t;mx+=(tx-mx)*0.06;my+=(ty-my)*0.06;g.clearRect(0,0,W,H);
+      for(const s of S){g.globalAlpha=0.25+0.75*Math.abs(Math.sin(s.p+t/1000*s.s));g.fillStyle=s.h;g.beginPath();g.arc(s.x+mx*s.z*14,s.y+my*s.z*8,s.r,0,7);g.fill();}
+      if(!met&&Math.random()<0.006){const a=0.35+Math.random()*0.35;met={x:W*(0.15+Math.random()*0.7),y:H*Math.random()*0.3,a,v:9+Math.random()*6,l:0};}
+      if(met){
+        met.l++;const x=met.x+Math.cos(met.a)*met.v*met.l,y=met.y+Math.sin(met.a)*met.v*met.l,k=Math.min(1,met.l/6)*Math.max(0,1-met.l/30);
+        const tl=90,gr=g.createLinearGradient(x-Math.cos(met.a)*tl,y-Math.sin(met.a)*tl,x,y);
+        gr.addColorStop(0,"rgba(255,255,255,0)");gr.addColorStop(1,"rgba(255,255,255,"+k+")");
+        g.globalAlpha=1;g.strokeStyle=gr;g.lineWidth=1.6;g.beginPath();g.moveTo(x-Math.cos(met.a)*tl,y-Math.sin(met.a)*tl);g.lineTo(x,y);g.stroke();
+        if(met.l>30)met=null;
+      }
+      g.globalAlpha=1;
+    }
+    if(el._vis!==false&&!document.hidden)raf=requestAnimationFrame(frame);
+  };
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(frame);};
+  el.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=el.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-0.5)*2;ty=((e.clientY-r.top)/r.height-0.5)*2;});
+  const ori=e=>{if(e.gamma==null||!el.isConnected)return;tx=Math.max(-1,Math.min(1,e.gamma/25));ty=Math.max(-1,Math.min(1,(e.beta-40)/25));};
+  window.addEventListener("deviceorientation",ori);el._unStars=()=>window.removeEventListener("deviceorientation",ori);
+  new ResizeObserver(()=>{size();kick();}).observe(c);
+  new IntersectionObserver(es=>{el._vis=es[0].isIntersecting;el.classList.toggle("hold",!el._vis||document.hidden);kick();}).observe(el);
+  document.addEventListener("visibilitychange",()=>{if(!el.isConnected)return;el.classList.toggle("hold",el._vis===false||document.hidden);kick();});
+  size();kick();
+}
+function spMeteor(d){                                           // метеор по фону страницы — раз в несколько секунд, наискосок
+  if(!d.isConnected||document.hidden)return;
+  const m=document.createElement("i"),W=innerWidth,H=innerHeight,x=W*(0.2+Math.random()*0.8),y=H*Math.random()*0.45,a=140+Math.random()*25,len=260+Math.random()*260;
+  m.className="met";d.appendChild(m);
+  const dx=Math.cos(a*Math.PI/180)*len,dy=Math.sin(a*Math.PI/180)*len;
+  m.animate([{opacity:0,transform:`translate(${x}px,${y}px) rotate(${a}deg) scaleX(.3)`},{opacity:1,offset:0.25},
+    {opacity:0,transform:`translate(${x+dx}px,${y+dy}px) rotate(${a}deg) scaleX(1)`}],{duration:1300+Math.random()*600,easing:"cubic-bezier(.3,.1,.6,1)"}).onfinish=()=>m.remove();
+}
+function spaceDeco(on){
+  const d=$("spDeco"),c=$("spCard");
+  if(!on){
+    if(d){clearInterval(d._iv);d.remove();}
+    if(c){if(c._unStars)c._unStars();spBig(c,false);c.remove();}
+    document.documentElement.classList.remove("sp-big");spMusic(false);
+    return;
+  }
+  if(!d){
+    const el=document.createElement("div");el.id="spDeco";el.setAttribute("aria-hidden","true");
+    let h="";for(let k=0;k<42;k++)h+=`<i class="tw" style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--z:${(1.5+Math.random()*2.6).toFixed(1)}px;--d:${(2.5+Math.random()*4).toFixed(1)}s;--dl:${(-Math.random()*6).toFixed(1)}s"></i>`;
+    el.innerHTML=h;document.body.appendChild(el);
+    setTimeout(()=>spMeteor(el),2500);el._iv=setInterval(()=>spMeteor(el),7000);
+  }
+  if(!c){
+    const el=document.createElement("section");el.id="spCard";el.tabIndex=0;
+    el.setAttribute("aria-roledescription","слайд-шоу");el.setAttribute("aria-label","Аффирмации: листать стрелками ← →");
+    el.innerHTML='<i class="spimg" aria-hidden="true"></i><i class="spsh" aria-hidden="true"></i><canvas class="spst" aria-hidden="true"></canvas><i class="spfl" aria-hidden="true"></i>'+
+      '<div class="sphud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'+
+      '<div class="sptop"><span class="splogo">ОТКЛИК</span><span class="spch">✦ Аффирмации</span><span class="spnum"></span></div>'+
+      '<div class="spstage" aria-live="polite"></div>'+
+      `<button class="spnav prev" type="button" aria-label="Предыдущая">${SP_ICO.prev}</button><button class="spnav next" type="button" aria-label="Следующая">${SP_ICO.next}</button>`+
+      '<div class="spbar">'+SP_AFF.map((_,k)=>`<button type="button" aria-label="Аффирмация ${k+1}"><i><b></b></i></button>`).join("")+"</div>"+
+      `<div class="spbtns"><button type="button" data-sp="mute" aria-label="Музыка" aria-pressed="${soundOff()}">${AB_ICO.mute}</button>`+
+      (SP_TRACKS.length>1?`<button type="button" data-sp="next" aria-label="Сменить музыку" title="Музыка: ${SP_TRACKS[spP.t%SP_TRACKS.length][1]} — сменить" style="font-size:18px;line-height:1">♫</button>`:"")+
+      `<button type="button" data-sp="play" aria-label="Пауза / дальше сами">${SP_ICO.play}</button><button type="button" data-sp="big" aria-label="Во весь экран">${AB_ICO.big}</button></div>`;
+    qs("main").prepend(el);
+    const go=k=>spShow(el,el._i+k,k);
+    el.querySelector(".prev").onclick=()=>go(-1);
+    el.querySelector(".next").onclick=()=>go(1);
+    el.querySelector(".spbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=[...b.parentNode.children].indexOf(b);if(k!==el._i)spShow(el,k,k>el._i?1:-1);});
+    el.querySelector(".spbar").addEventListener("animationend",e=>{if(e.target.closest(".cur"))go(1);});
+    el.querySelector(".spbtns").addEventListener("click",e=>{
+      const b=e.target.closest("[data-sp]");if(!b)return;
+      if(b.dataset.sp==="play")el.classList.toggle("stop");
+      else if(b.dataset.sp==="mute")setSound(b.getAttribute("aria-pressed")!=="true");
+      else if(b.dataset.sp==="next")spNext();
+      else spBig(el,!el.classList.contains("big"));
+    });
+    el.addEventListener("keydown",e=>{
+      if(e.key==="ArrowRight"){go(1);e.preventDefault();}else if(e.key==="ArrowLeft"){go(-1);e.preventDefault();}
+      else if(e.key==="Escape"&&el.classList.contains("big"))spBig(el,false);
+    });
+    document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&el.classList.contains("big")&&el.isConnected){el.classList.remove("big");document.documentElement.classList.remove("sp-big");}});
+    // свайп: фраза едет за пальцем; отпустил дальше 50 px — следующая/предыдущая; короткий тап по краю на телефоне — тоже листает
+    const stg=el.querySelector(".spstage");let sx=null,sy=0,mv=false;
+    const cur=()=>stg.querySelector(".spq:not(.out)");
+    stg.addEventListener("pointerdown",e=>{if(e.button>0)return;sx=e.clientX;sy=e.clientY;mv=false;el.classList.add("hold");try{stg.setPointerCapture(e.pointerId);}catch(x){}});
+    stg.addEventListener("pointermove",e=>{
+      if(sx===null)return;const dx=e.clientX-sx,q=cur();if(Math.abs(dx)>8)mv=true;if(!q||!mv)return;
+      q.classList.remove("back");q.classList.add("drag");q.style.transform=`translateX(${dx*0.4}px)`;q.style.opacity=1-Math.min(0.6,Math.abs(dx)/500);
+    });
+    const up=e=>{
+      if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy,q=cur();sx=null;
+      el.classList.toggle("hold",el._vis===false||document.hidden);
+      if(q){q.classList.remove("drag");q.classList.add("back");q.style.transform="";q.style.opacity="";}
+      if(e.type==="pointercancel")return;
+      if(mv&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);
+      else if(!mv&&e.pointerType!=="mouse"){const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(x<0.3)go(-1);else if(x>0.7)go(1);}
+    };
+    stg.addEventListener("pointerup",up);stg.addEventListener("pointercancel",up);
+    const i0=+spLS.get("spIdx",-1);
+    spShow(el,Number.isFinite(i0)?i0+1:0,1);                     // каждый заход — со следующей аффирмации
+    spStars(el);
+  }
+}
+
+/* ================= ЗАПУСК ================= */
+applyTheme();showPage(FOCUS?"reviews":S.page);connect();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>
