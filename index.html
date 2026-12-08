@@ -1998,7 +1998,7 @@ function spaceDeco(on){
     el.setAttribute("aria-roledescription","слайд-шоу");el.setAttribute("aria-label","Аффирмации: листать стрелками ← →");
     el.innerHTML='<i class="spimg" aria-hidden="true"></i><i class="spsh" aria-hidden="true"></i><canvas class="spst" aria-hidden="true"></canvas><i class="spfl" aria-hidden="true"></i>'+
       '<div class="sphud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'+
-      '<div class="sptop"><span class="splogo">ОТКЛИК</span><span class="spch">✦ Аффирмации</span><span class="spnum"></span></div>'+
+      '<div class="sptop"><span class="spnum"></span></div>'+
       '<div class="spstage" aria-live="polite"></div>'+
       `<button class="spnav prev" type="button" aria-label="Предыдущая">${SP_ICO.prev}</button><button class="spnav next" type="button" aria-label="Следующая">${SP_ICO.next}</button>`+
       '<div class="spbar">'+SP_AFF.map((_,k)=>`<button type="button" aria-label="Аффирмация ${k+1}"><i><b></b></i></button>`).join("")+"</div>"+
