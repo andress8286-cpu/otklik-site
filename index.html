@@ -262,6 +262,20 @@ button[disabled],select[disabled],input[disabled],textarea[disabled]{opacity:.55
 #page-stats .reasons div span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .reasons div.zero{opacity:.45}
 .fixh{overflow:auto;-webkit-overflow-scrolling:touch}
+#promoCard h4{margin:6px 0 0;font-size:15px}#promoCard h4 .small{font-weight:400}
+.pdates{gap:12px;flex-wrap:wrap;align-items:center}.pdates input{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--text)}
+.pkpi{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:18px;font-weight:700}.pkpi .m{color:var(--muted)}.pkpi .g{color:#22a35a}
+.pf{display:grid;grid-template-columns:minmax(140px,40%) 1fr;gap:8px 12px;align-items:center}
+.pf .t b{display:block;font-size:14px}.pf .t span{display:block;font-size:12px;color:var(--muted)}
+.pf .b{display:flex;align-items:center;gap:8px;min-width:0}.pf .b i{display:block;height:22px;border-radius:7px;flex:none}
+.pf .b b{font-variant-numeric:tabular-nums}.pf .b small{color:var(--muted)}
+.pm{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}.pm b{display:block;font-size:14px}.pm span{display:block;font-size:12px;color:var(--muted)}
+.pm .v{font-size:18px;font-weight:700;text-align:right;white-space:nowrap}.pm .v.g{color:#22a35a}
+.pleg{font-size:12px;font-weight:400;color:var(--muted);margin-left:8px;white-space:nowrap}.pleg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 3px 0 8px}
+.pw{display:flex;align-items:stretch;gap:6px;height:230px;overflow-x:auto}
+.pw .c{flex:1 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:46px}
+.pw .c .s{width:72%;display:flex;flex-direction:column-reverse}.pw .c .s i{display:block;border-radius:5px;margin-top:2px;color:#fff;font-size:11px;font-weight:700;text-align:center;font-style:normal;overflow:hidden}
+.pw .c .tot{font-weight:700;font-size:13px}.pw .c .lab{font-size:11px;color:var(--muted);white-space:nowrap;margin-top:4px}.pw .c .ot{font-size:10px;color:#f29a4a;white-space:nowrap}
 .fixh.cat{height:300px}.fixh.prod{height:420px}
 .fixh .tbl th{position:sticky;top:0;z-index:1;background:var(--surface);border-bottom:0;box-shadow:inset 0 -1px 0 var(--line)}
 #page-stats .tbl{table-layout:fixed;min-width:620px}
@@ -693,6 +707,18 @@ body.sec-perekr nav.tabs,body.sec-perekr .app>main,body.sec-perekr #modeBar,body
 <section class="page" id="page-stats">
   <div class="stack">
     <div><h1>Аналитика отзывов</h1><p class="muted small" id="statNote"></p></div>
+    <!-- Промокод по плохим отзывам WB Каб 1 (Андрей 22.12: «в сервис Отклик раздел аналитика такой дашборд, сроки менять») -->
+    <div class="card stack" id="promoCard" hidden>
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><h3>Промокод по отзывам 1–4★ · WB Каб 1</h3>
+        <div class="seg" id="promoQuick"><button data-v="7">7 дней</button><button data-v="30">30 дней</button><button data-v="90">90 дней</button><button data-v="0">Всё</button></div></div>
+      <div class="row pdates"><label>с <input type="date" id="promoFrom"></label><label>по <input type="date" id="promoTo"></label><span class="small muted" id="promoSobr"></span></div>
+      <div class="pkpi" id="promoKpi"></div>
+      <h4>Отзывы на 1–3★ <span class="small muted">ВБ сам открывает чат и прячет отзыв, пока покупатель молчит</span></h4><div class="pf" id="promo13"></div>
+      <h4>Отзывы на 4★ <span class="small muted">ВБ чат не открывает — пишем первыми</span></h4><div class="pf" id="promo4"></div>
+      <h4>Промокоды: что дали и во что обошлись</h4><div class="pm" id="promoMoney"></div>
+      <h4>1–3★ по неделям <span class="pleg"><i style="background:#c3c8d1"></i>промолчал <i style="background:#f29a4a"></i>промокод <i style="background:#22a35a"></i>поднял до 4–5</span></h4><div class="pw" id="promoWeeks"></div>
+      <p class="small muted">Неделя — с понедельника. Дата — когда ВБ открыл чат (1–3★) или когда пришёл отзыв (4★).</p>
+    </div>
     <div class="seg wide" id="statScope"><button data-v="all">Все вместе</button><button data-v="kab1">WB Каб 1</button><button data-v="kab2">WB Каб 2</button></div>
     <div class="seg wide" id="statDays"><button data-v="7">7 дней</button><button data-v="30">30 дней</button><button data-v="90">90 дней</button><button data-v="180">180 дней</button></div>
     <div class="grid2">
@@ -868,7 +894,7 @@ var S=loadState();
 
 /* ================= ДАННЫЕ: живая база или демо ================= */
 let dbase=null,sample=null,LIVE=false,cfgReady=false,cfgExists=false,cfgBusy=false,dbError="";
-const L={reviews:[],skills:[],edits:[],decisions:[],analytics:[],requests:[],config:null,status:null};
+const L={reviews:[],skills:[],edits:[],decisions:[],analytics:[],requests:[],config:null,status:null,promo:null};
 const LS_DRAFTS={};          // 01.12: набранное сообщение в личку Озона
 const DRAFTS={};            // набранный, но не отправленный текст: id → строка
 let needRender=false;
@@ -921,9 +947,9 @@ function ghDb(token,opts){
     try{r=await fetch((o.base||base)+path,{method,headers:{Authorization:"Bearer "+token,Accept:o.accept||"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body:o.body?JSON.stringify(o.body):undefined,cache:"no-store"});}
     catch(e){throw {code:"gh_net"};}
     if(!r.ok)throw await fail(r);return r;};
-  const FILES={reviews:"reviews.json",analytics:"analytics.json",edits:"edits.json",skills:"skills.json",config:"config.json",status:"status.json"};
+  const FILES={reviews:"reviews.json",analytics:"analytics.json",edits:"edits.json",skills:"skills.json",config:"config.json",status:"status.json",promo:"promo.json"};
   const LISTS=["reviews","analytics","edits","skills"];
-  const state={reviews:[],analytics:[],edits:[],skills:[],config:null,status:null,inbox:{decisions:{},requests:{},skills:{},config:{}}};
+  const state={reviews:[],analytics:[],edits:[],skills:[],config:null,status:null,promo:null,inbox:{decisions:{},requests:{},skills:{},config:{}}};
   const blobs=new Map(),subs=[];          // блобы неизменяемы: sha → разобранный JSON
   let head="",tree={},busy=false,ohead="",otree={},ocfg={},ownerKey=false,ownerChecked=false;
   async function blob(sha,b){if(blobs.has(sha))return blobs.get(sha);const r=await req("GET","/git/blobs/"+sha,{accept:"application/vnd.github.raw+json",base:b});let j=null;try{j=JSON.parse(await r.text());}catch(e){}blobs.set(sha,j);return j;}
@@ -963,7 +989,8 @@ function ghDb(token,opts){
       Object.keys(state.inbox.config).sort().forEach(k=>{const p=(state.inbox.config[k]||{}).patch||{};c=c||{};const rules=Object.assign({},c.rules);
         Object.entries(p.rules||{}).forEach(([s,v])=>{rules[s]=Object.assign({},rules[s],v);});Object.assign(c,p);if(Object.keys(rules).length)c.rules=rules;});
       return c;},
-    "status/worker":()=>state.status
+    "status/worker":()=>state.status,
+    "promo/main":()=>state.promo
   };
   const snapCol=name=>{const docs=(view[name]?view[name]():[]).map(d=>({id:String(d.id),exists:true,data:()=>d}));return {docs,size:docs.length,empty:!docs.length};};
   const snapDoc=path=>{const d=docView[path]?docView[path]():null;return {id:path.split("/")[1],exists:!!d,data:()=>d};};
@@ -1043,7 +1070,7 @@ async function connect(){
   const onErr=e=>{console.warn("db",e&&e.code);if(e&&e.code==="gh_auth"){showLogin("Ключ доступа не подошёл или был отозван. Введите новый.");return;}dbError=errText(e);renderTop();};
   const col=(name,key)=>{try{dbase.collection(name).onSnapshot(s=>{L[key]=s.docs.filter(d=>d.exists).map(d=>Object.assign({},d.data(),{id:d.id}));goLive();refresh();},onErr);}catch(e){onErr(e);}};
   const doc=(path,key)=>{try{dbase.doc(path).onSnapshot(s=>{L[key]=s.exists?Object.assign({},s.data()):null;if(key==="config"){cfgReady=true;cfgExists=s.exists;}goLive();refresh();},onErr);}catch(e){onErr(e);}};
-  col("reviews","reviews");col("decisions","decisions");col("analytics","analytics");col("skills","skills");col("edits","edits");doc("config/main","config");doc("status/worker","status");
+  col("reviews","reviews");col("decisions","decisions");col("analytics","analytics");col("skills","skills");col("edits","edits");doc("config/main","config");doc("status/worker","status");doc("promo/main","promo");
   if(GH_MODE)col("requests","requests");
 }
 function goLive(){if(!LIVE&&(L.reviews.length||L.status||L.skills.length||L.config)){LIVE=true;}}
@@ -1558,7 +1585,45 @@ function renderTodo(){
   }
   body.innerHTML=h||'<div class="empty">Сейчас делать нечего ✅</div>';
 }
+function renderPromo(){
+  const card=$("promoCard"),P=(LIVE||dbase)?L.promo:null;
+  if(!P||!Array.isArray(P.z13)||!P.z13.length){card.hidden=true;return;}
+  card.hidden=false;
+  const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const today=iso(new Date()),Z4=P.z4||[];
+  const all=P.z13.map(r=>r.tpl).concat(Z4.map(r=>r.date)).filter(Boolean).sort(),dmin=all[0]||today;
+  let f=S.promoFrom||dmin,t=S.promoTo||today;if(f>t){const x=f;f=t;t=x;}
+  $("promoFrom").value=f;$("promoTo").value=t;$("promoFrom").min=$("promoTo").min=dmin;$("promoFrom").max=$("promoTo").max=today;
+  const qd=v=>{if(!v)return !S.promoFrom&&!S.promoTo;const d=new Date();d.setDate(d.getDate()-v+1);return S.promoFrom===iso(d)&&(!S.promoTo||S.promoTo===today);};
+  document.querySelectorAll("#promoQuick button").forEach(b=>b.classList.toggle("active",qd(+b.dataset.v)));
+  $("promoSobr").textContent=P.sobrano?"данные на "+P.sobrano+" МСК":"";
+  const R=P.z13.filter(r=>r.tpl>=f&&r.tpl<=t),z4=Z4.filter(r=>r.date>=f&&r.date<=t),n=R.length;
+  const sil=R.filter(r=>!r.otvetil),rep=R.filter(r=>r.otvetil),dop=R.filter(r=>r.dopolnil),up=dop.filter(r=>(r.novaya||0)>=4);
+  const pc=(a,b)=>b?Math.round(100*a/b)+"%":"—";
+  $("promoKpi").innerHTML=`<span>Плохих отзывов: ${n}</span><span class="m">не вышли: ${sil.length} · ${pc(sil.length,n)}</span><span class="g">подняли оценку: ${up.length}</span>`;
+  const bars=(lines,tot)=>lines.map(([t1,t2,v,c])=>`<div class="t"><b>${t1}</b><span>${esc(t2)}</span></div><div class="b">${v?`<i style="width:calc(${tot?v/tot*100:0}% - 70px);min-width:6px;background:${c}"></i>`:""}<b>${v}</b><small>${pc(v,tot)}</small></div>`).join("");
+  const sk=sil.filter(r=>r.isklyuchen).length,no=a=>a.map(r=>r.novaya).filter(x=>x!=null).sort((a,b)=>b-a).join(", ")||"пока нет";
+  $("promo13").innerHTML=n?bars([["Чат открыт","ВБ написал покупателю сам",n,"#8b3fd9"],["Покупатель промолчал",`отзыв скрыт, в рейтинг не идёт (${sk} из ${sil.length})`,sil.length,"#c3c8d1"],
+    ["Ответил — дали промокод","наш ответ + «дополните отзыв»",rep.length,"#f29a4a"],["Дополнил отзыв","новые оценки: "+no(dop),dop.length,"#a8dcbc"],
+    ["Поднял до 4–5 звёзд",`${up.length} из ${rep.length} выданных промокодов · ${pc(up.length,rep.length)}`,up.length,"#22a35a"]],n):'<div class="small muted">за эти даты нет</div>';
+  const n4=z4.length,nap=z4.filter(r=>r.napisali).length,ot4=z4.filter(r=>r.otvetil).length,dop4=z4.filter(r=>r.dopolnil),up4=dop4.filter(r=>(r.novaya||0)>=5).length;
+  $("promo4").innerHTML=n4?bars([["Отзывов на 4 звезды","отзыв сразу виден покупателям",n4,"#8b3fd9"],["Написали — дали промокод","то же сообщение + «дополните отзыв»",nap,"#f29a4a"],
+    ["Покупатель ответил","в чате",ot4,"#f6c08f"],["Дополнил отзыв","новые оценки: "+no(dop4),dop4.length,"#a8dcbc"],["Поднял до 5 звёзд",`${up4} из ${nap} выданных промокодов · ${pc(up4,nap)}`,up4,"#22a35a"]],n4)
+    :'<div class="small muted">за эти даты нет (пишем первыми с 03.12)</div>';
+  const K=P.kupony||{},vyd=rep.length+nap,podn=up.length+up4,dd=s=>s?s.slice(8,10)+"."+s.slice(5,7):"",rub=v=>Math.round(v||0).toLocaleString("ru-RU")+" ₽";
+  $("promoMoney").innerHTML=[["Выдали промокод",`1–3★: ${rep.length} · 4★: ${nap}`,vyd,""],["Подняли оценку",`1–3★ до 4–5: ${up.length} · 4★ до 5: ${up4}`,`${podn} · ${pc(podn,vyd)} от выданных`,"g"],
+    ["Купили по промокоду",(K.po?`за всё время, по отчётам ВБ о продажах до ${dd(K.po)}; по датам не делится`:"отчётов ВБ о продажах нет"),(K.sht||0)+" шт"+(K.vozvr?` · возвратов ${K.vozvr}`:""),""],
+    ["Траты на скидку","за всё время, разница цены без промокода и с ним, по расчёту",rub(K.skidka),""]]
+    .map(([a,b,v,c])=>`<div><b>${a}</b><span>${b}</span></div><div class="v ${c}">${v}</div>`).join("");
+  const wk=s=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d);},W={};
+  R.forEach(r=>{const k=wk(r.tpl),c=W[k]||(W[k]=[0,0,0]);c[!r.otvetil?0:(r.dopolnil&&(r.novaya||0)>=4?2:1)]++;});
+  const ks=Object.keys(W).sort(),mx=Math.max(1,...ks.map(k=>W[k][0]+W[k][1]+W[k][2])),cur=wk(today),col=["#c3c8d1","#f29a4a","#22a35a"];
+  $("promoWeeks").innerHTML=ks.length?ks.map(k=>{const c=W[k],tot=c[0]+c[1]+c[2];
+    return `<div class="c" title="неделя с ${dd(k)}: ${tot} отзывов, промолчал ${c[0]}, промокод ${c[1]}, поднял ${c[2]}"><span class="tot">${tot}</span><div class="s">${c.map((v,i)=>v?`<i style="height:${Math.max(4,v/mx*150)}px;line-height:${Math.max(4,v/mx*150)}px;background:${col[i]}">${i&&v/mx*150>=14?v:""}</i>`:"").join("")}</div><span class="lab">${dd(k)}${k===cur?" идёт":""}</span><span class="ot">отв. ${pc(c[1]+c[2],tot)}</span></div>`;}).join("")
+    :'<div class="small muted">за эти даты нет</div>';
+}
 function renderStats(){
+  renderPromo();
   const vis=[...document.querySelectorAll("#statScope button:not([hidden])")].map(b=>b.dataset.v);
   const scope=vis.includes(S.statScope)?S.statScope:vis[0],days=+S.statDays||90;
   document.querySelectorAll("#statScope button").forEach(b=>b.classList.toggle("active",b.dataset.v===scope));
@@ -1589,6 +1654,10 @@ function renderStats(){
 document.querySelectorAll("#statScope button").forEach(b=>{if(HIDE_STATS.includes(b.dataset.v)||(HIDE_STATS.length&&b.dataset.v==="all"))b.hidden=true;});
 document.querySelectorAll("#statScope button").forEach(b=>b.addEventListener("click",()=>{S.statScope=b.dataset.v;save();renderStats();}));
 document.querySelectorAll("#statDays button").forEach(b=>b.addEventListener("click",()=>{S.statDays=+b.dataset.v;save();renderStats();}));
+document.querySelectorAll("#promoQuick button").forEach(b=>b.addEventListener("click",()=>{const v=+b.dataset.v;
+  if(!v){S.promoFrom=S.promoTo="";}else{const d=new Date();d.setDate(d.getDate()-v+1);S.promoFrom=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");S.promoTo="";}
+  save();renderPromo();}));
+["promoFrom","promoTo"].forEach(id=>$(id).addEventListener("change",e=>{S[id]=e.target.value||"";save();renderPromo();}));
 
 /* ================= НАСТРОЙКИ ================= */
 function renderSettings(){
