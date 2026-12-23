@@ -2169,6 +2169,19 @@ applyTheme();showPage(FOCUS?"reviews":S.page);connect();
   }));
   addEventListener("hashchange",()=>{if(location.hash!=="#perekr")pushed=false;set(location.hash==="#perekr"?"perekr":"otklik");});
   addEventListener("resize",()=>{if(!box.hidden)toph();});
+  /* 23.12 один вход (Андрей: «отклик и перекрытия в одном окне, один вход, который рекламу и прочее не сможет открыть»):
+     «Перекрытия» просят ключ — отдаём ключ менеджера из закрытого хранилища данных (perekr/key.json) своим ключом Отклика.
+     Этот ключ открывает только «Перекрытия», общий пароль сервисов им не узнать. */
+  addEventListener("message",async e=>{
+    const f=box.querySelector("iframe");
+    if(e.origin!=="https://asty7us-web.github.io"||!f||e.source!==f.contentWindow||!e.data||e.data.pe!=="need")return;
+    let k=null;
+    try{const a=JSON.parse(localStorage.getItem("otklik.gh")||"null");
+      if(a&&a.token){const r=await fetch("https://api.github.com/repos/andress8286-cpu/otklik-data/contents/perekr/key.json?ref=main",
+        {headers:{Authorization:"Bearer "+a.token,Accept:"application/vnd.github.raw+json"},cache:"no-store"});
+        if(r.ok)k=(await r.json()).k||null;}}catch(x){k=null;}
+    try{e.source.postMessage({pe:"key",k},"https://asty7us-web.github.io");}catch(x){}
+  });
   if(location.hash==="#perekr")set("perekr");
 })();
 </script>
